@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 19 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Mon, 23 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The WhatsApp catalogue: product names and the two lines under each</title>
+    <link>https://www.thedrytextco.in/longhand/whatsapp-catalogue</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/whatsapp-catalogue</guid>
+    <description>Most WhatsApp catalogues are photos and no words. How to name each item and write the two lines under it.</description>
+    <pubDate>Mon, 23 Nov 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The sale post: announcing a discount without "hurry, limited period"</title>
     <link>https://www.thedrytextco.in/longhand/sale-post</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/how-to-write-a-job-post</guid>
     <description>Most job posts read like a notice, so the good people scroll past. What to write instead.</description>
     <pubDate>Thu, 22 Oct 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The Contact page: the last page before money, and the least written</title>
-    <link>https://www.thedrytextco.in/longhand/contact-page</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/contact-page</guid>
-    <description>The page where a visitor decides to spend money is usually a form and a map. What to write there instead.</description>
-    <pubDate>Wed, 21 Oct 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
