@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Mon, 23 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Thu, 26 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The founder bio for a speaker introduction, a panel or a press note</title>
+    <link>https://www.thedrytextco.in/longhand/founder-bio</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/founder-bio</guid>
+    <description>The organiser wants a short bio by tomorrow. What goes in, what stays out, and the three lengths to keep ready.</description>
+    <pubDate>Thu, 26 Nov 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The WhatsApp catalogue: product names and the two lines under each</title>
     <link>https://www.thedrytextco.in/longhand/whatsapp-catalogue</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/case-study-without-naming-the-client</guid>
     <description>The client said no to the logo, so the case study never got written. How to write one that works without a name.</description>
     <pubDate>Fri, 23 Oct 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>How to write a job post that good people answer</title>
-    <link>https://www.thedrytextco.in/longhand/how-to-write-a-job-post</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/how-to-write-a-job-post</guid>
-    <description>Most job posts read like a notice, so the good people scroll past. What to write instead.</description>
-    <pubDate>Thu, 22 Oct 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
