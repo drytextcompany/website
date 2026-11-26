@@ -136,7 +136,7 @@ website costs; nine overused words.
 - [x] The WhatsApp catalogue: product names and the two lines under each (website copy) (23 November 2026)
 - [x] The founder bio for a speaker introduction, a panel or a press note (words) (26 November 2026)
 - [x] The Instagram bio: 150 characters that say what you sell and where (social) (28 November 2026)
-- [ ] Asking a happy client for a referral without making it awkward (words)
+- [x] Asking a happy client for a referral without making it awkward (words) (29 November 2026)
 - [ ] Order confirmations and delivery updates customers actually read (words)
 - [ ] The notices on a clinic or shop wall: what people read while they wait (words)
 - [ ] A one-page business summary for a bank loan or an investor meeting (words)
