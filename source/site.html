@@ -49,7 +49,7 @@
   --pen:"Kalam","Segoe Print","Bradley Hand",cursive;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --maxw:1240px;--pad:clamp(20px,5vw,64px);--mw:clamp(200px,22vw,280px);--gap:clamp(32px,4.5vw,64px);
-  --p-ceo:url(images/ceo.jpg);--p-kiwi:url(images/kiwi.jpg);--p-mihir:url(images/mihir.jpg);--p-aagam:url(images/aagam.jpg);--p-pratham:url(images/pratham.jpg);--p-netra:url(images/netra.jpg);
+  --p-ceo:url(images/ceo.jpg);--p-kiwi:url(images/kiwi.jpg);--p-aagam:url(images/aagam.jpg);--p-pratham:url(images/pratham.jpg);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -323,8 +323,6 @@ html.ink .tick.inked path{stroke-dashoffset:0}
 @media (min-width:761px){
   .badges{grid-template-columns:repeat(6,minmax(0,1fr))}
   .badges>.hang{grid-column:span 2}
-  .badges>.hang.pair:nth-last-child(2){grid-column:2/4}
-  .badges>.hang.pair:last-child{grid-column:4/6}
 }
 .crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px}
 .crew .solo{max-width:none}
@@ -668,7 +666,7 @@ html.is-dry .clients-run .star{display:inline}
       <div class="row"><ol class="toc">
         <li><a href="/work"><span class="toc-t"><b>The work</b><span>Our clients, and 27 cold mails</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 02</span></a></li>
         <li><a href="/services"><span class="toc-t"><b>Services</b><span>What we make, and how it works</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 03</span></a></li>
-        <li><a href="/about"><span class="toc-t"><b>About</b><span>Six people. One red pen.</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 04</span></a></li>
+        <li><a href="/about"><span class="toc-t"><b>About</b><span>Four people. One red pen.</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 04</span></a></li>
         <li><a href="/self-published"><span class="toc-t"><b>Self-published</b><span>Things nobody briefed us on</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 05</span></a></li>
         <li><a href="/contact"><span class="toc-t"><b>Contact</b><span>Four blanks and you're done</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 06</span></a></li>
       </ol></div>
@@ -1016,7 +1014,7 @@ Would love to tell you more if this sounds interesting.</p>
     </section>
 
     <section class="sec" id="team" aria-labelledby="team-title">
-      <div class="row sec-head"><div><p class="eyebrow">The team</p><h2 class="h2" id="team-title">Meet the team.</h2></div><p class="note only-wet">it's a small team. slightly less small now.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">The team</p><h2 class="h2" id="team-title">Meet the team.</h2></div><p class="note only-wet">it's a small team. on purpose.</p></div>
       <div class="row only-wet"><div class="wide">
         <div class="badges">
           <div class="boss">
@@ -1024,22 +1022,18 @@ Would love to tell you more if this sounds interesting.</p>
             <p class="note side"><span class="arr">&larr; </span>handed these out. kept Chief Overthinker.</p>
           </div>
           <div class="hang" style="--strap:68px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; STAFF</div><div class="ph" role="img" aria-label="Kiwi pulling a face, very close to the camera, in the mountains" style="--img:var(--p-kiwi)"></div><div class="b-body"><span class="role">Head of First Reactions</span><span class="who">Kiwi</span><span class="dept">Dept &middot; Long-form and editing</span><p class="idl">Employee No. 002 &middot; Access: every first draft</p><div class="code"></div></div></div><p class="note">his face when a draft isn't ready. you'll never see that draft.</p></div>
-          <div class="hang" style="--strap:46px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; STAFF</div><div class="ph" role="img" aria-label="Mihir in a cap and silver wraparound sunglasses, in the mountains" style="--img:var(--p-mihir)"></div><div class="b-body"><span class="role">Head of Deadpan</span><span class="who">Mihir Karia</span><span class="dept">Dept &middot; Social media</span><p class="idl">Employee No. 003 &middot; Access: the window seat</p><div class="code"></div></div></div><p class="note">knows what's trending. dresses like 2002 anyway.</p></div>
           <div class="hang" style="--strap:78px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; STAFF</div><div class="ph" role="img" aria-label="Aagam in headphones, half out of the frame, waving" style="--img:var(--p-aagam)"></div><div class="b-body"><span class="role">Head of Deep Work</span><span class="who">Aagam Mehta</span><span class="dept">Dept &middot; Websites</span><p class="idl">Employee No. 004 &middot; Access: headphones on</p><div class="code"></div></div></div><p class="note">he'll wave. he won't take the headphones off.</p></div>
-          <div class="hang pair" style="--strap:58px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; ON CALL</div><div class="ph" role="img" aria-label="Pratham crouching against a wall painted with the words trust, trust who?, finger on his chin" style="--img:var(--p-pratham)"></div><div class="b-body"><span class="role">Head of Paid Attention</span><span class="who">Pratham Cashewvala</span><span class="dept">Dept &middot; Performance marketing</span><p class="idl">Employee No. 005 &middot; Access: the ad account, on a budget</p><div class="code"></div></div></div><p class="note">the wall asked 'trust who?'. he answered with a dashboard.</p></div>
-          <div class="hang pair" style="--strap:72px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; ON CALL</div><div class="ph" role="img" aria-label="Netra lying back with a hand behind his head, in glasses and a cap" style="--img:var(--p-netra)"></div><div class="b-body"><span class="role">Chief Till Officer</span><span class="who">Netra Vasoya</span><span class="dept">Dept &middot; Product engineering, POS</span><p class="idl">Employee No. 006 &middot; Access: the billing counter</p><div class="code"></div></div></div><p class="note">builds what rings you up.</p></div>
+          <div class="hang" style="--strap:58px"><div class="badge"><div class="band">THE DRY TEXT CO. &middot; ON CALL</div><div class="ph" role="img" aria-label="Pratham crouching against a wall painted with the words trust, trust who?, finger on his chin" style="--img:var(--p-pratham)"></div><div class="b-body"><span class="role">Head of Paid Attention</span><span class="who">Pratham Cashewvala</span><span class="dept">Dept &middot; Performance marketing</span><p class="idl">Employee No. 005 &middot; Access: the ad account, on a budget</p><div class="code"></div></div></div><p class="note">the wall asked 'trust who?'. he answered with a dashboard.</p></div>
         </div>
         <p class="reports">Reports to: see above.</p>
       </div></div>
       <div class="row only-dry"><div class="crew">
         <figure class="solo"><div class="ph" role="img" aria-label="Granth Hirapara" style="--img:var(--p-ceo)"></div><figcaption><span class="role">Granth Hirapara</span><span class="who">Founder and CEO</span></figcaption></figure>
         <figure class="solo"><div class="ph" role="img" aria-label="Kiwi" style="--img:var(--p-kiwi)"></div><figcaption><span class="role">Kiwi</span><span class="who">Long-form and editing</span></figcaption></figure>
-        <figure class="solo"><div class="ph" role="img" aria-label="Mihir Karia" style="--img:var(--p-mihir)"></div><figcaption><span class="role">Mihir Karia</span><span class="who">Social media</span></figcaption></figure>
         <figure class="solo"><div class="ph" role="img" aria-label="Aagam Mehta" style="--img:var(--p-aagam)"></div><figcaption><span class="role">Aagam Mehta</span><span class="who">Websites</span></figcaption></figure>
         <figure class="solo"><div class="ph" role="img" aria-label="Pratham Cashewvala" style="--img:var(--p-pratham)"></div><figcaption><span class="role">Pratham Cashewvala</span><span class="who">Performance marketing</span></figcaption></figure>
-        <figure class="solo"><div class="ph" role="img" aria-label="Netra Vasoya" style="--img:var(--p-netra)"></div><figcaption><span class="role">Netra Vasoya</span><span class="who">Product engineering</span></figcaption></figure>
       </div></div>
-      <div class="row"><p class="body" style="margin-top:34px"><span class="only-wet">Six people. One red pen. </span>You always talk to the person actually writing it.</p></div>
+      <div class="row"><p class="body" style="margin-top:34px"><span class="only-wet">Four people. One red pen. </span>You always talk to the person actually writing it.</p></div>
     </section>
 
     <section class="sec" aria-labelledby="a-cta-title">
