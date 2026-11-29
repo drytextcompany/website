@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to ask a client for a referral without it being awkward | The Dry Text Co.</title>
+<meta name="description" content="Every business says "do refer us if you know anyone", and nobody is referred. How to ask a happy client for one introduction, and write it for them.">
+<meta name="theme-color" content="#FBFBF9">
+<link rel="alternate" type="application/rss+xml" title="Longhand | The Dry Text Co." href="/feed.xml">
+<link rel="canonical" href="https://www.thedrytextco.in/longhand/asking-for-a-referral">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.thedrytextco.in/longhand/asking-for-a-referral">
+<meta property="og:site_name" content="The Dry Text Co.">
+<meta property="og:title" content="How to ask a client for a referral without it being awkward | The Dry Text Co.">
+<meta property="og:description" content="Every business says "do refer us if you know anyone", and nobody is referred. How to ask a happy client for one introduction, and write it for them.">
+<meta property="og:image" content="https://www.thedrytextco.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GH7FLZX4QP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GH7FLZX4QP');
+</script>
+<!-- icons come from real files, added by build.py -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&display=swap">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+(function (d) {
+  var isHome = false;
+  var r = d.documentElement, mm = window.matchMedia, still = mm && mm('(prefers-reduced-motion: reduce)').matches, seen = false;
+  var mode = 'page';
+  try { mode = localStorage.getItem('siteMode') || (localStorage.getItem('dryMode') === '1' ? 'dry' : 'page'); } catch (e) {}
+  // God mode is parked for now: anyone who left the site in it comes back to the page as written
+  if (mode === 'dry') r.classList.add('is-dry');
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+  if (/[?&]nointro\b/.test(location.search)) seen = true;
+  if (!still) {
+    r.classList.add('ink', 'hero-wait');
+    if (isHome && !seen && !r.classList.contains('is-dry')) r.classList.add('intro');
+    setTimeout(function () { if (!window.__inkReady) r.classList.remove('ink', 'hero-wait', 'intro'); }, 4000);
+  }
+  if (mm && mm('(hover: hover) and (pointer: fine)').matches) r.classList.add('cur');
+})(document);
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.thedrytextco.in/#org","name":"The Dry Text Co.","alternateName":["Dry Text Co.","The Dry Text Company","Dry Text","DryText","thedrytextco"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thedrytextco.in/"},{"@type":"ListItem","position":2,"name":"Longhand","item":"https://www.thedrytextco.in/longhand"},{"@type":"ListItem","position":3,"name":"Asking for a referral","item":"https://www.thedrytextco.in/longhand/asking-for-a-referral"}]},{"@type":"BlogPosting","headline":"Asking a happy client for a referral without making it awkward","description":"Every business says \"do refer us if you know anyone\", and nobody is referred. How to ask a happy client for one introduction, and write it for them.","url":"https://www.thedrytextco.in/longhand/asking-for-a-referral","datePublished":"2026-11-29","dateModified":"2026-11-29","author":{"@type":"Person","name":"Granth Hirapara"},"publisher":{"@id":"https://www.thedrytextco.in/#org"},"image":"https://www.thedrytextco.in/og-image.png","inLanguage":"en-IN","isPartOf":{"@type":"Blog","@id":"https://www.thedrytextco.in/longhand","url":"https://www.thedrytextco.in/longhand","name":"Longhand"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/" data-nav="home">The Dry Text Co.</a>
+    <div class="nav-wrap" id="navWrap">
+      <nav class="nav" aria-label="Main">
+        <a href="/work" data-nav="work">Work</a>
+        <a href="/services" data-nav="services">Services</a>
+        <a href="/self-published" data-nav="self-published">Self-published</a>
+        <a href="/about" data-nav="about">About</a>
+        <a href="/longhand" aria-current="page" data-nav="longhand">Longhand</a>
+      </nav>
+      <a class="hire-link" href="/contact" data-nav="contact"><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M24 34C18 10 176 4 188 26C198 50 34 60 12 38C4 28 34 12 74 9"/></svg>Hire the pen</a>
+    </div>
+    <button class="dry-toggle" id="dryToggle" type="button" aria-pressed="false" aria-label="Dry mode" title="For clients here for business, not banter."><span class="sw" aria-hidden="true"></span><span class="lbl" aria-hidden="true">Dry<span class="lbl-x"> mode</span></span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navWrap">Menu</button>
+  </div>
+</header>
+<main id="main">
+<div class="page" data-page="longhand-asking-for-a-referral">
+<div class="book">
+  <header class="page-head row">
+    <div>
+      <p class="eyebrow">Longhand &middot; words</p>
+      <h1 class="h1" tabindex="-1" data-reveal>Ask a happy client to refer &ldquo;anyone&rdquo; and they will think of no one.</h1>
+      <p class="lede">Clients who liked the work are glad to send people your way. Most never do, because the request gave them nobody to picture and nothing to forward.</p>
+      <p class="nt-meta"><span>Granth Hirapara</span><span>29 November 2026</span><span>7 minute read</span></p>
+    </div>
+    <p class="note">do refer us if you know anyone. he knows four hundred people. none of them is anyone.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="rf-1">
+    <div class="row"><div class="prose">
+      <p>A CA in Satellite spends three weeks sorting out a trading firm's GST notices. The owner calls to say thank you. &ldquo;You saved us, really. Anything you need, just tell me.&rdquo; She says what everyone says: &ldquo;Please refer us if you know anyone.&rdquo; He says of course, and he means it.</p>
+      <p>Nobody is referred. He has not forgotten her, and he was not being polite. He knows a few hundred people, and &ldquo;anyone&rdquo; is not a description he can match to one of them on a busy Tuesday.</p>
+
+      <h2 id="rf-1">&ldquo;Anyone&rdquo; is nobody</h2>
+      <p>A referral asks a client to do three things for you: think of a particular person, decide you are right for them, and write a message introducing you. &ldquo;If you know anyone&rdquo; leaves all three to them. Most people, however grateful, never get past the first.</p>
+      <p>So narrow it until a face comes to mind. Describe the person by their situation, which your client will notice in conversation, instead of by their industry. &ldquo;If you hear of another trader who has just had a GST notice and is worried about it, I'd be glad to help them the way I helped you.&rdquo; Your client will not remember the sentence. They will remember the situation when a friend mentions a notice at a wedding.</p>
+      <p>One situation per ask. Give them a list of six kinds of client and they will remember none of them.</p>
+
+      <h2>Ask when they say thank you</h2>
+      <p>The easiest moment is the one they hand you: the call, the message or the review where they say the work went well. Reply to the compliment, and make the ask in the same reply. A week later it is a favour you came back for. That day it is part of the same conversation.</p>
+      <p>If you also want a testimonial, keep the two requests in separate messages, a few days apart. Two favours in one message is one too many. <a href="/longhand/how-to-ask-for-a-testimonial">The testimonial piece</a> covers that request on its own.</p>
+
+      <h2>Write the message they will forward</h2>
+      <p>This is the part most businesses skip, and it decides whether the referral happens. Even a client who thinks of the right person still has to describe you. Most will either put it off or send &ldquo;Contact this CA, very good&rdquo; with your number. The friend receives a compliment and a phone number, and nothing to act on.</p>
+      <p>So send your client a short note they can forward as it is. Write it in the third person, so it reads as though they wrote it, and keep it to what the friend needs:</p>
+      <ul>
+        <li><b>Who you are and what you do</b>, in one plain line.</li>
+        <li><b>The situation you help with</b>, the same one you described when you asked.</li>
+        <li><b>What happens if they get in touch</b>: a call, a first meeting, a look at the papers.</li>
+        <li><b>How to reach you</b>, with your name on it, so the friend is not messaging a switchboard.</li>
+      </ul>
+      <p>For the CA: &ldquo;Meera Shah is a CA in Satellite who handles GST notices for traders and small manufacturers. She sorted ours out in three weeks. Send her a photo of the notice on WhatsApp and she will tell you within a day what it means and what it will take. Her number is below.&rdquo;</p>
+      <p class="pull">A referral is a message your client has to write for you. Write it for them.</p>
+      <p>Add one line of your own above it: &ldquo;Change it, or ignore it, whatever is easier.&rdquo; Most people will forward it untouched, which was the idea.</p>
+
+      <h2>Say what happens to their friend</h2>
+      <p>Behind most hesitant referrals is one quiet worry. If your client sends a friend to you, and you call that friend four times and push a package on them, your client hears about it at the next family function. So say what you will and will not do. &ldquo;I'll reply the same day, and if it's not something I can help with, I'll tell them so.&rdquo; That line answers the question your client was weighing and would never ask out loud.</p>
+
+      <h2>Leave the reward out of the first ask</h2>
+      <p>Some businesses lead with a discount, a voucher or a cut of the first bill. That suits a shop or a clinic, where referrals come often and both sides understand the offer. For a service a client has just thanked you for, money in the first message turns a favour into a scheme, and plenty of people would rather not be in a scheme. That is an opinion. Thank them properly afterwards instead.</p>
+
+      <h2>Close the loop</h2>
+      <p>When the friend gets in touch, tell your client. &ldquo;Rakesh called this morning. Thank you for sending him.&rdquo; If the work goes ahead, say that too, leaving out anything the friend would not want shared. A client who hears that an introduction went well has a reason to make another. A client who hears nothing has no way of knowing it mattered.</p>
+      <p>And if nothing comes of it, do not chase. One ask and one message to forward, then leave it alone. A client asked a second time starts to feel the thank-you call was a sales call.</p>
+
+      <h2>Try it this week</h2>
+      <p>Pick the three clients who were happiest with your work this year. For each, write one sentence describing the person you would like them to send, and one message they could forward. Send them one at a time, by name, and never as a <a href="/longhand/whatsapp-broadcast-messages">broadcast</a>. If the forwardable message will not come out right, <a href="/#one-line">send it to us</a>: we rewrite one line for free, within a day. For the rest of what your clients read about you, <a href="/contact">that is what we do</a>.</p>
+    </div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="rf-cta">
+    <div class="row"><div><h2 class="h2" id="rf-cta">Every client promises to refer you, and nobody ever calls?</h2><div class="ctas"><a class="btn" href="/contact">Hire the pen</a><a class="pen-link" href="/longhand/how-to-ask-for-a-testimonial">How to ask for a testimonial you can use</a></div></div></div>
+  </section>
+<section class="sec nx" aria-labelledby="nx-h"><div class="row sec-head"><div><p class="eyebrow">Read next</p><h2 class="h2" id="nx-h">More Longhand.</h2></div></div><div class="row"><ul class="nx-list"><li><a href="/longhand/payment-reminder"><span class="nx-t">Payment reminders that get the invoice paid without souring the client</span><span class="nx-b">Most payment reminders grovel or threaten. How to write one that gets the invoice paid and keeps the client.</span></a></li><li><a href="/longhand/case-study-without-naming-the-client"><span class="nx-t">Writing a case study when the client won't let you name them</span><span class="nx-b">The client said no to the logo, so the case study never got written. How to write one that works without a name.</span></a></li><li><a href="/longhand/brochures"><span class="nx-t">Brochures: does anyone read them, and what to put in the one they do</span><span class="nx-b">Most brochures go in a drawer. The one that gets read is read by someone who wasn't in the meeting.</span></a></li><li><a href="/longhand/how-to-write-an-faq-page"><span class="nx-t">Writing an FAQ page from the questions people actually ask</span><span class="nx-b">Most FAQ pages answer questions nobody asked. Where the real ones are, and how to answer them in one line.</span></a></li><li><a href="/longhand/writing-a-hoarding"><span class="nx-t">Writing a hoarding: seven words at sixty kilometres an hour</span><span class="nx-b">A hoarding gets one glance from someone driving at sixty. Seven words is plenty. Here is what to cut.</span></a></li><li><a href="/longhand/following-up-on-a-quote"><span class="nx-t">Following up on a quote after the silence, without sounding desperate</span><span class="nx-b">The quote went out and the client went quiet. How to follow up with something they can actually reply to.</span></a></li></ul></div></section></div>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-tag only-wet">Don't go by the name, cuz we cheesy.</p>
+    <p class="foot-joke only-wet">Proofread seven times. Typos found: probably one.</p>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="/brand">Brand kit</a>
+      <a href="https://www.instagram.com/thedrytextco/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/the-dry-text-co/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:info@thedrytextco.in">Email</a>
+      <a href="https://wa.me/917016227880" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+    <p class="copy">&copy; <span id="yr">2026</span> The Dry Text Co., Ahmedabad</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dock" id="dock" hidden>
+  <div class="dock-menu" id="dockMenu" hidden>
+    <button type="button" id="notesPdf">Download as PDF</button>
+    <a id="notesSend" href="https://wa.me/917016227880" target="_blank" rel="noopener">Send them to us</a>
+    <button type="button" id="notesClear">Clear all comments</button>
+    <p>Your comments stay in this browser. Nothing leaves it unless you send it.</p>
+  </div>
+  <button class="dock-btn" id="dockBtn" type="button" aria-expanded="false" aria-controls="dockMenu">&#9998; <span id="dockCount">0 comments</span></button>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

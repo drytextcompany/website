@@ -6,7 +6,28 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 26 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>Order confirmations and delivery updates customers actually read</title>
+    <link>https://www.thedrytextco.in/longhand/order-confirmation-and-delivery-messages</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/order-confirmation-and-delivery-messages</guid>
+    <description>The messages customers wait for, and most say nothing. What each update should say, starting with the date.</description>
+    <pubDate>Mon, 30 Nov 2026 09:04:00 +0530</pubDate>
+  </item>
+  <item>
+    <title>Asking a happy client for a referral without making it awkward</title>
+    <link>https://www.thedrytextco.in/longhand/asking-for-a-referral</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/asking-for-a-referral</guid>
+    <description>"Refer us if you know anyone" gets nobody. How to ask for one introduction, and write the message for them.</description>
+    <pubDate>Sun, 29 Nov 2026 09:04:00 +0530</pubDate>
+  </item>
+  <item>
+    <title>The Instagram bio: 150 characters that say what you sell and where</title>
+    <link>https://www.thedrytextco.in/longhand/instagram-bio</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/instagram-bio</guid>
+    <description>Most business bios are a slogan and three sparkles. How to say what you sell, where, and what to do next.</description>
+    <pubDate>Sat, 28 Nov 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The founder bio for a speaker introduction, a panel or a press note</title>
     <link>https://www.thedrytextco.in/longhand/founder-bio</link>
@@ -160,27 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/brochures</guid>
     <description>Most brochures go in a drawer. The one that gets read is read by someone who wasn't in the meeting.</description>
     <pubDate>Mon, 26 Oct 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Should your website show prices?</title>
-    <link>https://www.thedrytextco.in/longhand/should-your-website-show-prices</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/should-your-website-show-prices</guid>
-    <description>Price on request feels safe and reads as expensive. When to show the number, and how to write it.</description>
-    <pubDate>Sun, 25 Oct 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing a price increase message customers don't leave over</title>
-    <link>https://www.thedrytextco.in/longhand/price-increase-message</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/price-increase-message</guid>
-    <description>Most price increase messages apologise for a paragraph and hide the number. Put the number first.</description>
-    <pubDate>Sat, 24 Oct 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing a case study when the client won't let you name them</title>
-    <link>https://www.thedrytextco.in/longhand/case-study-without-naming-the-client</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/case-study-without-naming-the-client</guid>
-    <description>The client said no to the logo, so the case study never got written. How to write one that works without a name.</description>
-    <pubDate>Fri, 23 Oct 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
