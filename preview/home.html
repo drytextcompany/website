@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home, redesign direction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--paper:#FBFBF9;--ink:#16161A;--ink-2:#3A3A40;--red:#D2232A;--blue:#2F5BD3;--margin:#F2B8B8;--grey:#6B6A6F;--rule:#E6E4DE;--sheet:#fff;
+  --serif:"Newsreader",Georgia,serif;--pen:"Kalam",cursive;--mono:"JetBrains Mono",ui-monospace,monospace;
+  --maxw:1240px;--pad:clamp(20px,5vw,64px);
+  /* one spacing scale, one type scale */
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+  --t-hero:clamp(56px,9vw,128px);--t-h2:clamp(36px,4.6vw,60px);--t-h3:clamp(22px,2.2vw,28px);--t-lede:clamp(20px,1.9vw,24px);--t-body:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 var(--s2)}
+.h2{font-size:var(--t-h2);font-weight:500;letter-spacing:-.02em;line-height:1.02;margin:0}
+.note{font-family:var(--pen);font-weight:700;color:var(--red);font-size:21px;line-height:1.25;margin:0}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;background:var(--ink);color:#fff;border-radius:999px;font-family:var(--mono);font-size:13px;text-decoration:none}
+.pen-link{font-family:var(--pen);font-weight:700;font-size:24px;color:var(--red);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:7px}
+.sec{padding:var(--s6) 0;border-top:1px solid var(--rule)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);margin-bottom:var(--s5)}
+.head .note{max-width:260px;text-align:right}
+
+/* bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(251,251,249,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:var(--s4);height:72px}
+.brand{font-size:22px;font-weight:500;text-decoration:none}
+.nav{display:flex;gap:28px;margin-left:auto;font-family:var(--mono);font-size:13px}
+.nav a{text-decoration:none}
+.top .btn{height:40px;padding:0 18px;font-size:12px}
+.toggle{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--grey)}
+.toggle i{width:34px;height:20px;border-radius:99px;background:#D9D7D0;position:relative}
+.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+
+/* hero: the name, then the work, side by side */
+.hero{padding:var(--s5) 0 var(--s6);position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s5);align-items:center}
+.name{font-size:var(--t-hero);font-weight:500;letter-spacing:-.035em;line-height:.95;margin:var(--s4) 0 var(--s4);position:relative}
+.name .dry{position:relative;color:var(--grey)}
+.name .dry::after{content:"";position:absolute;left:-4%;right:-4%;top:54%;height:.06em;background:var(--red);border-radius:9px;transform:rotate(-4deg)}
+.name .cheesy{position:absolute;left:.1em;top:-.62em;font-family:var(--pen);font-weight:700;color:var(--red);font-size:.5em;transform:rotate(-6deg)}
+.name .co{position:relative;display:inline-block}
+.name .co svg{position:absolute;left:-12%;top:-14%;width:124%;height:128%;overflow:visible}
+.lede{font-size:var(--t-lede);line-height:1.45;color:var(--ink-2);max-width:30ch;margin:0 0 var(--s4)}
+.ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.hero-notes{display:flex;gap:var(--s4);margin-top:var(--s5)}
+.hero-notes .note{font-size:19px;max-width:230px}
+/* the work, as a stack on the desk */
+.desk{position:relative;height:560px}
+.frame{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.04),0 30px 60px rgba(32,28,20,.18)}
+.frame .bar{height:30px;background:#E9E6E0;display:flex;align-items:center;gap:6px;padding:0 12px}
+.frame .bar span{width:9px;height:9px;border-radius:50%;background:#FF5F57}
+.frame .bar span:nth-child(2){background:#FEBC2E}.frame .bar span:nth-child(3){background:#28C840}
+.f-site{left:0;top:30px;width:92%;transform:rotate(-2deg)}
+.f-phone{right:0;bottom:0;width:31%;border-radius:22px;border:6px solid #111;transform:rotate(4deg)}
+.desk .tag{position:absolute;font-family:var(--pen);font-weight:700;color:var(--red);font-size:19px}
+.desk .t1{left:4%;top:-6px;transform:rotate(-3deg)}
+.desk .t2{right:33%;bottom:40px;text-align:right;transform:rotate(-2deg)}
+
+/* proof */
+.proof{padding:var(--s4) 0;border-top:1px solid var(--rule)}
+.proof .wrap{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
+.proof .eyebrow{margin:0;white-space:nowrap}
+.logos{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;flex:1;justify-content:space-between}
+.logo{height:34px;filter:grayscale(1);opacity:.7}
+.mask{display:inline-block;height:34px;background:var(--ink-2);opacity:.75;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+/* selected work */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none}
+.card .pic{background:#EFEDE8;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .txt{padding:var(--s3) var(--s3) 28px}
+.card .kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.card h3{font-size:var(--t-h3);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:10px 0 8px}
+.card p{margin:0;color:var(--ink-2);font-size:16.5px;line-height:1.5}
+.c-big{grid-column:span 7}.c-big .pic{height:400px}
+.c-side{grid-column:span 5}
+.paper{flex:1;padding:var(--s4);background:#F5F1E8;font-size:15px}
+.paper .rail{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid var(--ink);padding-bottom:8px}
+.paper b{display:block;font-size:30px;font-weight:500;line-height:1.08;margin:18px 0 10px;letter-spacing:-.01em}
+.paper .guj{font-size:18px;color:var(--ink-2)}
+.c-third{grid-column:span 4}
+.mails{flex:1;padding:var(--s3);display:grid;gap:8px;background:#F4F3EF}
+.mails div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
+.mails div small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--grey);text-transform:uppercase}
+.c-half{grid-column:span 6}
+.post{flex:1;padding:var(--s4);background:#F4F3EF;font-size:15.5px}
+.post .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.post b{display:block;font-size:24px;font-weight:500;margin:12px 0 8px}
+.post p{margin:0;color:var(--ink-2)}
+.stamp{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-family:var(--pen);font-weight:700;font-size:17px;padding:4px 12px;border-radius:3px;transform:rotate(3deg)}
+.more{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s4)}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.svc{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--rule)}
+.svc:nth-child(3n+2),.svc:nth-child(3n){padding-left:var(--s4);border-left:1px solid var(--rule)}
+.svc .n{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.svc h3{font-size:var(--t-h3);font-weight:500;margin:10px 0 8px}
+.svc p{margin:0;color:var(--ink-2);font-size:16.5px}
+.svc .note{font-size:17px;margin-top:14px}
+
+/* shelf */
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.shelf .pic{height:300px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:var(--s3);height:300px;background:#1D1715;overflow:hidden}
+.phones img{border-radius:14px}
+
+/* contact */
+.hire{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s5);align-items:start}
+.fill{font-size:clamp(28px,3.2vw,42px);line-height:1.6;margin:0 0 var(--s4)}
+.blank{display:inline-block;min-width:200px;border-bottom:2px solid var(--ink);font-family:var(--pen);font-weight:700;color:#9A988F;padding:0 8px;line-height:1.2}
+.quote{border-left:3px solid var(--red);padding-left:var(--s3)}
+.quote p{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.foot{padding:var(--s5) 0;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--grey)}
+
+@media (max-width:900px){
+  .nav,.toggle{display:none}
+  .hero::before{display:none}
+  .hero-grid,.hire{grid-template-columns:1fr}
+  .desk{height:420px;margin-top:var(--s3)}
+  .hero-notes{flex-direction:column;gap:var(--s2)}
+  .head{flex-direction:column;align-items:flex-start}.head .note{text-align:left}
+  .work{grid-template-columns:1fr}.c-big,.c-side,.c-half{grid-column:auto}.c-big .pic{height:240px}
+  .svcs{grid-template-columns:1fr}.svc,.svc:nth-child(3n+2),.svc:nth-child(3n){padding:var(--s3) 0;border-left:0}
+  .shelf{grid-template-columns:1fr}
+  .logos{gap:var(--s4);justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">The Dry Text Co.</a>
+  <nav class="nav"><a href="#">Work</a><a href="#">Services</a><a href="#">Self-published</a><a href="#">About</a><a href="#">Longhand</a></nav>
+  <span class="toggle"><i></i>Dry mode</span>
+  <a class="btn" href="#">Hire the pen</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">Words, websites and the tools behind them · Ahmedabad</p>
+    <h1 class="name">The <span class="dry">Dry<span class="cheesy">Cheesy</span></span> Text <span class="co">Co.<svg viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path d="M60 6C100 4 118 22 116 40C114 62 80 76 50 74C20 72 4 58 5 40C6 20 30 8 64 7" fill="none" stroke="#D2232A" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+    <p class="lede">We build shopfronts. Not the wooden kind: the website, the words on it, and the tools behind it. For brands that want to sound like someone, not something.</p>
+    <div class="ctas"><a class="btn" href="#">See the work</a><a class="pen-link" href="#">Hire the pen</a></div>
+    <div class="hero-notes"><p class="note">don't go by the name.</p><p class="note">co. as in company. and cold coffee.</p></div>
+  </div>
+  <div class="desk" aria-hidden="true">
+    <div class="frame f-site"><div class="bar"><span></span><span></span><span></span></div><img src="/images/work/lakhani-website.jpg" alt=""></div>
+    <div class="frame f-phone"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""></div>
+    <span class="tag t1">a money site. written, designed, built.</span>
+    <span class="tag t2">a cafe menu that<br>follows the sky &rarr;</span>
+  </div>
+</div></section>
+
+<section class="proof"><div class="wrap">
+  <p class="eyebrow">Brands that said yes</p>
+  <div class="logos">
+    <span class="mask" style="--m:url(/images/clients/agvelio.png);width:114px"></span>
+    <span class="mask" style="--m:url(/images/clients/thekkedaar.png);width:102px"></span>
+    <span class="mask" style="--m:url(/images/clients/seleqt.png);width:150px;height:28px"></span>
+    <img class="logo" src="/images/clients/lakhani.png" alt="Lakhani Investment" style="height:40px">
+    <img class="logo" src="/images/clients/napkeen.svg" alt="Napkeen" style="height:28px">
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Work you can open,<br>not just read about.</h2></div><p class="note">a favourite. don't tell the other three.</p></div>
+  <div class="work">
+    <a class="card c-big" href="#"><div class="pic"><img src="/images/work/lakhani-website.jpg" alt=""></div><span class="stamp">live</span>
+      <div class="txt"><span class="kind">Website · Lakhani Investment</span><h3>Some promises take 20 years to keep.</h3><p>A family money business since 1987, online in English and Gujarati. Twenty-three calculators and a headline you can drag.</p></div></a>
+    <a class="card c-side" href="#"><div class="paper"><div class="rail"><span>Lakhani Investment · Rajula</span><span>Fortnightly · free</span></div><b>A single sheet that goes out with the local paper, every fifteen days.</b><span class="guj">પૈસાની પરબ · the water-stall for money</span></div>
+      <div class="txt"><span class="kind">Print concept · in Gujarati</span><h3>A money paper for a town.</h3><p>No tips, no charts. Money as an ordinary thing to talk about.</p></div></a>
+    <a class="card c-half" href="#"><div class="mails"><div><small>Hospitals in Surat</small>The one patient your doctors never examine</div><div><small>Zydus</small>Something we'd like to do at Zydus</div><div><small>Metas Adventist</small>No stethoscopes. Just financial questions.</div></div>
+      <div class="txt"><span class="kind">Outreach · SELEQT · 12 mails</span><h3>One programme, twelve doors.</h3><p>Mails to hospitals in Ahmedabad and Surat, each written for the one reading it.</p></div></a>
+    <a class="card c-half" href="#"><div class="post"><span class="who">SELEQT Wealth · LinkedIn</span><b>The paradox of successful doctors.</b><p>A person spends nearly 30% of their life learning how to become successful. Then they spend the next 30% being too busy to understand what that success is doing to their life.</p></div>
+      <div class="txt"><span class="kind">LinkedIn · 6 posts · ghostwritten</span><h3>Posts that sound like the person.</h3><p>The credit is theirs. The red pen was ours.</p></div></a>
+  </div>
+  <div class="more"><span class="eyebrow" style="margin:0">On the bench: SELEQT, SELEQTED, Napkeen</span><a class="pen-link" href="#">See all the work</a></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">What we make</p><h2 class="h2">If it has words, we write it.<br>If it needs a site, we build it.</h2></div><p class="note">pick one. or all six.</p></div>
+  <div class="svcs">
+    <div class="svc"><span class="n">01</span><h3>Content</h3><p>Website copy, SEO, long-form and ghostwriting.</p><p class="note">the words people read before they trust you.</p></div>
+    <div class="svc"><span class="n">02</span><h3>Websites</h3><p>Written, designed and shipped by the same people.</p><p class="note">yes, this one too.</p></div>
+    <div class="svc"><span class="n">03</span><h3>Marketing</h3><p>Captions, LinkedIn, newsletters, launches.</p></div>
+    <div class="svc"><span class="n">04</span><h3>Advertising</h3><p>Scripts, headlines, taglines, campaign lines.</p></div>
+    <div class="svc"><span class="n">05</span><h3>Branding</h3><p>Naming, voice, and the rules for sounding like you.</p></div>
+    <div class="svc"><span class="n">06</span><h3>Strategy</h3><p>What to say, where and when, before a word is written.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><p class="eyebrow">Self-published</p><h2 class="h2">Things nobody briefed us on.</h2></div><p class="note">the client was us. the client was difficult.</p></div>
+  <div class="shelf">
+    <a class="card" href="#"><div class="pic"><img src="/images/shelf/faro-gurukul.jpg" alt=""></div><div class="txt"><span class="kind">First street in prototype</span><h3>Faro Ahmedabad</h3><p>Ahmedabad's market streets in 3D. Walk one from your phone.</p></div></a>
+    <a class="card" href="#"><div class="phones"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dialtone.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dog-ear.jpg" alt=""></div><div class="txt"><span class="kind">Three demo cafes, live</span><h3>NommNomm</h3><p>Ordering and billing for cafes, designed for one cafe at a time.</p></div></a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap hire">
+  <div><p class="eyebrow">Contact</p><h2 class="h2" style="margin-bottom:var(--s4)">Hire the pen.</h2>
+    <p class="fill">Hi, I'm <span class="blank">your name</span> from <span class="blank">your brand</span>. We need <span class="blank">a website</span> by <span class="blank">next Friday</span>.</p>
+    <div class="ctas"><a class="btn" href="#">Send on WhatsApp</a><a class="pen-link" href="#">Send by email instead</a></div></div>
+  <div class="quote"><p>&ldquo;Very Gen Z approach.&rdquo;</p><span class="eyebrow">An actual client</span><p class="note" style="margin-top:var(--s2)">we've decided it's a compliment.</p></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">Don't go by the name, cuz we cheesy. · © 2026 The Dry Text Co., Ahmedabad</div></footer>
+</body>
+</html>
