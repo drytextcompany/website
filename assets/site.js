@@ -387,10 +387,12 @@
     });
   });
 
-  // The red pen. Every red mark on the page is made by one pen, one at a time and in page order, as it
-  // comes into view: the strike through Dry, "Cheesy", the ring round Co., the margin notes, the ticks.
-  // Between jobs it goes back to its ink pot in the bottom-right corner and dips. Dry mode hides it and
-  // it waits; without motion the marks are simply there.
+  // The red pen. Every red mark on the page is made by one pen, one at a time and in page order, and
+  // only while it is on screen: the strike through Dry, "Cheesy", the ring round Co., the Hire circle,
+  // the margin notes, the ticks and the ring that moves along the services. When writing, the nib runs
+  // along the ink of each letter. Between jobs it rests in its pot. If something scrolls away before or
+  // while the pen works on it, the mark simply appears. Dry mode hides the pen; without motion the marks
+  // are just there.
   const PEN = (() => {
     if (reduce || !root.classList.contains('ink') || !('IntersectionObserver' in window)) return null;
     root.classList.add('pen');
@@ -398,47 +400,55 @@
     layer.id = 'pen';
     layer.setAttribute('aria-hidden', 'true');
     layer.innerHTML =
-      '<svg class="pot" viewBox="0 0 64 58"><path d="M10 14h44v34a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#EDE9E1" stroke="#C9C4BA" stroke-width="1.5"/>' +
-      '<path d="M12 27c7 2 13-2 20 0s13 2 20 0v21a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#D2232A"/><path d="M12 27c7 2 13-2 20 0s13 2 20 0" fill="none" stroke="#9E1A20" stroke-width="1.5"/>' +
-      '<rect x="7" y="8" width="50" height="8" rx="3" fill="#3A3A40"/></svg>' +
-      '<svg class="pen" viewBox="0 0 150 16"><path d="M0 8 14 4.4v7.2z" fill="#3A3A40"/><circle cx="1.2" cy="8" r="1.3" fill="#D2232A"/>' +
-      '<rect x="14" y="3.6" width="12" height="8.8" rx="1.6" fill="#B9B6AF"/><rect x="26" y="2.5" width="112" height="11" rx="3" fill="#D2232A"/>' +
-      '<rect x="27" y="3.3" width="110" height="3" rx="1.5" fill="#fff" opacity=".25"/><rect x="138" y="3" width="10" height="10" rx="3" fill="#9E1A20"/>' +
-      '<rect x="102" y=".6" width="32" height="3" rx="1.5" fill="#C9C7C0"/></svg>' +
-      '<svg class="pot-front" viewBox="0 0 64 58"><path d="M12 30v18a6 6 0 0 0 6 6h28a6 6 0 0 0 6-6V30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' +
-      '<path d="M17 20v28" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg>';
+      '<svg class="pot" viewBox="0 0 30 30"><path d="M5 8h20v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="#FBFBF9" stroke="#BDB8AE" stroke-width="1.2"/><rect x="3.5" y="5.4" width="23" height="3" rx="1" fill="#3A3A40"/></svg>' +
+      '<svg class="pen" viewBox="0 0 96 8"><path d="M0 4 9 1.6v4.8z" fill="#2A2A2E"/><rect x="9" y="1.4" width="6" height="5.2" rx=".8" fill="#8E8C86"/><rect x="15" y="1" width="75" height="6" rx="1.6" fill="#C8262C"/><rect x="88" y="1" width="8" height="6" rx="2" fill="#8F1B20"/></svg>' +
+      '<svg class="pot-front" viewBox="0 0 30 30"><path d="M5.6 16.5h18.8V24a2.4 2.4 0 0 1-2.4 2.4H8A2.4 2.4 0 0 1 5.6 24z" fill="#D2232A" fill-opacity=".94"/><path d="M8.6 11v12" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/></svg>';
     document.body.append(layer);
     const penEl = layer.querySelector('.pen'), pot = layer.querySelector('.pot');
-    const P = { x: 0, y: 0, a: -78, lift: 0 };
-    const place = () => {
-      penEl.style.transform = 'translate(' + P.x.toFixed(1) + 'px,' + P.y.toFixed(1) + 'px) rotate(' + P.a.toFixed(1) + 'deg) scale(' + (1 + P.lift * .06).toFixed(3) + ')';
-      penEl.style.setProperty('--lift', (2 + P.lift * 10).toFixed(1) + 'px');
+    // the pot sits at the bottom of the page's right edge, lined up with the end of the margin column
+    const placePot = () => {
+      const book = document.querySelector('.book'), small = innerWidth <= 900, size = small ? 26 : 30;
+      const right = book ? book.getBoundingClientRect().right - parseFloat(getComputedStyle(book).paddingRight) : innerWidth - 24;
+      const dock = document.getElementById('dock');
+      layer.style.setProperty('--px', Math.round(Math.min(right, innerWidth - 14) - size) + 'px');
+      layer.style.setProperty('--py', Math.round(innerHeight - size - (small ? 14 : 24) - (dock && !dock.hidden ? 62 : 0)) + 'px');
     };
-    const inPot = () => { const r = pot.getBoundingClientRect(); return { x: r.left + r.width * .52, y: r.top + r.height * .6 }; };
-    const rest = () => { Object.assign(P, inPot(), { a: -78, lift: 0 }); place(); };
-    rest();
+    const P = { x: 0, y: 0, a: -72, lift: 0 };
+    const place = () => {
+      penEl.style.transform = 'translate(' + P.x.toFixed(1) + 'px,' + P.y.toFixed(1) + 'px) rotate(' + P.a.toFixed(1) + 'deg) scale(' + (1 + P.lift * .05).toFixed(3) + ')';
+      penEl.style.setProperty('--lift', (1 + P.lift * 6).toFixed(1) + 'px');
+    };
+    const inPot = () => { const r = pot.getBoundingClientRect(); return { x: r.left + r.width * .5, y: r.top + r.height * .7 }; };
     let home = true;
-    addEventListener('resize', () => { if (home) rest(); }, { passive: true });
+    const rest = () => { placePot(); Object.assign(P, inPot(), { a: -72, lift: 0 }); place(); home = true; };
+    rest();
+    addEventListener('resize', () => { placePot(); if (home) rest(); }, { passive: true });
 
+    const ABORT = {};
+    let cur = null; // the element being worked on: if it leaves the screen, the job stops and the mark just appears
+    const gone = el => { const r = el.getBoundingClientRect(); return !r.width || r.bottom < 0 || r.top > innerHeight; };
     const frame = () => new Promise(r => requestAnimationFrame(r));
     const eio = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
     async function tween(ms, fn, ease) {
       const t0 = performance.now();
       for (;;) {
         await frame();
+        if (cur && (gone(cur) || root.classList.contains('is-dry'))) throw ABORT;
         const u = Math.min(1, (performance.now() - t0) / ms);
         fn(ease ? ease(u) : u);
         if (u >= 1) return;
       }
     }
+    const tipAt = q => { P.x = q.x; P.y = q.y; place(); };
     // flies in a low arc to wherever the target is now (it follows if the page scrolls mid-flight)
     async function fly(to, a) {
       home = false;
       const x0 = P.x, y0 = P.y, a0 = P.a, t = to(), d = Math.hypot(t.x - x0, t.y - y0);
-      await tween(Math.max(240, Math.min(720, 200 + d * .5)), u => {
+      if (d < 3) { tipAt(t); return; }
+      await tween(Math.max(140, Math.min(640, 140 + d * .45)), u => {
         const q = to();
         P.x = x0 + (q.x - x0) * u;
-        P.y = y0 + (q.y - y0) * u - Math.sin(Math.PI * u) * Math.min(70, d * .14);
+        P.y = y0 + (q.y - y0) * u - Math.sin(Math.PI * u) * Math.min(56, d * .12);
         P.a = a0 + (a - a0) * u;
         P.lift = Math.sin(Math.PI * u);
         place();
@@ -446,15 +456,112 @@
       P.lift = 0;
       place();
     }
-    const tipAt = (x, y) => { P.x = x; P.y = y; place(); };
 
-    // follows an SVG path (the ring round Co., a tick) and draws it as it goes
-    async function trace(path, ms) {
+    // Letters. Each glyph is drawn once on a small canvas in its own font; the nib's route through it runs
+    // left to right but stays on the ink, sweeping up and down through the strokes the way a hand does.
+    const routes = new Map(), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    function route(text, font) {
+      const key = font + '|' + text;
+      if (routes.has(key)) return routes.get(key);
+      cx.font = font;
+      const m = cx.measureText(text), asc = Math.ceil(m.fontBoundingBoxAscent || m.actualBoundingBoxAscent || 20), dsc = Math.ceil(m.fontBoundingBoxDescent || 6);
+      const W = Math.ceil(m.width) + 8, H = asc + dsc + 8;
+      cv.width = W; cv.height = H;
+      cx.font = font;
+      cx.fillStyle = '#000';
+      cx.fillText(text, 4, 4 + asc);
+      const px = cx.getImageData(0, 0, W, H).data, pts = [];
+      let lastY = null, phase = 0;
+      for (let x = 0; x < W; x += 1.5) {
+        const xi = Math.floor(x), runs = [];
+        let start = -1;
+        for (let y = 0; y < H; y++) {
+          const on = px[(y * W + xi) * 4 + 3] > 90;
+          if (on && start < 0) start = y;
+          if (!on && start >= 0) { runs.push([start, y - 1]); start = -1; }
+        }
+        if (start >= 0) runs.push([start, H - 1]);
+        if (!runs.length) { if (lastY !== null && pts.length && pts[pts.length - 1].up !== true) pts.push({ x: x - 4, y: lastY - 4 - asc, up: true }); continue; }
+        // sweep between the top and bottom of the ink in this column, staying on a stroke
+        phase += .42;
+        const lo = runs[0][0], hi = runs[runs.length - 1][1], want = lo + (hi - lo) * (.5 + .5 * Math.sin(phase));
+        let best = runs[0], bd = 1e9;
+        runs.forEach(r => { const c = Math.min(Math.max(want, r[0]), r[1]), dd = Math.abs(c - want) + (lastY === null ? 0 : Math.abs(c - lastY) * .35); if (dd < bd) { bd = dd; best = r; } });
+        const y = Math.min(Math.max(want, best[0]), best[1]);
+        lastY = y;
+        pts.push({ x: x - 4, y: y - 4 - asc });
+      }
+      const r = { pts, asc, dsc, w: m.width };
+      routes.set(key, r);
+      return r;
+    }
+    // every character of an element, with where it sits now, grouped into lines
+    function glyphs(el) {
+      const out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange();
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const font = getComputedStyle(n.parentElement).font;
+        for (let i = 0; i < n.length; i++) {
+          const ch = n.data[i];
+          if (!ch.trim()) continue;
+          rg.setStart(n, i); rg.setEnd(n, i + 1);
+          const r = rg.getClientRects()[0];
+          if (!r || !r.width) continue;
+          out.push({ ch, font, r });
+        }
+      }
+      return out;
+    }
+    // writes the text of an element: the nib follows each letter, the ink appears just behind it
+    async function write(el, reveal, rot) {
+      const gs = glyphs(el);
+      if (!gs.length) return;
+      const box0 = el.getBoundingClientRect();
+      const lines = [];
+      gs.forEach(g => {
+        let l = lines.find(o => Math.abs(o.t - g.r.top) < g.r.height * .5);
+        if (!l) lines.push(l = { t: g.r.top, b: g.r.bottom, gs: [] });
+        l.b = Math.max(l.b, g.r.bottom);
+        l.gs.push(g);
+      });
+      lines.sort((a, b) => a.t - b.t);
+      for (let li = 0; li < lines.length; li++) {
+        // one continuous stroke per line: every letter's route, end to end, relative to the element
+        const L = lines[li], pts = [];
+        L.gs.forEach(g => {
+          const rt = route(g.ch, g.font), ox = g.r.left - box0.left, base = g.r.top - box0.top + rt.asc;
+          rt.pts.forEach(p => pts.push({ x: ox + p.x, y: base + p.y }));
+        });
+        if (!pts.length) continue;
+        const at = k => { const p = pts[Math.min(k, pts.length - 1)], b = el.getBoundingClientRect(); return { x: b.left + p.x, y: b.top + p.y }; };
+        await fly(() => at(0), -48);
+        const n = pts.length, span = pts[n - 1].x - pts[0].x;
+        await tween(120 + span * 4.2, u => {
+          const k = Math.floor(u * (n - 1));
+          tipAt(at(k));
+          reveal(li, L, pts[k].x + 3, box0);
+        });
+      }
+    }
+    // a margin note: revealed line by line, right behind the nib
+    async function note(n) {
+      const W = n.offsetWidth + 60;
+      let shown = -1;
+      const clip = (i, L, x, box0) => {
+        const top = i ? L.t - box0.top - 4 : -40, a = L.t - box0.top - 4, b = L.b - box0.top + 8;
+        n.style.clipPath = 'polygon(-40px ' + top + 'px,' + W + 'px ' + top + 'px,' + W + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + b + 'px,-40px ' + b + 'px)';
+        shown = i;
+      };
+      n.style.clipPath = 'inset(0 100% 0 0)';
+      n.classList.add('pen-live');
+      await write(n, clip);
+    }
+    // follows an SVG path (a ring, a tick) and draws it as it goes
+    async function trace(path, ms, set) {
       const len = path.getTotalLength();
       const at = u => { const pt = path.getPointAtLength(len * u).matrixTransform(path.getScreenCTM()); return { x: pt.x, y: pt.y }; };
       path.style.transition = 'none';
       await fly(() => at(0), -52);
-      await tween(ms, u => { path.style.strokeDashoffset = String(1 - u); const q = at(u); tipAt(q.x, q.y); }, eio);
+      await tween(ms, u => { (set || (v => { path.style.strokeDashoffset = String(1 - v); }))(u); tipAt(at(u)); }, eio);
     }
     // the strike, then the word written in above it
     async function edit(el) {
@@ -463,73 +570,88 @@
         const tilt = Math.tan((inline ? -2 : -4) * Math.PI / 180);
         const at = u => { const r = st.getBoundingClientRect(), pad = r.width * (inline ? .02 : .05), x0 = r.left - pad, x = x0 + (r.width + 2 * pad) * u; return { x, y: r.top + r.height * .55 + (x - x0) * tilt }; };
         await fly(() => at(0), -50);
-        await tween(380, u => { st.style.setProperty('--sx', u.toFixed(3)); const q = at(u); tipAt(q.x, q.y); }, eio);
+        await tween(360, u => { st.style.setProperty('--sx', u.toFixed(3)); tipAt(at(u)); }, eio);
         if (!inline) st.style.color = 'var(--grey)';
       }
-      if (ins) {
-        const at = u => { const r = ins.getBoundingClientRect(); return { x: r.left + r.width * u, y: r.top + r.height * .68 - r.height * .1 * u + Math.sin(u * 22) * 2.2 }; };
-        await fly(() => at(0), -50);
-        ins.style.opacity = '1';
-        await tween(Math.max(520, ins.getBoundingClientRect().width * 6), u => { ins.style.setProperty('--cr', (1 - u).toFixed(3)); const q = at(u); tipAt(q.x, q.y); });
-      }
-    }
-    // a margin note, written line by line
-    function lines(n) {
-      const box = n.getBoundingClientRect(), rg = document.createRange(), out = [];
-      rg.selectNodeContents(n);
-      [...rg.getClientRects()].forEach(r => {
-        if (r.width < 1) return;
-        const l = out.find(o => Math.abs(o.t - (r.top - box.top)) < r.height * .5);
-        if (l) { l.l = Math.min(l.l, r.left - box.left); l.r = Math.max(l.r, r.right - box.left); l.b = Math.max(l.b, r.bottom - box.top); }
-        else out.push({ t: r.top - box.top, b: r.bottom - box.top, l: r.left - box.left, r: r.right - box.left });
-      });
-      return out.sort((a, b) => a.t - b.t);
-    }
-    async function note(n) {
-      const ls = lines(n), W = n.offsetWidth + 40;
-      if (!ls.length) return;
-      const clip = (i, x) => {
-        const top = i ? ls[i].t - 4 : -40, a = ls[i].t - 4, b = ls[i].b + 8;
-        return 'polygon(-40px ' + top + 'px,' + W + 'px ' + top + 'px,' + W + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + b + 'px,-40px ' + b + 'px)';
-      };
-      n.style.clipPath = clip(0, ls[0].l);
-      n.classList.add('pen-live');
-      for (let i = 0; i < ls.length; i++) {
-        const L = ls[i], at = u => { const r = n.getBoundingClientRect(); return { x: r.left + L.l + (L.r - L.l) * u, y: r.top + L.t + (L.b - L.t) * .72 + Math.sin(u * (L.r - L.l) / 7) * 1.8 }; };
-        await fly(() => at(0), -50);
-        await tween(Math.max(260, (L.r - L.l) * 2.8), u => { n.style.clipPath = clip(i, L.l + (L.r - L.l) * u + 6); const q = at(u); tipAt(q.x, q.y); });
+      if (!ins) return;
+      ins.style.opacity = '1';
+      if (ins.firstChild) {
+        // a word in the page's own text: written letter by letter
+        await write(ins, (i, L, x) => { ins.style.setProperty('--cr', Math.max(0, 1 - x / ins.offsetWidth).toFixed(3)); });
+      } else {
+        // "Cheesy" is drawn by CSS, so its letters are routed from the same font, tilted the way it sits
+        const cs = getComputedStyle(ins, '::after'), text = (cs.content || '').replace(/^["']|["']$/g, '');
+        const rt = route(text, cs.font), rot = -5 * Math.PI / 180, cos = Math.cos(rot), sin = Math.sin(rot);
+        const at = k => {
+          const p = rt.pts[Math.min(k, rt.pts.length - 1)], r = ins.getBoundingClientRect(), w = ins.offsetWidth, h = ins.offsetHeight;
+          const lx = p.x - w / 2, ly = p.y + rt.asc - h / 2 - (h - rt.asc - rt.dsc) / 2;
+          return { x: r.left + r.width / 2 + lx * cos - ly * sin, y: r.top + r.height / 2 + lx * sin + ly * cos };
+        };
+        await fly(() => at(0), -48);
+        const n = rt.pts.length;
+        await tween(260 + rt.w * 7, u => { const k = Math.floor(u * (n - 1)); tipAt(at(k)); ins.style.setProperty('--cr', Math.max(0, 1 - (rt.pts[k].x + 4) / ins.offsetWidth).toFixed(3)); });
       }
     }
     async function goHome() {
-      await fly(inPot, -78);
+      cur = null;
+      placePot();
+      await fly(inPot, -72);
       const y = P.y;
-      await tween(300, u => { P.y = y + Math.sin(Math.PI * u) * 7; place(); });
+      await tween(280, u => { P.y = y + Math.sin(Math.PI * u) * 5; place(); });
       rest();
-      home = true;
     }
 
-    // the finished look, for marks that scrolled away before the pen reached them
+    // the finished look, for marks the pen did not get to
+    const heroDone = () => {
+      const st = document.querySelector('.hero .strike');
+      root.classList.remove('hero-wait');
+      if (st) st.style.color = '';
+      if (hire) want(hire);
+    };
     const finish = el => {
       if (el.classList.contains('edit')) {
         const st = el.querySelector('.strike'), ins = el.querySelector('.ins');
         if (st) st.style.setProperty('--sx', '1');
         if (ins) { ins.style.setProperty('--cr', '0'); ins.style.opacity = '1'; }
-      } else if (el.matches('.co, .tick')) {
-        const pa = el.querySelector('path'); pa.style.transition = 'none'; pa.style.strokeDashoffset = '0';
-      } else { el.classList.add('inked'); el.style.clipPath = ''; el.classList.remove('pen-live'); }
-      if (el.classList.contains('tick')) el.classList.add('inked');
+      } else if (el.matches('.co, .tick, .hire-link')) {
+        const pa = el.querySelector('path');
+        pa.style.transition = 'none';
+        pa.style.strokeDashoffset = '0';
+        if (el.matches('.hire-link')) { pa.style.strokeDasharray = ''; pa.style.strokeDashoffset = ''; try { sessionStorage.setItem('hireDrawn', '1'); } catch (e) {} }
+      } else if (el.matches('.note')) { el.style.clipPath = ''; el.classList.remove('pen-live'); }
+      el.classList.add('inked');
       if (el.matches('.co') && el.closest('.hero')) heroDone();
     };
-    const heroDone = () => { const st = document.querySelector('.hero .strike'); root.classList.remove('hero-wait'); if (st) st.style.color = ''; };
     const run = async el => {
+      if (typeof el === 'function') return el();
       if (el.classList.contains('edit')) await edit(el);
-      else if (el.matches('.co, .tick')) await trace(el.querySelector('path'), el.matches('.co') ? 760 : 420);
+      else if (el.matches('.co, .tick')) await trace(el.querySelector('path'), el.matches('.co') ? 740 : 420);
+      else if (el.matches('.hire-link')) await trace(el.querySelector('path'), 820, u => { el.querySelector('path').style.strokeDashoffset = String(1 - u); });
       else await note(el);
-      finish(el);
     };
 
+    // The Hire circle in the top bar is drawn once a visit, after the hero (or straight away elsewhere)
+    let hire = document.querySelector('.hire-link');
+    let hireDrawn = false;
+    try { hireDrawn = sessionStorage.getItem('hireDrawn') === '1'; } catch (e) {}
+    if (hire && !hireDrawn) {
+      const pa = hire.querySelector('path');
+      pa.setAttribute('pathLength', '1');
+      pa.style.vectorEffect = 'none';
+      pa.style.strokeWidth = '2.8';
+      pa.style.strokeDasharray = '1 2';
+      pa.style.strokeDashoffset = '1';
+    } else hire = null;
+
     const queue = [], done = new Set();
-    let started = false, busy = false;
+    let started = false, busy = false, repeat = null;
+    const order = (a, b) => typeof a === 'function' ? 1 : typeof b === 'function' ? -1 : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    function want(el) {
+      if (done.has(el) || queue.includes(el)) return;
+      queue.push(el);
+      queue.sort(order);
+      kick();
+    }
     const untilWet = () => new Promise(r => {
       const mo = new MutationObserver(() => { if (!root.classList.contains('is-dry')) { mo.disconnect(); r(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['class'] });
@@ -540,42 +662,66 @@
       try {
         for (;;) {
           while (queue.length) {
-            if (root.classList.contains('is-dry')) { if (!home) rest(), home = true; await untilWet(); }
+            if (root.classList.contains('is-dry')) { cur = null; rest(); await untilWet(); }
             const el = queue.shift();
-            if (done.has(el)) continue;
-            done.add(el);
-            const r = el.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > innerHeight || !r.width) { finish(el); continue; }
-            await run(el);
+            if (typeof el !== 'function') {
+              if (done.has(el)) continue;
+              done.add(el);
+              if (gone(el)) { finish(el); continue; }
+            }
+            cur = typeof el === 'function' ? repeat && repeat.el : el;
+            try { await run(el); if (typeof el !== 'function') finish(el); }
+            catch (e) { if (e !== ABORT) throw e; if (typeof el !== 'function') finish(el); }
+            cur = null;
           }
-          if (home) break;
-          await wait(420);
+          if (home && !(repeat && repeat.due())) break;
+          // stay out while the services line is on screen and its ring is due again soon
+          const t0 = performance.now();
+          while (!queue.length && performance.now() - t0 < (repeat && repeat.near() ? 3200 : 420)) {
+            if (repeat && repeat.due()) { queue.push(repeat.job); break; }
+            await wait(60);
+          }
           if (queue.length) continue;
-          await goHome();
+          if (!home) await goHome();
           if (!queue.length) break;
         }
       } catch (e) {
-        queue.splice(0).forEach(finish);
+        queue.splice(0).forEach(el => { if (typeof el !== 'function') finish(el); });
         document.querySelectorAll('.pen-live').forEach(finish);
+        cur = null;
         rest();
-        home = true;
       }
       busy = false;
     }
-    const order = (a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    // things leave the queue as soon as they leave the screen
     const seen = new IntersectionObserver(entries => {
       entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        seen.unobserve(en.target);
-        if (!done.has(en.target)) { queue.push(en.target); queue.sort(order); }
+        const el = en.target;
+        if (en.isIntersecting) { if (!done.has(el) && !queue.includes(el)) { queue.push(el); queue.sort(order); } }
+        else if (queue.includes(el)) { queue.splice(queue.indexOf(el), 1); done.add(el); finish(el); seen.unobserve(el); }
       });
       kick();
     }, { threshold: .5, rootMargin: '0px 0px -6% 0px' });
+    const markIn = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { markIn.unobserve(en.target); seen.observe(en.target); } }), { threshold: .5, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.edit, .co, .note:not(.pencil), .tick').forEach(el => {
       if (el.closest('.clients-run')) el.classList.add('inked');
-      else seen.observe(el);
+      else markIn.observe(el);
     });
-    return { start() { if (started) return; started = true; kick(); } };
+    return {
+      start() { if (started) return; started = true; if (hire && !document.querySelector('.hero')) want(hire); kick(); },
+      trace, fly,
+      // a job the pen repeats while its element is on screen, such as the ring along the services
+      every(el, gap, job) {
+        let last = 0, vis = false;
+        new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; if (vis) kick(); }), { threshold: .6 }).observe(el);
+        repeat = {
+          el,
+          job: async () => { last = performance.now(); cur = el; await job(); },
+          due: () => started && vis && !root.classList.contains('is-dry') && performance.now() - last > gap,
+          near: () => vis
+        };
+      }
+    };
   })();
 
   // Pencil notes (and everything, when there is no pen) ink in as they scroll into view
@@ -867,7 +1013,18 @@
       if (animate) path.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)' });
       cur = i;
     }
+    // with the red pen, the pen draws each ring itself while the line is on screen
+    const penRing = async i => {
+      const next = words[i], prev = words[cur];
+      if (!next.offsetWidth) return;
+      const { path, L } = ring(next);
+      path.style.strokeDashoffset = L;
+      if (prev && prev !== next && prev._ring) { const r = prev._ring, fade = r.svg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' }); fade.finished.then(() => { r.path.style.strokeDashoffset = r.L; fade.cancel(); }).catch(() => {}); }
+      cur = i;
+      await PEN.trace(path, 720, u => { path.style.strokeDashoffset = L * (1 - u); });
+    };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      if (PEN) { let n = -1; PEN.every(document.getElementById('does'), 2400, () => penRing(n = (n + 1) % words.length)); return; }
       if (!root.classList.contains('is-god')) circle(0, !reduce);
       if (!reduce) setInterval(() => {
         if (document.hidden || root.classList.contains('is-dry') || root.classList.contains('is-god')) return;
