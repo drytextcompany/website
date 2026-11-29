@@ -4,215 +4,305 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home, redesign direction</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>Home, redesign direction v2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Gujarati:wght@400;500&display=swap">
 <style>
-:root{--paper:#FBFBF9;--ink:#16161A;--ink-2:#3A3A40;--red:#D2232A;--blue:#2F5BD3;--margin:#F2B8B8;--grey:#6B6A6F;--rule:#E6E4DE;--sheet:#fff;
+:root{--paper:#FBFBF9;--ink:#16161A;--ink-2:#3A3A40;--red:#D2232A;--blue:#2F5BD3;--margin:#F2B8B8;--grey:#6B6A6F;--hi:#FFE27A;--rule:#E6E4DE;--sheet:#fff;--tape:rgba(232,222,196,.78);
   --serif:"Newsreader",Georgia,serif;--pen:"Kalam",cursive;--mono:"JetBrains Mono",ui-monospace,monospace;
-  --maxw:1240px;--pad:clamp(20px,5vw,64px);
-  /* one spacing scale, one type scale */
-  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
-  --t-hero:clamp(56px,9vw,128px);--t-h2:clamp(36px,4.6vw,60px);--t-h3:clamp(22px,2.2vw,28px);--t-lede:clamp(20px,1.9vw,24px);--t-body:18px}
+  --maxw:1240px;--pad:clamp(20px,5vw,64px);--mw:clamp(200px,22vw,280px);--gap:clamp(32px,4.5vw,64px);
+  --s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:112px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:var(--t-body);line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 var(--s2)}
-.h2{font-size:var(--t-h2);font-weight:500;letter-spacing:-.02em;line-height:1.02;margin:0}
-.note{font-family:var(--pen);font-weight:700;color:var(--red);font-size:21px;line-height:1.25;margin:0}
-.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;background:var(--ink);color:#fff;border-radius:999px;font-family:var(--mono);font-size:13px;text-decoration:none}
+
+/* the notebook: one column for the page, one for the margin, and the red line between them, top to bottom */
+.book{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.book::before{content:"";position:absolute;top:0;bottom:0;right:calc(var(--pad) + var(--mw) + var(--gap) / 2);width:1.5px;background:var(--margin);z-index:0}
+.row{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) var(--mw);column-gap:var(--gap);align-items:start}
+.sec{padding:var(--s6) 0 0}
+.sec+.sec{border-top:0}
+.rule{height:1px;background:var(--rule);margin-top:var(--s6);position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 14px}
+.h2{font-size:clamp(38px,4.8vw,62px);font-weight:500;letter-spacing:-.022em;line-height:1.02;margin:0}
+.note{font-family:var(--pen);font-weight:700;color:var(--red);font-size:20px;line-height:1.28;margin:0 0 14px;transform:rotate(-1.5deg);transform-origin:left top}
+.note.blue{color:var(--blue);font-weight:400}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 24px;background:var(--ink);color:#fff;border-radius:3px;font-family:var(--mono);font-size:13px;text-decoration:none;box-shadow:3px 3px 0 var(--red)}
 .pen-link{font-family:var(--pen);font-weight:700;font-size:24px;color:var(--red);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:7px}
-.sec{padding:var(--s6) 0;border-top:1px solid var(--rule)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);margin-bottom:var(--s5)}
-.head .note{max-width:260px;text-align:right}
+.ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:var(--s4)}
+.tape{position:absolute;width:96px;height:26px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.06);z-index:3}
 
 /* bar */
-.top{position:sticky;top:0;z-index:5;background:rgba(251,251,249,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:var(--s4);height:72px}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,251,249,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);display:flex;align-items:center;gap:var(--s4);height:72px}
 .brand{font-size:22px;font-weight:500;text-decoration:none}
-.nav{display:flex;gap:28px;margin-left:auto;font-family:var(--mono);font-size:13px}
-.nav a{text-decoration:none}
-.top .btn{height:40px;padding:0 18px;font-size:12px}
+.nav{display:flex;gap:26px;margin-left:auto;font-family:var(--mono);font-size:13px}.nav a{text-decoration:none}
+.hire{position:relative;font-family:var(--pen);font-weight:700;color:var(--red);font-size:19px;text-decoration:none;padding:4px 14px}
+.hire::after{content:"";position:absolute;inset:-2px -6px;border:2px solid var(--red);border-radius:50%;transform:rotate(-3deg)}
 .toggle{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--grey)}
 .toggle i{width:34px;height:20px;border-radius:99px;background:#D9D7D0;position:relative}
-.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 
-/* hero: the name, then the work, side by side */
-.hero{padding:var(--s5) 0 var(--s6);position:relative}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s5);align-items:center}
-.name{font-size:var(--t-hero);font-weight:500;letter-spacing:-.035em;line-height:.95;margin:var(--s4) 0 var(--s4);position:relative}
-.name .dry{position:relative;color:var(--grey)}
-.name .dry::after{content:"";position:absolute;left:-4%;right:-4%;top:54%;height:.06em;background:var(--red);border-radius:9px;transform:rotate(-4deg)}
-.name .cheesy{position:absolute;left:.1em;top:-.62em;font-family:var(--pen);font-weight:700;color:var(--red);font-size:.5em;transform:rotate(-6deg)}
+/* hero */
+.hero{padding-top:clamp(64px,9vw,120px)}
+.name{font-size:clamp(64px,10.4vw,148px);font-weight:500;letter-spacing:-.04em;line-height:.92;margin:0;white-space:nowrap}
+.name .dry{position:relative;color:#5E5D62}
+.name .dry::after{content:"";position:absolute;left:-5%;right:-5%;top:55%;height:.055em;background:var(--red);border-radius:9px;transform:rotate(-4deg)}
+.name .cheesy{position:absolute;left:.05em;top:-.6em;font-family:var(--pen);font-weight:700;color:var(--red);font-size:.46em;letter-spacing:0;transform:rotate(-7deg)}
 .name .co{position:relative;display:inline-block}
-.name .co svg{position:absolute;left:-12%;top:-14%;width:124%;height:128%;overflow:visible}
-.lede{font-size:var(--t-lede);line-height:1.45;color:var(--ink-2);max-width:30ch;margin:0 0 var(--s4)}
-.ctas{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.hero-notes{display:flex;gap:var(--s4);margin-top:var(--s5)}
-.hero-notes .note{font-size:19px;max-width:230px}
-/* the work, as a stack on the desk */
-.desk{position:relative;height:560px}
-.frame{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 2px rgba(0,0,0,.04),0 30px 60px rgba(32,28,20,.18)}
-.frame .bar{height:30px;background:#E9E6E0;display:flex;align-items:center;gap:6px;padding:0 12px}
-.frame .bar span{width:9px;height:9px;border-radius:50%;background:#FF5F57}
-.frame .bar span:nth-child(2){background:#FEBC2E}.frame .bar span:nth-child(3){background:#28C840}
-.f-site{left:0;top:30px;width:92%;transform:rotate(-2deg)}
-.f-phone{right:0;bottom:0;width:31%;border-radius:22px;border:6px solid #111;transform:rotate(4deg)}
-.desk .tag{position:absolute;font-family:var(--pen);font-weight:700;color:var(--red);font-size:19px}
-.desk .t1{left:4%;top:-6px;transform:rotate(-3deg)}
-.desk .t2{right:33%;bottom:40px;text-align:right;transform:rotate(-2deg)}
+.name .co svg{position:absolute;left:-14%;top:-16%;width:128%;height:132%;overflow:visible}
+.lede{font-size:clamp(21px,2vw,26px);line-height:1.42;color:var(--ink-2);max-width:31ch;margin:var(--s4) 0 0}
+.check{list-style:none;padding:0;margin:var(--s3) 0 0;font-family:var(--pen);font-weight:700;color:var(--red);font-size:19px}
+.check li{display:flex;gap:10px;align-items:center;margin:4px 0}
+.check li::before{content:"";width:16px;height:16px;border:2px solid var(--red);border-radius:2px;flex:none}
+.check li.done{text-decoration:line-through}
+.check li.done::before{background:linear-gradient(45deg,transparent 45%,var(--red) 45% 58%,transparent 58%),linear-gradient(-45deg,transparent 45%,var(--red) 45% 58%,transparent 58%)}
+.check li.open{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:5px}
 
-/* proof */
-.proof{padding:var(--s4) 0;border-top:1px solid var(--rule)}
-.proof .wrap{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
-.proof .eyebrow{margin:0;white-space:nowrap}
-.logos{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;flex:1;justify-content:space-between}
-.logo{height:34px;filter:grayscale(1);opacity:.7}
-.mask{display:inline-block;height:34px;background:var(--ink-2);opacity:.75;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* who we are */
+.who{font-size:clamp(26px,3vw,38px);line-height:1.28;letter-spacing:-.01em;max-width:28ch;margin:0}
+.svcs{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:var(--s4);padding-top:var(--s3);border-top:2px solid var(--ink);font-size:clamp(28px,3.2vw,40px);line-height:1.3}
+.svcs span{margin-right:.5em}.svcs span::after{content:"·";color:var(--grey);margin-left:.5em}.svcs span:last-child::after{content:""}
+.svcs .ring{position:relative}.svcs .ring::before{content:"";position:absolute;inset:-4px -12px;border:2px solid var(--red);border-radius:50%;transform:rotate(-4deg)}
 
-/* selected work */
-.work{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
-.card{position:relative;display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;overflow:hidden;text-decoration:none}
-.card .pic{background:#EFEDE8;overflow:hidden}
-.card .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
-.card .txt{padding:var(--s3) var(--s3) 28px}
-.card .kind{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
-.card h3{font-size:var(--t-h3);font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:10px 0 8px}
-.card p{margin:0;color:var(--ink-2);font-size:16.5px;line-height:1.5}
-.c-big{grid-column:span 7}.c-big .pic{height:400px}
-.c-side{grid-column:span 5}
-.paper{flex:1;padding:var(--s4);background:#F5F1E8;font-size:15px}
-.paper .rail{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid var(--ink);padding-bottom:8px}
-.paper b{display:block;font-size:30px;font-weight:500;line-height:1.08;margin:18px 0 10px;letter-spacing:-.01em}
-.paper .guj{font-size:18px;color:var(--ink-2)}
-.c-third{grid-column:span 4}
-.mails{flex:1;padding:var(--s3);display:grid;gap:8px;background:#F4F3EF}
-.mails div{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font-size:14px}
-.mails div small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--grey);text-transform:uppercase}
-.c-half{grid-column:span 6}
-.post{flex:1;padding:var(--s4);background:#F4F3EF;font-size:15.5px}
-.post .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
-.post b{display:block;font-size:24px;font-weight:500;margin:12px 0 8px}
-.post p{margin:0;color:var(--ink-2)}
-.stamp{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-family:var(--pen);font-weight:700;font-size:17px;padding:4px 12px;border-radius:3px;transform:rotate(3deg)}
-.more{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s4)}
+/* pasted in: the work, stuck into the notebook */
+.board{position:relative;height:740px;margin-top:var(--s5)}
+.pin{position:absolute;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(32,28,20,.16)}
+.p-site{left:0;top:0;width:66%;padding:10px 10px 0;transform:rotate(-1.4deg)}
+.p-site .cap,.pol .cap{font-family:var(--pen);font-weight:700;color:var(--ink);font-size:19px;padding:10px 6px 12px}
+.p-site .stamp{position:absolute;right:-16px;top:22px;background:var(--red);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:6px 10px;transform:rotate(8deg)}
+.p-paper{right:0;top:40px;width:38%;background:#F4EFE3;padding:22px;transform:rotate(2.4deg);clip-path:polygon(0 1%,4% 0,9% 1.2%,15% .2%,22% 1%,30% 0,38% 1.2%,47% .3%,55% 1%,63% 0,71% 1.1%,80% .2%,88% 1%,95% 0,100% 1%,100% 99%,93% 100%,85% 98.8%,76% 100%,68% 99%,59% 100%,50% 98.9%,41% 100%,33% 99%,24% 100%,16% 98.8%,8% 100%,0 99%)}
+.p-paper .rail{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid var(--ink);padding-bottom:6px}
+.p-paper b{display:block;font-size:25px;font-weight:500;line-height:1.08;margin:14px 0 8px}
+.p-paper .guj{font-family:"Noto Serif Gujarati",serif;font-size:16px;color:var(--ink-2)}
+.p-paper p{font-size:13px;line-height:1.5;color:var(--ink-2);column-count:2;column-gap:16px;margin:12px 0 0}
+.p-mail{left:6%;top:430px;width:44%;padding:22px 24px;transform:rotate(1.2deg);font-size:14.5px}
+.p-mail small{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.p-mail b{display:block;font-size:21px;font-weight:500;margin:6px 0 8px}
+.p-mail p{margin:0;color:var(--ink-2)}
+.clip{position:absolute;top:-16px;right:30px;width:16px;height:48px;border:3px solid #9A9AA2;border-radius:10px;z-index:4}
+.p-phone{right:6%;top:400px;width:22%;border-radius:24px;border:7px solid #141414;overflow:hidden;transform:rotate(-3deg)}
+.board .scrawl{position:absolute;font-family:var(--pen);font-weight:700;color:var(--red);font-size:19px;line-height:1.25;z-index:5}
 
-/* services */
-.svcs{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
-.svc{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--rule)}
-.svc:nth-child(3n+2),.svc:nth-child(3n){padding-left:var(--s4);border-left:1px solid var(--rule)}
-.svc .n{font-family:var(--mono);font-size:12px;color:var(--grey)}
-.svc h3{font-size:var(--t-h3);font-weight:500;margin:10px 0 8px}
-.svc p{margin:0;color:var(--ink-2);font-size:16.5px}
-.svc .note{font-size:17px;margin-top:14px}
+/* contents */
+.toc{list-style:none;padding:0;margin:var(--s4) 0 0;border-top:2px solid var(--ink)}
+.toc li{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.toc b{font-weight:500;font-size:26px}.toc em{font-style:normal;color:var(--grey);font-size:15px}
+.toc .dots{flex:1;border-bottom:2px dotted #C9C7C0;transform:translateY(-6px)}
+.toc .pg{font-family:var(--mono);font-size:13px;color:var(--grey);padding:4px 9px;border:1.5px solid transparent;border-radius:50%}
+.toc li:first-child .pg{border-color:var(--red);color:var(--red)}
 
-/* shelf */
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
-.shelf .pic{height:300px}
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:var(--s3);height:300px;background:#1D1715;overflow:hidden}
-.phones img{border-radius:14px}
+/* rough copy, fair copy: marked-up index cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s5)}
+.card{position:relative;background:#fff;padding:26px 26px 22px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 30px rgba(32,28,20,.1);background-image:linear-gradient(transparent 31px,#DCE6F5 31px,#DCE6F5 32px);background-size:100% 32px;background-position:0 58px}
+.card:nth-child(1){transform:rotate(-1deg)}.card:nth-child(2){transform:rotate(1.2deg)}
+.card .who2{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:2px solid var(--red);padding-bottom:12px;margin-bottom:18px}
+.card .old{font-size:22px;color:#8A8990;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;line-height:32px}
+.card .caret{font-family:var(--pen);color:var(--red);font-weight:700;font-size:22px;margin:2px 0 0}
+.card .new{font-size:28px;font-weight:500;line-height:1.15;margin:4px 0 0}
+.card .time{font-family:var(--pen);color:var(--red);font-size:17px;margin-top:16px;display:block}
+
+/* the tagline machine, as a typewriter */
+.tw{margin-top:var(--s5);max-width:640px}
+.tw .sheet{position:relative;margin:0 52px;background:#fff;padding:30px 34px 40px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(32,28,20,.1);font-family:var(--mono);font-size:22px;line-height:1.55;min-height:190px}
+.tw .sheet .done{color:#A7A6AC}
+.tw .sheet .cur{display:inline-block;width:12px;height:24px;background:var(--red);vertical-align:-4px;margin-left:2px}
+.tw .body{position:relative;margin-top:-18px;background:#1F1F24;border-radius:18px 18px 26px 26px;padding:28px 30px 26px;display:flex;align-items:center;gap:20px;color:#E9E7E1}
+.tw .platen{position:absolute;left:28px;right:28px;top:-10px;height:20px;background:#2E2E35;border-radius:10px}
+.tw .keys{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.tw .keys i{width:26px;height:26px;border-radius:50%;background:#33333B;border:2px solid #45454E}
+.tw .lever{font-family:var(--mono);font-size:12.5px;background:var(--red);color:#fff;padding:12px 18px;border-radius:3px;text-decoration:none;white-space:nowrap}
+
+/* one line on the house: a coupon to cut out */
+.coupon{position:relative;margin-top:var(--s5);display:grid;grid-template-columns:1fr auto;border:2px dashed var(--ink);background:#FFFDF6;max-width:720px}
+.coupon::before{content:"✂";position:absolute;top:-17px;left:28px;background:var(--paper);padding:0 6px;font-size:22px;color:var(--ink)}
+.coupon .l{padding:28px 32px}
+.coupon .l .t{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.coupon .l b{display:block;font-size:40px;font-weight:500;letter-spacing:-.02em;line-height:1.05;margin:8px 0 10px}
+.coupon .l p{margin:0;color:var(--ink-2);font-size:16px}
+.coupon .r{border-left:2px dashed var(--ink);padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:18px;min-width:220px}
+.coupon .no{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.coupon .no b{display:block;font-size:30px;color:var(--ink);font-weight:500;letter-spacing:.04em}
+
+/* a sticky note from a client */
+.sticky{position:relative;margin-top:var(--s5);width:min(420px,100%);background:var(--hi);padding:34px 32px 28px;transform:rotate(-2.5deg);box-shadow:0 14px 28px rgba(80,60,0,.18)}
+.sticky p{font-size:36px;line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+.sticky p u{text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:5px}
+.sticky span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6B5B12}
+
+/* self-published polaroids */
+.pols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-top:var(--s5)}
+.pol{position:relative;background:#fff;padding:12px 12px 0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 16px 34px rgba(32,28,20,.14)}
+.pol:nth-child(1){transform:rotate(-1.6deg)}.pol:nth-child(2){transform:rotate(1.4deg);margin-top:28px}
+.pol .img{height:260px;overflow:hidden;background:#1D1715}
+.pol .img img{width:100%;height:100%;object-fit:cover}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;height:100%}
+.phones img{border-radius:10px;height:auto!important}
+.pol .cap small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);margin-top:2px}
 
 /* contact */
-.hire{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s5);align-items:start}
-.fill{font-size:clamp(28px,3.2vw,42px);line-height:1.6;margin:0 0 var(--s4)}
-.blank{display:inline-block;min-width:200px;border-bottom:2px solid var(--ink);font-family:var(--pen);font-weight:700;color:#9A988F;padding:0 8px;line-height:1.2}
-.quote{border-left:3px solid var(--red);padding-left:var(--s3)}
-.quote p{font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
-.foot{padding:var(--s5) 0;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12px;color:var(--grey)}
+.fill{font-size:clamp(28px,3.2vw,42px);line-height:1.7;margin:var(--s4) 0 0}
+.blank{display:inline-block;min-width:190px;border-bottom:2px solid var(--ink);font-family:var(--pen);font-weight:700;color:#9A988F;padding:0 8px;line-height:1.2}
+.foot{position:relative;z-index:1;margin-top:var(--s6);padding:var(--s5) 0;border-top:1px solid var(--rule)}
+.foot i{font-size:26px}
+.foot p{font-family:var(--mono);font-size:12px;color:var(--grey);margin:10px 0 0}
 
 @media (max-width:900px){
   .nav,.toggle{display:none}
-  .hero::before{display:none}
-  .hero-grid,.hire{grid-template-columns:1fr}
-  .desk{height:420px;margin-top:var(--s3)}
-  .hero-notes{flex-direction:column;gap:var(--s2)}
-  .head{flex-direction:column;align-items:flex-start}.head .note{text-align:left}
-  .work{grid-template-columns:1fr}.c-big,.c-side,.c-half{grid-column:auto}.c-big .pic{height:240px}
-  .svcs{grid-template-columns:1fr}.svc,.svc:nth-child(3n+2),.svc:nth-child(3n){padding:var(--s3) 0;border-left:0}
-  .shelf{grid-template-columns:1fr}
-  .logos{gap:var(--s4);justify-content:flex-start}
+  .book::before{right:auto;left:10px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .row>.margin{margin-top:var(--s3)}
+  .note::before{content:"↳ "}
+  .name{white-space:normal}
+  .board{height:auto;display:grid;gap:var(--s4)}
+  .pin{position:relative;left:auto!important;right:auto!important;top:auto!important;width:auto!important}
+  .p-phone{width:60%!important;justify-self:center}
+  .board .scrawl{position:static}
+  .cards,.pols{grid-template-columns:1fr}
+  .coupon{grid-template-columns:1fr}.coupon .r{border-left:0;border-top:2px dashed var(--ink)}
+  .tw .sheet{margin:0 16px}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
+<header class="top"><div class="top-in">
   <a class="brand" href="#">The Dry Text Co.</a>
   <nav class="nav"><a href="#">Work</a><a href="#">Services</a><a href="#">Self-published</a><a href="#">About</a><a href="#">Longhand</a></nav>
+  <a class="hire" href="#">Hire the pen</a>
   <span class="toggle"><i></i>Dry mode</span>
-  <a class="btn" href="#">Hire the pen</a>
 </div></header>
 
-<main>
-<section class="hero"><div class="wrap hero-grid">
+<main class="book">
+
+<section class="row hero">
   <div>
-    <p class="eyebrow">Words, websites and the tools behind them · Ahmedabad</p>
-    <h1 class="name">The <span class="dry">Dry<span class="cheesy">Cheesy</span></span> Text <span class="co">Co.<svg viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path d="M60 6C100 4 118 22 116 40C114 62 80 76 50 74C20 72 4 58 5 40C6 20 30 8 64 7" fill="none" stroke="#D2232A" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
-    <p class="lede">We build shopfronts. Not the wooden kind: the website, the words on it, and the tools behind it. For brands that want to sound like someone, not something.</p>
+    <h1 class="name">The <span class="dry">Dry<span class="cheesy">Cheesy</span></span><br>Text <span class="co">Co.<svg viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path d="M60 6C100 4 118 22 116 40C114 62 80 76 50 74C20 72 4 58 5 40C6 20 30 8 64 7" fill="none" stroke="#D2232A" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></h1>
+    <p class="lede">We build shopfronts. Not the wooden kind: the website, the words on it, and the tools behind it. From Ahmedabad, for brands anywhere.</p>
     <div class="ctas"><a class="btn" href="#">See the work</a><a class="pen-link" href="#">Hire the pen</a></div>
-    <div class="hero-notes"><p class="note">don't go by the name.</p><p class="note">co. as in company. and cold coffee.</p></div>
   </div>
-  <div class="desk" aria-hidden="true">
-    <div class="frame f-site"><div class="bar"><span></span><span></span><span></span></div><img src="/images/work/lakhani-website.jpg" alt=""></div>
-    <div class="frame f-phone"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""></div>
-    <span class="tag t1">a money site. written, designed, built.</span>
-    <span class="tag t2">a cafe menu that<br>follows the sky &rarr;</span>
+  <div class="margin" style="padding-top:12px">
+    <p class="note" style="color:var(--grey);font-weight:400">edited 11:48 pm. it's always 11:48 pm.</p>
+    <p class="note">don't go by the name.</p>
+    <p class="note">&larr; co. as in company. and cold coffee.</p>
+    <ul class="check"><li class="done">fix the name</li><li class="done">build the site</li><li class="open">hear from you</li></ul>
   </div>
-</div></section>
+</section>
 
-<section class="proof"><div class="wrap">
-  <p class="eyebrow">Brands that said yes</p>
-  <div class="logos">
-    <span class="mask" style="--m:url(/images/clients/agvelio.png);width:114px"></span>
-    <span class="mask" style="--m:url(/images/clients/thekkedaar.png);width:102px"></span>
-    <span class="mask" style="--m:url(/images/clients/seleqt.png);width:150px;height:28px"></span>
-    <img class="logo" src="/images/clients/lakhani.png" alt="Lakhani Investment" style="height:40px">
-    <img class="logo" src="/images/clients/napkeen.svg" alt="Napkeen" style="height:28px">
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Who we are</p>
+    <p class="who">Written in Ahmedabad. Read anywhere. We write what a customer sees before they decide, build the thing it sits on, and make what's behind it work.</p>
+    <div class="svcs"><span>Content</span><span>Marketing</span><span>Advertising</span><span class="ring">Branding</span><span>Websites</span><span>Strategy</span></div>
   </div>
-</div></section>
+  <div class="margin" style="padding-top:calc(100% - 20px)"><p class="note" style="margin-top:120px">pick one. or all six.</p></div>
+</section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><div><p class="eyebrow">Selected work</p><h2 class="h2">Work you can open,<br>not just read about.</h2></div><p class="note">a favourite. don't tell the other three.</p></div>
-  <div class="work">
-    <a class="card c-big" href="#"><div class="pic"><img src="/images/work/lakhani-website.jpg" alt=""></div><span class="stamp">live</span>
-      <div class="txt"><span class="kind">Website · Lakhani Investment</span><h3>Some promises take 20 years to keep.</h3><p>A family money business since 1987, online in English and Gujarati. Twenty-three calculators and a headline you can drag.</p></div></a>
-    <a class="card c-side" href="#"><div class="paper"><div class="rail"><span>Lakhani Investment · Rajula</span><span>Fortnightly · free</span></div><b>A single sheet that goes out with the local paper, every fifteen days.</b><span class="guj">પૈસાની પરબ · the water-stall for money</span></div>
-      <div class="txt"><span class="kind">Print concept · in Gujarati</span><h3>A money paper for a town.</h3><p>No tips, no charts. Money as an ordinary thing to talk about.</p></div></a>
-    <a class="card c-half" href="#"><div class="mails"><div><small>Hospitals in Surat</small>The one patient your doctors never examine</div><div><small>Zydus</small>Something we'd like to do at Zydus</div><div><small>Metas Adventist</small>No stethoscopes. Just financial questions.</div></div>
-      <div class="txt"><span class="kind">Outreach · SELEQT · 12 mails</span><h3>One programme, twelve doors.</h3><p>Mails to hospitals in Ahmedabad and Surat, each written for the one reading it.</p></div></a>
-    <a class="card c-half" href="#"><div class="post"><span class="who">SELEQT Wealth · LinkedIn</span><b>The paradox of successful doctors.</b><p>A person spends nearly 30% of their life learning how to become successful. Then they spend the next 30% being too busy to understand what that success is doing to their life.</p></div>
-      <div class="txt"><span class="kind">LinkedIn · 6 posts · ghostwritten</span><h3>Posts that sound like the person.</h3><p>The credit is theirs. The red pen was ours.</p></div></a>
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Pasted in</p>
+    <h2 class="h2">The work, stuck in<br>where it belongs.</h2>
+    <div class="board">
+      <figure class="pin p-site" style="margin:0"><span class="tape" style="left:42%;top:-12px;transform:rotate(-3deg)"></span><span class="stamp">LIVE</span>
+        <img src="/images/work/lakhani-website.jpg" alt="">
+        <figcaption class="cap">Lakhani Investment &middot; written, designed, built</figcaption></figure>
+      <div class="pin p-paper"><div class="rail"><span>Lakhani &middot; Rajula</span><span>Free, fortnightly</span></div><b>A single sheet that goes out with the local paper.</b><span class="guj">પૈસાની પરબ</span><p>No tips, no targets, no charts nobody understands. Written the way people in Saurashtra actually talk: casually, plainly, with jokes in it.</p></div>
+      <div class="pin p-mail"><span class="clip"></span><small>To: Zydus Hospital &middot; from SELEQT</small><b>Something we'd like to do at Zydus.</b><p>Your doctors spend their days looking after other people's health. The one patient they rarely examine is themselves.</p></div>
+      <div class="pin p-phone"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""></div>
+      <span class="scrawl" style="left:56%;top:-46px;transform:rotate(-4deg)">a money site. people drag the headline.</span>
+      <span class="scrawl" style="right:-2%;top:370px;transform:rotate(3deg);text-align:right">in gujarati. for a whole town. &darr;</span>
+      <span class="scrawl" style="left:9%;top:640px;transform:rotate(-3deg)">&uarr; one of twelve. each one different.</span>
+    </div>
   </div>
-  <div class="more"><span class="eyebrow" style="margin:0">On the bench: SELEQT, SELEQTED, Napkeen</span><a class="pen-link" href="#">See all the work</a></div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <div class="head"><div><p class="eyebrow">What we make</p><h2 class="h2">If it has words, we write it.<br>If it needs a site, we build it.</h2></div><p class="note">pick one. or all six.</p></div>
-  <div class="svcs">
-    <div class="svc"><span class="n">01</span><h3>Content</h3><p>Website copy, SEO, long-form and ghostwriting.</p><p class="note">the words people read before they trust you.</p></div>
-    <div class="svc"><span class="n">02</span><h3>Websites</h3><p>Written, designed and shipped by the same people.</p><p class="note">yes, this one too.</p></div>
-    <div class="svc"><span class="n">03</span><h3>Marketing</h3><p>Captions, LinkedIn, newsletters, launches.</p></div>
-    <div class="svc"><span class="n">04</span><h3>Advertising</h3><p>Scripts, headlines, taglines, campaign lines.</p></div>
-    <div class="svc"><span class="n">05</span><h3>Branding</h3><p>Naming, voice, and the rules for sounding like you.</p></div>
-    <div class="svc"><span class="n">06</span><h3>Strategy</h3><p>What to say, where and when, before a word is written.</p></div>
+  <div class="margin" style="padding-top:150px">
+    <p class="note">a favourite. don't tell the other three.</p>
+    <p class="note blue" style="margin-top:260px">on the bench: SELEQT, SELEQTED, Napkeen.</p>
+    <p class="note" style="margin-top:200px">menus that look like the cafe. ours, too.</p>
   </div>
-</div></section>
+</section>
 
-<section class="sec"><div class="wrap">
-  <div class="head"><div><p class="eyebrow">Self-published</p><h2 class="h2">Things nobody briefed us on.</h2></div><p class="note">the client was us. the client was difficult.</p></div>
-  <div class="shelf">
-    <a class="card" href="#"><div class="pic"><img src="/images/shelf/faro-gurukul.jpg" alt=""></div><div class="txt"><span class="kind">First street in prototype</span><h3>Faro Ahmedabad</h3><p>Ahmedabad's market streets in 3D. Walk one from your phone.</p></div></a>
-    <a class="card" href="#"><div class="phones"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dialtone.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dog-ear.jpg" alt=""></div><div class="txt"><span class="kind">Three demo cafes, live</span><h3>NommNomm</h3><p>Ordering and billing for cafes, designed for one cafe at a time.</p></div></a>
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Contents</p>
+    <h2 class="h2">What's in this notebook</h2>
+    <ul class="toc">
+      <li><b>The work</b><em>Websites, mails, a paper, 27 cold mails</em><span class="dots"></span><span class="pg">p. 02</span></li>
+      <li><b>Services</b><em>What we make, and how it works</em><span class="dots"></span><span class="pg">p. 03</span></li>
+      <li><b>About</b><em>Four people. One red pen.</em><span class="dots"></span><span class="pg">p. 04</span></li>
+      <li><b>Self-published</b><em>Things nobody briefed us on</em><span class="dots"></span><span class="pg">p. 05</span></li>
+      <li><b>Contact</b><em>Four blanks and you're done</em><span class="dots"></span><span class="pg">p. 06</span></li>
+    </ul>
   </div>
-</div></section>
+  <div class="margin" style="padding-top:120px"><p class="note">start anywhere. it's a notebook.</p></div>
+</section>
 
-<section class="sec"><div class="wrap hire">
-  <div><p class="eyebrow">Contact</p><h2 class="h2" style="margin-bottom:var(--s4)">Hire the pen.</h2>
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Rough copy, fair copy</p>
+    <h2 class="h2">Rewritten while the<br>chai was still hot.</h2>
+    <div class="cards">
+      <div class="card"><div class="who2">Practice rewrite &middot; a wedding card printer</div><div class="old">Designer wedding cards at best rates.</div><div class="caret">^</div><div class="new">The aunties will judge the food. Not the card.</div><span class="time">time taken: 1 cutting chai</span></div>
+      <div class="card"><div class="who2">Practice rewrite &middot; a kite shop</div><div class="old">All types of kites available.</div><div class="caret">^</div><div class="new">Built for Uttarayan. Tested on the neighbours.</div><span class="time">1 cutting chai, reheated</span></div>
+    </div>
+  </div>
+  <div class="margin" style="padding-top:150px"><p class="note">nobody paid for these. we couldn't help it.</p><p class="note blue" style="margin-top:140px">rub the old line out with your finger &rarr;</p></div>
+</section>
+
+<section class="row sec">
+  <div>
+    <p class="eyebrow">A small game</p>
+    <h2 class="h2">The tagline machine.</h2>
+    <div class="tw">
+      <div class="sheet"><span class="done">Write bolder.<br>Sound like someone.<br></span>Then do it again.<span class="cur"></span></div>
+      <div class="body"><span class="platen"></span><div class="keys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><a class="lever" href="#">Pull the lever</a></div>
+    </div>
+    <div class="ctas" style="margin-top:var(--s3)"><a class="pen-link" href="#">Tear off this one and send it to us</a></div>
+  </div>
+  <div class="margin" style="padding-top:150px"><p class="note">results not legally binding.</p></div>
+</section>
+
+<section class="row sec">
+  <div>
+    <p class="eyebrow">On the house</p>
+    <h2 class="h2">One line. Free. Cut along the dots.</h2>
+    <div class="coupon">
+      <div class="l"><span class="t">Valid for one line</span><b>A tagline, a bio or a caption.</b><p>Send us one line from your brand. It comes back better within a day. No catch, no call, no &ldquo;quick chat&rdquo;.</p></div>
+      <div class="r"><span class="no">No.<b>0048</b></span><a class="btn" href="#">Redeem on WhatsApp</a></div>
+    </div>
+  </div>
+  <div class="margin" style="padding-top:150px"><p class="note">no catch. you might just want more.</p></div>
+</section>
+
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Notes from clients</p>
+    <div class="sticky"><p>&ldquo;Very <u>Gen Z</u> approach.&rdquo;</p><span>An actual client</span></div>
+  </div>
+  <div class="margin" style="padding-top:80px"><p class="note">we've decided it's a compliment.</p></div>
+</section>
+
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Self-published</p>
+    <h2 class="h2">Things nobody briefed us on.</h2>
+    <div class="pols">
+      <figure class="pol" style="margin:0"><span class="tape" style="left:38%;top:-12px;transform:rotate(4deg)"></span><div class="img"><img src="/images/shelf/faro-gurukul.jpg" alt=""></div><figcaption class="cap">Faro Ahmedabad<small>A market street, rebuilt in 3D</small></figcaption></figure>
+      <figure class="pol" style="margin:28px 0 0"><span class="tape" style="left:34%;top:-12px;transform:rotate(-3deg)"></span><div class="img"><div class="phones"><img src="/images/shelf/nommnomm-menu-ritu.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dialtone.jpg" alt=""><img src="/images/shelf/nommnomm-menu-dog-ear.jpg" alt=""></div></div><figcaption class="cap">NommNomm<small>Three cafes, three menus, one system</small></figcaption></figure>
+    </div>
+  </div>
+  <div class="margin" style="padding-top:150px"><p class="note">the client was us. the client was difficult.</p></div>
+</section>
+
+<section class="row sec">
+  <div>
+    <p class="eyebrow">Contact</p>
+    <h2 class="h2">Hire the pen.</h2>
     <p class="fill">Hi, I'm <span class="blank">your name</span> from <span class="blank">your brand</span>. We need <span class="blank">a website</span> by <span class="blank">next Friday</span>.</p>
-    <div class="ctas"><a class="btn" href="#">Send on WhatsApp</a><a class="pen-link" href="#">Send by email instead</a></div></div>
-  <div class="quote"><p>&ldquo;Very Gen Z approach.&rdquo;</p><span class="eyebrow">An actual client</span><p class="note" style="margin-top:var(--s2)">we've decided it's a compliment.</p></div>
-</div></section>
+    <div class="ctas"><a class="btn" href="#">Send on WhatsApp</a><a class="pen-link" href="#">Send by email instead</a></div>
+  </div>
+  <div class="margin" style="padding-top:150px"><p class="note">one minute. four blanks.</p></div>
+</section>
+
+<footer class="foot"><i>Don't go by the name, cuz we cheesy.</i><p>Proofread seven times. Typos found: probably one. &middot; &copy; 2026 The Dry Text Co., Ahmedabad</p></footer>
 </main>
-<footer class="foot"><div class="wrap">Don't go by the name, cuz we cheesy. · © 2026 The Dry Text Co., Ahmedabad</div></footer>
 </body>
 </html>
