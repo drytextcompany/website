@@ -141,6 +141,21 @@ html.hero-go .co path{animation:coDraw .7s 1.55s cubic-bezier(.65,0,.35,1) both}
 @keyframes heroStrike{from{transform:rotate(-4deg) scaleX(0)}to{transform:rotate(-4deg) scaleX(1)}}
 @keyframes heroWrite{from{clip-path:inset(-40% 100% -40% 0);opacity:.4;translate:0 6%}to{clip-path:inset(-40% 0 -40% 0);opacity:1;translate:0 0}}
 @keyframes coDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* the red pen makes every red mark itself, so the marks wait for it instead of animating on their own */
+html.pen .edit .strike::after{transform:rotate(var(--r,-4deg)) scaleX(var(--sx,0));animation:none}
+.edit.inline{--r:-2deg}
+html.pen .edit .ins{clip-path:inset(-40% calc(var(--cr,1) * 100%) -40% 0);animation:none}
+html.pen.is-dry .edit .ins{clip-path:none}
+html.pen .co path{animation:none}
+.note.pen-live{opacity:1!important;translate:none!important;transition:none!important}
+#pen{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
+#pen svg{position:absolute;overflow:visible}
+#pen .pot,#pen .pot-front{right:22px;bottom:18px;width:64px;height:58px}
+#pen .pen{left:0;top:0;width:150px;height:16px;margin-top:-8px;transform-origin:0 50%;will-change:transform;filter:drop-shadow(var(--lift,2px) var(--lift,2px) calc(var(--lift,2px) * .9) rgba(40,24,12,.22))}
+.dock:not([hidden])~#pen .pot,.dock:not([hidden])~#pen .pot-front{bottom:76px}
+html.is-dry #pen{display:none}
+@media (max-width:760px){#pen .pot,#pen .pot-front{right:12px;bottom:12px;width:48px;height:44px}#pen .pen{width:112px;height:12px;margin-top:-6px}}
+@media print{#pen{display:none}}
 .dry-line{position:absolute;top:.35em;left:0;margin:0;font-family:var(--mono);font-size:13px;color:var(--grey)}
 .edit.inline{display:inline}
 .edit.inline .ins{position:static;transform:none;display:inline;font-size:1.08em;margin-left:.2em}
