@@ -147,6 +147,9 @@ html.is-god .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:va
 .small{font-size:15px;color:var(--grey);margin-top:16px}
 .note{font-family:var(--pen);font-weight:700;color:var(--red);font-size:21px;line-height:1.25;padding-top:.3em;transform:rotate(-1.5deg);transform-origin:left top}
 .note.pencil{color:var(--grey);font-weight:400}
+/* written at different moments, so they don't all sit at the same angle */
+.sec:nth-of-type(3n+1) .row>.note,.sec:nth-of-type(3n+1) .sec-head>.note{rotate:-1deg}
+.sec:nth-of-type(3n+2) .row>.note,.sec:nth-of-type(3n+2) .sec-head>.note{rotate:1.6deg}
 html.ink .note{opacity:0;translate:0 6px;transition:opacity .55s ease,translate .55s ease}
 html.ink .note.inked{opacity:1;translate:0 0}
 html.is-dry .note{display:none}
@@ -661,9 +664,9 @@ html.is-dry .clients-run .star{display:inline}
           <p class="dry-line only-dry">Dry mode on. The name is accurate now.</p>
         </div>
         <div class="note-stack">
-          <p class="note pencil hn">edited 11:48 pm. it's always 11:48 pm.</p>
-          <p class="note hn">don't go by the name.</p>
-          <p class="note hn"><span class="arr">&larr; </span>co. as in company. and cold coffee.</p>
+          <p class="note pencil hn">draft 37. the first one with a pulse.</p>
+          <p class="note hn">we tried dry. it didn't take.</p>
+          <p class="note hn"><span class="arr">&larr; </span>co. as in company. also cold coffee. mostly cold coffee.</p>
         </div>
       </div>
       <div class="row hero-r2">
@@ -672,7 +675,7 @@ html.is-dry .clients-run .star{display:inline}
       </div>
       <div class="row hero-r3">
         <div class="ctas"><a class="btn" href="/work">See the work</a><a class="pen-link" href="/contact">Hire the pen</a></div>
-        <p class="note hn">the pen is the founder. the founder is the pen.</p>
+        <p class="note hn">both buttons work. we pressed them. a lot.</p>
       </div>
     </header>
 
@@ -683,7 +686,7 @@ html.is-dry .clients-run .star{display:inline}
       </div></div>
       <div class="row"><div>
         <p class="does" id="does"><span class="w">Content</span><span class="dot" aria-hidden="true">&middot;</span><span class="w">Marketing</span><span class="dot" aria-hidden="true">&middot;</span><span class="w">Advertising</span><span class="dot" aria-hidden="true">&middot;</span><span class="w">Branding</span><span class="dot" aria-hidden="true">&middot;</span><span class="w">Websites</span><span class="dot" aria-hidden="true">&middot;</span><span class="w">Strategy</span></p>
-        <div class="does-foot"><p class="note">pick one. or all six.</p><a class="does-link" href="/services">See what&rsquo;s included &rarr;</a></div>
+        <div class="does-foot"><p class="note">the circle keeps moving. commitment issues.</p><a class="does-link" href="/services">See what&rsquo;s included &rarr;</a></div>
       </div></div>
     </section>
 
@@ -691,7 +694,7 @@ html.is-dry .clients-run .star{display:inline}
       <div class="row sec-head"><div>
         <p class="eyebrow">Contents</p>
         <h2 class="h2" id="toc-title">What's in this notebook</h2>
-      </div></div>
+      </div><p class="note">page numbers. we&rsquo;re that kind of nerd.</p></div>
       <div class="row"><ol class="toc">
         <li><a href="/work"><span class="toc-t"><b>The work</b><span>Our clients, and 27 cold mails</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 02</span></a></li>
         <li><a href="/services"><span class="toc-t"><b>Services</b><span>What we make, and how it works</span></span><span class="toc-dots" aria-hidden="true"></span><span class="toc-p">p. 03</span></a></li>
@@ -713,7 +716,7 @@ html.is-dry .clients-run .star{display:inline}
           <p class="rw-after">The aunties will judge the food. Not the card.</p>
           <p class="rw-time only-wet">Time taken: 1 cutting chai</p>
         </div>
-        <p class="note">nobody paid for these. we couldn't help it.</p>
+        <p class="note">the aunties approved. the uncles asked about the buffet.</p>
       </div>
       <div class="row rw">
         <div>
@@ -731,7 +734,7 @@ html.is-dry .clients-run .star{display:inline}
         <p class="eyebrow">A small game</p>
         <h2 class="h2" id="tm-title">The tagline machine.</h2>
         <p class="body" style="margin-top:12px">Spin it. Get a tagline. If one makes you laugh, send it our way.</p>
-      </div><p class="note">results not legally binding.</p></div>
+      </div><p class="note">side effects may include a better tagline.</p></div>
       <div class="row"><div class="machine">
         <div class="reels" id="reels" aria-live="polite"><span class="reel"></span><span class="reel"></span><span class="reel"></span></div>
         <div class="ctas"><button class="btn" type="button" id="spinBtn">Spin</button><a class="pen-link" id="tagSend" href="https://wa.me/917016227880" target="_blank" rel="noopener">Send this one to us</a></div>
@@ -746,7 +749,7 @@ html.is-dry .clients-run .star{display:inline}
           <div class="ctas"><a class="btn" href="https://wa.me/917016227880?text=Hi!%20Here%27s%20my%20one%20line%3A%20" target="_blank" rel="noopener">Send us one line</a></div>
           <p class="small">If we both like the result, we might ask to show it here.</p>
         </div>
-        <p class="note">no catch. you might just want more.</p>
+        <p class="note">free, like advice from a relative. except useful.</p>
       </div>
     </section>
 
@@ -756,7 +759,7 @@ html.is-dry .clients-run .star{display:inline}
           <p class="eyebrow" id="notes-title">Notes from clients</p>
           <blockquote class="quote"><p>&ldquo;Very <span class="u">Gen Z</span> approach.&rdquo;</p><footer>An actual client</footer></blockquote>
         </div>
-        <p class="note">we've decided it's a compliment.</p>
+        <p class="note">framed. in our heads. we don't own a frame.</p>
       </div>
     </section>
 
@@ -767,7 +770,7 @@ html.is-dry .clients-run .star{display:inline}
           <h2 class="h2" id="shelf-title">Things nobody briefed us on.</h2>
           <p class="who-p" style="margin-top:18px">Client work arrives with a brief. These didn&rsquo;t. Same studio, same red pen, except the client is us &mdash; which means nobody gets to approve the jokes.</p>
         </div>
-        <p class="note">the client was us. the client was difficult.</p>
+        <p class="note">our own client. we still missed our own deadline.</p>
       </div>
       <div class="row"><div>
         <div class="shelf">
@@ -782,7 +785,7 @@ html.is-dry .clients-run .star{display:inline}
             <p class="shelf-stage">Three demo cafes, live</p>
           </div>
         </div>
-        <div class="does-foot"><p class="note">more when they&rsquo;re ready.</p><a class="does-link" href="/self-published">See the shelf &rarr;</a></div>
+        <div class="does-foot"><p class="note">more coming. like the monsoon. roughly on time.</p><a class="does-link" href="/self-published">See the shelf &rarr;</a></div>
       </div></div>
     </section>
 
@@ -801,7 +804,7 @@ html.is-dry .clients-run .star{display:inline}
             </form>
           </div>
         </div>
-        <p class="note">one minute. four blanks.</p>
+        <p class="note">you fill four blanks. we fill the rest.</p>
       </div>
     </section>
 
@@ -813,14 +816,14 @@ html.is-dry .clients-run .star{display:inline}
   <div class="book">
     <header class="page-head row">
       <div><p class="eyebrow">Work</p><h1 class="h1" tabindex="-1" data-reveal>The work</h1><p class="lede">Websites, posts, mails, newspaper concepts and the small stuff, made for clients. Plus 27 cold mails to brands we&rsquo;d like to write for.</p></div>
-      <p class="note">written for a reply, not for approval.</p>
+      <p class="note">the work, minus the forty drafts it took.</p>
     </header>
     <section class="sec" id="clients" aria-labelledby="cl-title">
-      <div class="row sec-head"><div><p class="eyebrow">Worked with</p><h2 class="h2" id="cl-title">Brands that said yes.</h2></div><p class="note">five so far. the pen&rsquo;s still writing.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Worked with</p><h2 class="h2" id="cl-title">Brands that said yes.</h2></div><p class="note">five yeses. we stopped counting the maybes.</p></div>
       <div class="row"><div class="wide">
         <div class="clients"><div class="clients-track">
-          <div class="clients-run"><span class="client c-agvelio" role="img" aria-label="Agvelio"><i></i></span><span class="note">&larr; finally, a stranger&rsquo;s house your mom approves of.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar" role="img" aria-label="House of Thekkedaar"><i></i></span><span class="note">&larr; a thekedaar builds. so do they. we did the words.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt" role="img" aria-label="SELEQT"><i></i></span><span class="note">&larr; very private. this is all we&rsquo;re allowed to say.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani" role="img" aria-label="Lakhani Investment"><i></i></span><span class="note">&larr; the only graph on this site. it&rsquo;s going up.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen" role="img" aria-label="Napkeen"><i></i></span><span class="note">&larr; the e&rsquo;s are eyes. they&rsquo;ve seen your table.</span><span class="star" aria-hidden="true">&#10033;</span></div>
-          <div class="clients-run" aria-hidden="true"><span class="client c-agvelio"><i></i></span><span class="note">&larr; finally, a stranger&rsquo;s house your mom approves of.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar"><i></i></span><span class="note">&larr; a thekedaar builds. so do they. we did the words.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt"><i></i></span><span class="note">&larr; very private. this is all we&rsquo;re allowed to say.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani"><i></i></span><span class="note">&larr; the only graph on this site. it&rsquo;s going up.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen"><i></i></span><span class="note">&larr; the e&rsquo;s are eyes. they&rsquo;ve seen your table.</span><span class="star" aria-hidden="true">&#10033;</span></div>
+          <div class="clients-run"><span class="client c-agvelio" role="img" aria-label="Agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar" role="img" aria-label="House of Thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt" role="img" aria-label="SELEQT"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani" role="img" aria-label="Lakhani Investment"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen" role="img" aria-label="Napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
+          <div class="clients-run" aria-hidden="true"><span class="client c-agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
         </div></div>
         <p class="svc-more" style="margin-top:22px">Two of them in full: <a href="/work/seleqt-investment-awareness-programme">SELEQT&rsquo;s programme for doctors</a> and <a href="/work/lakhani-investment-rajula-paper">Lakhani&rsquo;s paper for Rajula</a>.</p>
         <dl class="client-facts"><div><dt>Agvelio</dt><dd>Home food experiences: dine-in evenings at local cooks&rsquo; homes.</dd></div><div><dt>House of Thekkedaar</dt><dd>A new-gen conglomerate, building new ideas from scratch.</dd></div><div><dt>SELEQT</dt><dd>Private wealth.</dd></div><div><dt>Lakhani Investment</dt><dd>An investment company.</dd></div><div><dt>Napkeen</dt><dd>Cloth table napkins, made in India in its own workshop.</dd></div></dl>
@@ -835,7 +838,7 @@ html.is-dry .clients-run .star{display:inline}
       <a href="#cold-mails">Our cold mails<span>27</span></a>
     </nav></div>
     <section class="sec" id="websites" aria-labelledby="ws-title">
-      <div class="row sec-head"><div><p class="eyebrow">Websites</p><h2 class="h2" id="ws-title">Some promises take 20 years to keep.</h2><p class="ob-count">Lakhani Investment &middot; written, designed and built by us &middot; live</p></div><p class="note">a favourite. don&rsquo;t tell the other three.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Websites</p><h2 class="h2" id="ws-title">Some promises take 20 years to keep.</h2><p class="ob-count">Lakhani Investment &middot; written, designed and built by us &middot; live</p></div><p class="note">our favourite child. the other three are still teething.</p></div>
       <div class="row"><div>
         <p class="who-p">A family money business since 1987, now online in English and Gujarati. We made the parts people usually skip worth staying for.</p>
         <a class="winframe" href="https://www.lakhaniinvestment.in/" target="_blank" rel="noopener">
@@ -859,22 +862,22 @@ html.is-dry .clients-run .star{display:inline}
           </div>
         </div>
         <p class="svc-more" style="margin-top:26px">Same client as <a href="#newspaper">the money paper for Rajula</a>, further down.</p>
-      </div><p class="note">our name is in the footer. we checked twice.</p></div>
+      </div><p class="note">drag the 20 years. the only time travel we offer.</p></div>
       <div class="row" style="margin-top:clamp(40px,5vw,60px)"><div>
         <p class="shelf-stage">On the bench</p>
         <p class="who-p" style="margin-top:6px">Three more sites, for SELEQT, SELEQTED and Napkeen.</p>
-      </div><p class="note">three more footers with our name in them.</p></div>
+      </div><p class="note">three sites in the oven. no opening the door.</p></div>
     </section>
     <section class="sec" id="linkedin" aria-labelledby="li-title">
-      <div class="row sec-head"><div><p class="eyebrow">LinkedIn</p><h2 class="h2" id="li-title">Posts that sound like the person.</h2><p class="ob-count">6 posts &middot; written for SELEQT Wealth</p></div><p class="note">ghostwritten. the credit is theirs.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">LinkedIn</p><h2 class="h2" id="li-title">Posts that sound like the person.</h2><p class="ob-count">6 posts &middot; written for SELEQT Wealth</p></div><p class="note">ghostwritten. we&rsquo;re the ghost. boo.</p></div>
       <div class="row"><div class="wide"><div class="outbox"><div class="ob-list" id="liList" role="group" aria-label="LinkedIn posts"></div><div class="ob-read" id="liRead" aria-live="polite"></div></div></div></div>
     </section>
     <section class="sec" id="outreach" aria-labelledby="or-title">
-      <div class="row sec-head"><div><p class="eyebrow">Mails for clients</p><h2 class="h2" id="or-title">One programme, twelve doors.</h2><p class="ob-count">12 mails &middot; SELEQT&rsquo;s Investment Awareness Programme 2026, written for hospitals in Ahmedabad and Surat</p></div><p class="note">same offer. different way in.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Mails for clients</p><h2 class="h2" id="or-title">One programme, twelve doors.</h2><p class="ob-count">12 mails &middot; SELEQT&rsquo;s Investment Awareness Programme 2026, written for hospitals in Ahmedabad and Surat</p></div><p class="note">twelve first lines. zero &ldquo;hope this finds you well&rdquo;.</p></div>
       <div class="row"><div class="wide"><div class="outbox"><div class="ob-list" id="orList" role="group" aria-label="Mails written for clients"></div><div class="ob-read" id="orRead" aria-live="polite"></div></div></div></div>
     </section>
     <section class="sec" id="newspaper" aria-labelledby="np-title">
-      <div class="row sec-head"><div><p class="eyebrow">Newspaper</p><h2 class="h2" id="np-title">A money paper for a town.</h2><p class="ob-count">1 concept &middot; Lakhani Investment &middot; Rajula and the towns around it &middot; in progress</p></div><p class="note">the drawing isn&rsquo;t done. the thinking is.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Newspaper</p><h2 class="h2" id="np-title">A money paper for a town.</h2><p class="ob-count">1 concept &middot; Lakhani Investment &middot; Rajula and the towns around it &middot; in progress</p></div><p class="note">it will smell like newsprint. eventually.</p></div>
       <div class="row"><div class="wide"><article class="np">
         <div class="np-rail"><span>Lakhani Investment &middot; Rajula</span><span>Concept &middot; fortnightly &middot; free with the paper</span></div>
         <p class="np-h">A single sheet that goes out with the local paper, every fifteen days.</p>
@@ -918,7 +921,7 @@ html.is-dry .clients-run .star{display:inline}
       </article></div></div>
     </section>
     <section class="sec" id="small" aria-labelledby="sp-title">
-      <div class="row sec-head"><div><p class="eyebrow">Small pieces</p><h2 class="h2" id="sp-title">The short stuff.</h2><p class="ob-count">3 pieces &middot; SELEQT Wealth and Lakhani Investment</p></div><p class="note">fewer words. more drafts.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Small pieces</p><h2 class="h2" id="sp-title">The short stuff.</h2><p class="ob-count">3 pieces &middot; SELEQT Wealth and Lakhani Investment</p></div><p class="note">short copy. long arguments about it.</p></div>
       <div class="row"><div class="wide">
         <article class="sp">
           <p class="sp-lbl">Business page &middot; SELEQT Wealth</p>
@@ -970,11 +973,11 @@ Would love to tell you more if this sounds interesting.</p>
       </div></div>
     </section>
     <section class="sec" id="cold-mails" aria-labelledby="cm-title">
-      <div class="row sec-head"><div><p class="eyebrow">Our own cold mails</p><h2 class="h2" id="cm-title">Sent on purpose.</h2><p class="ob-count">27 sent &middot; pick any subject line, or use the arrow keys</p></div></div>
+      <div class="row sec-head"><div><p class="eyebrow">Our own cold mails</p><h2 class="h2" id="cm-title">Sent on purpose.</h2><p class="ob-count">27 sent &middot; pick any subject line, or use the arrow keys</p></div><p class="note">27 sent. the rest of the inbox is on &ldquo;seen&rdquo;.</p></div>
       <div class="row"><div class="wide"><div class="outbox"><div class="ob-list" id="obList" role="group" aria-label="Cold mails"></div><div class="ob-read" id="obRead" aria-live="polite"></div></div></div></div>
     </section>
     <section class="sec" aria-labelledby="w-cta-title">
-      <div class="row"><div><h2 class="h2" id="w-cta-title">Want one written for you?</h2><div class="ctas"><a class="btn" href="/contact">Hire the pen</a><a class="pen-link" href="/#rewrites">Read the practice rewrites</a></div></div></div>
+      <div class="row"><div><h2 class="h2" id="w-cta-title">Want one written for you?</h2><div class="ctas"><a class="btn" href="/contact">Hire the pen</a><a class="pen-link" href="/#rewrites">Read the practice rewrites</a></div></div><p class="note">this is the bit where you say yes.</p></div>
     </section>
   </div>
 </div>
@@ -984,18 +987,19 @@ Would love to tell you more if this sounds interesting.</p>
   <div class="book">
     <header class="page-head row">
       <div><p class="eyebrow">Services</p><h1 class="h1" tabindex="-1" data-reveal>What we make</h1><p class="lede">A shopfront is everything a customer sees before they decide. We write what it says, build what it sits on, and keep the part behind it working. Priced per project, once we understand it.</p></div>
+    <p class="note">a menu. but nothing on it is cold.</p>
     </header>
-    <div class="row svc"><div><h3>Content writing</h3><p>Website content, copywriting, SEO content, long-form and ghostwriting.</p><p class="svc-more"><a href="/services/website-content">Website content writing &rarr;</a></p></div><p class="note">the words people read before they trust you.</p></div>
-    <div class="row svc"><div><h3>Marketing</h3><p>Captions, social media content, LinkedIn posts, newsletters, campaign and launch content.</p><p class="svc-more"><a href="/services/social-media-content">Social media content writing &rarr;</a></p></div><p class="note">written for fast thumbs.</p></div>
-    <div class="row svc"><div><h3>Advertising</h3><p>Ad scripts, headlines, taglines and campaign lines, for print, screens and everything in between.</p></div><p class="note">written to beat the skip button.</p></div>
-    <div class="row svc"><div><h3>Branding</h3><p>Naming, brand voice and tone of voice. What you are allowed to sound like, written down so everybody uses it.</p></div><p class="note">so four people write like one company.</p></div>
-    <div class="row svc"><div><h3>Websites</h3><p>Written, designed and shipped. You&rsquo;re looking at one.</p></div><p class="note">yes, this one too.</p></div>
-    <div class="row svc"><div><h3>Strategy</h3><p>Deciding what to say, where and when, before a word gets written.</p></div><p class="note">the quiet part. it matters most.</p></div>
-    <div class="row svc"><div><h3>Outreach</h3><p>Cold mail, written and run for you. Sourcing, writing, sending, the follow-ups, and a number at the end of the month.</p><p class="svc-more"><a href="/work#cold-mails">Read 27 of our own &rarr;</a></p></div><p class="note">we only send mail we would reply to.</p></div>
+    <div class="row svc"><div><h3>Content writing</h3><p>Website content, copywriting, SEO content, long-form and ghostwriting.</p><p class="svc-more"><a href="/services/website-content">Website content writing &rarr;</a></p></div><p class="note">the words before &ldquo;add to cart&rdquo;.</p></div>
+    <div class="row svc"><div><h3>Marketing</h3><p>Captions, social media content, LinkedIn posts, newsletters, campaign and launch content.</p><p class="svc-more"><a href="/services/social-media-content">Social media content writing &rarr;</a></p></div><p class="note">for thumbs doing forty kilometres an hour.</p></div>
+    <div class="row svc"><div><h3>Advertising</h3><p>Ad scripts, headlines, taglines and campaign lines, for print, screens and everything in between.</p></div><p class="note">five seconds before &ldquo;skip ad&rdquo;. we use all five.</p></div>
+    <div class="row svc"><div><h3>Branding</h3><p>Naming, brand voice and tone of voice. What you are allowed to sound like, written down so everybody uses it.</p></div><p class="note">so the intern and the ceo finally sound related.</p></div>
+    <div class="row svc"><div><h3>Websites</h3><p>Written, designed and shipped. You&rsquo;re looking at one.</p></div><p class="note">yes, this one. you&rsquo;re standing in the sample.</p></div>
+    <div class="row svc"><div><h3>Strategy</h3><p>Deciding what to say, where and when, before a word gets written.</p></div><p class="note">the thinking. it never fits in a screenshot.</p></div>
+    <div class="row svc"><div><h3>Outreach</h3><p>Cold mail, written and run for you. Sourcing, writing, sending, the follow-ups, and a number at the end of the month.</p><p class="svc-more"><a href="/work#cold-mails">Read 27 of our own &rarr;</a></p></div><p class="note">cold mail, served warm.</p></div>
     <div class="row"><p class="also">If it has words, we write it. If it needs a website, we build it. Anything else? Ask. The answer is usually yes.</p><p class="svc-more" style="margin-top:14px">Starting prices for the usual pieces are on the <a href="/services/content-writing-ahmedabad">content writing page</a>.</p></div>
 
     <section class="sec" style="margin-top:clamp(56px,7vw,96px)" id="how" aria-labelledby="how-title">
-      <div class="row sec-head"><div><p class="eyebrow">The whole ride</p><h2 class="h2" id="how-title">How it works</h2></div></div>
+      <div class="row sec-head"><div><p class="eyebrow">The whole ride</p><h2 class="h2" id="how-title">How it works</h2></div><p class="note">four steps. none of them is &ldquo;circle back&rdquo;.</p></div>
       <div class="row"><ol class="steps">
         <li><b>Brief</b><span>You tell us what you need. We ask our questions now, so there are fewer later.</span></li>
         <li><b>Quote</b><span>Once the scope is clear, you get one project price.</span></li>
@@ -1007,16 +1011,16 @@ Would love to tell you more if this sounds interesting.</p>
 
     <section class="sec" id="fine-print" aria-labelledby="fp-title">
       <div class="row sec-head"><div><p class="eyebrow">Our terms</p><h2 class="h2" id="fp-title">The fine print, in big print</h2></div></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Updates every two to three days.</p><p class="note">a call or a text. your choice.</p></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Revisions back the same day, or the next.</p></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>No cap on revisions, as long as there's a real reason.</p></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>A full rewrite takes three to four days.</p></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Three full rewrites, free. A fourth costs half the original price.</p><p class="note">fair's fair.</p></div>
-      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>You own every word once it's paid for.</p><p class="note">yes, even the commas.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Updates every two to three days.</p><p class="note">a call or a text. never a &ldquo;quick sync&rdquo;.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Revisions back the same day, or the next.</p><p class="note">same day, or next. never &ldquo;end of quarter&rdquo;.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>No cap on revisions, as long as there's a real reason.</p><p class="note">&ldquo;make it pop&rdquo; is not a reason. we checked.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>A full rewrite takes three to four days.</p><p class="note">three days. four if it has to rhyme.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>Three full rewrites, free. A fourth costs half the original price.</p><p class="note">the fourth costs half. the fifth costs a chai and a talk.</p></div>
+      <div class="row fp-row"><p class="big"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 13 9 19 21 5"/></svg>You own every word once it's paid for.</p><p class="note">every word is yours. the typos stay with us.</p></div>
     </section>
 
     <section class="sec" aria-labelledby="s-cta-title">
-      <div class="row"><div><h2 class="h2" id="s-cta-title">Got a brief? Or half of one?</h2><div class="ctas"><a class="btn" href="/contact">Ask for a quote</a></div></div></div>
+      <div class="row"><div><h2 class="h2" id="s-cta-title">Got a brief? Or half of one?</h2><div class="ctas"><a class="btn" href="/contact">Ask for a quote</a></div></div><p class="note">half a brief is still a brief. we&rsquo;ve started with less.</p></div>
     </section>
   </div>
 </div>
@@ -1026,14 +1030,15 @@ Would love to tell you more if this sounds interesting.</p>
   <div class="book">
     <header class="page-head row">
       <div><p class="eyebrow">About</p><h1 class="h1" tabindex="-1" data-reveal>Hi, I'm Granth.</h1></div>
+    <p class="note">hi. this is the part where we pretend to be humble.</p>
     </header>
-    <div class="row"><p class="body">I started The Dry Text Co. to <span class="edit inline" data-keep="new"><span class="strike">make money</span> <span class="ins">make words cool again</span></span>.</p><p class="note">ok. also money.</p></div>
+    <div class="row"><p class="body">I started The Dry Text Co. to <span class="edit inline" data-keep="new"><span class="strike">make money</span> <span class="ins">make words cool again</span></span>.</p><p class="note">fine. the money was nice too.</p></div>
     <div class="row"><p class="body" style="margin-top:18px">I've been writing content for three years. I also study operations at Ahmedabad University, so deadlines are literally my major.</p></div>
     <div class="row"><p class="body" style="margin-top:18px">I wanted a name with some irony in it. So: The Dry Text Co.<span class="only-wet"> Don't go by the name, cuz we cheesy.</span></p></div>
-    <div class="row"><p class="body" style="margin-top:18px">These days the job has a shorter description. We build shopfronts &mdash; the website, the words on it, and the tools behind it. Every so often we build one with no client and no brief, and those go on the <a href="/self-published">self-published shelf</a>.</p><p class="note">nobody briefed us. nobody could stop us.</p></div>
+    <div class="row"><p class="body" style="margin-top:18px">These days the job has a shorter description. We build shopfronts &mdash; the website, the words on it, and the tools behind it. Every so often we build one with no client and no brief, and those go on the <a href="/self-published">self-published shelf</a>.</p><p class="note">the job title got shorter. the to-do list did not.</p></div>
 
     <section class="sec" style="margin-top:clamp(48px,6vw,80px)" aria-labelledby="b-title">
-      <div class="row sec-head"><div><h2 class="h2" id="b-title">Three things I believe about words</h2></div></div>
+      <div class="row sec-head"><div><h2 class="h2" id="b-title">Three things I believe about words</h2></div><p class="note">three beliefs. no horoscopes involved.</p></div>
       <div class="row"><ul class="beliefs"><li>If a sentence can lose a word, it will.</li><li>Funny is a tool, not a costume.</li><li>The brief is half the writing.</li></ul></div>
     </section>
 
@@ -1043,7 +1048,7 @@ Would love to tell you more if this sounds interesting.</p>
     </section>
 
     <section class="sec" id="team" aria-labelledby="team-title">
-      <div class="row sec-head"><div><p class="eyebrow">The team</p><h2 class="h2" id="team-title">Meet the team.</h2></div><p class="note only-wet">it's a small team. on purpose.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">The team</p><h2 class="h2" id="team-title">Meet the team.</h2></div><p class="note only-wet">four people. one pen. we take turns.</p></div>
       <div class="row only-wet"><div class="wide">
         <div class="badges">
           <div class="boss">
@@ -1066,7 +1071,7 @@ Would love to tell you more if this sounds interesting.</p>
     </section>
 
     <section class="sec" aria-labelledby="a-cta-title">
-      <div class="row"><div><h2 class="h2" id="a-cta-title">Got something that needs words?</h2><div class="ctas"><a class="btn" href="/contact">Hire the pen</a></div></div></div>
+      <div class="row"><div><h2 class="h2" id="a-cta-title">Got something that needs words?</h2><div class="ctas"><a class="btn" href="/contact">Hire the pen</a></div></div><p class="note">we&rsquo;re between sentences. perfect timing.</p></div>
     </section>
   </div>
 </div>
@@ -1076,7 +1081,7 @@ Would love to tell you more if this sounds interesting.</p>
   <div class="book">
     <header class="page-head row">
       <div><p class="eyebrow">Contact</p><h1 class="h1" tabindex="-1" data-reveal>Hire the pen.</h1><p class="lede">Fill in the blanks. It opens WhatsApp with your message ready to send.</p></div>
-      <p class="note">the pen is ready. are you?</p>
+      <p class="note">the pen is uncapped. this is a big deal for us.</p>
     </header>
     <div class="row"><div data-slot="form"></div>
       <ol class="next-steps" aria-label="What happens next"><li class="steps-h" style="display:block">What happens next</li><li><b>1</b><span>You send the line, on WhatsApp or by email.</span></li><li><b>2</b><span>We reply within a working day, usually with a question or two.</span></li><li><b>3</b><span>A quote, once we understand the job. Priced per project.</span></li></ol>
@@ -1085,7 +1090,7 @@ Would love to tell you more if this sounds interesting.</p>
       <div class="row"><div>
         <p class="eyebrow" id="c-alt-title">Or find us here</p>
         <div class="alt"><a href="mailto:info@thedrytextco.in">info@thedrytextco.in</a><a href="https://www.instagram.com/thedrytextco/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/the-dry-text-co/" target="_blank" rel="noopener">LinkedIn</a></div>
-      </div></div>
+      </div><p class="note">or shout. it&rsquo;s ahmedabad. nobody will notice.</p></div>
     </section>
   </div>
 </div>
@@ -1099,7 +1104,7 @@ Would love to tell you more if this sounds interesting.</p>
         <h1 class="h1" tabindex="-1" data-reveal>This page didn't survive the edit.</h1>
         <div class="ctas"><a class="btn" href="/">Back to the homepage</a><a class="pen-link" href="/work">See the work</a></div>
       </div>
-      <p class="note">we checked the bin. nothing.</p>
+      <p class="note">we looked under the sofa. just a pen cap.</p>
     </header>
   </div>
 </div>

@@ -1,23 +1,23 @@
 {
  "/": {
   "date": "2026-11-30",
-  "hash": "e204335c7745c74fc582ed76fa934eda37829baa"
+  "hash": "990ad282bcb0912aa88fbce31d76904e5a30b79c"
  },
  "/about": {
   "date": "2026-11-30",
-  "hash": "6d3b61161fd94dc484e26f79284ea58af4569b1a"
+  "hash": "16cf1b6c4781e83413b2c8d3676e33e46758e82a"
  },
  "/brand": {
   "date": "2026-11-30",
-  "hash": "39a4b43b98bad10bfda691aaf65ba92e63478052"
+  "hash": "63a69cc9c470683fe491192b31c444fa79241a51"
  },
  "/contact": {
   "date": "2026-11-30",
-  "hash": "b9f83f6771dc44495d0654b23306274957737340"
+  "hash": "a5205de3863d02e6462dd9fb740419ed244b59ca"
  },
  "/longhand": {
   "date": "2026-11-30",
-  "hash": "4b81b30905aa10946b69780422b87b6a99f66d04"
+  "hash": "87dd665933f0accb27cfff0c03f961e705c1634b"
  },
  "/longhand/27-cold-mails-and-what-wed-change": {
   "date": "2026-11-30",
@@ -249,34 +249,34 @@
  },
  "/self-published": {
   "date": "2026-11-30",
-  "hash": "cfc4af79ddbcb3f4367c8efd4c6dcb4190300bec"
+  "hash": "6ccaaa8d5d1aeb4e7662043d164082756c3d3d6a"
  },
  "/services": {
   "date": "2026-11-30",
-  "hash": "4cab7fa223e177067f6e9daf8e22171710476f03"
+  "hash": "9b36cc562e85daa135f9a2e2d4662a32acb86f6f"
  },
  "/services/content-writing-ahmedabad": {
   "date": "2026-11-30",
-  "hash": "6009e2cddc21de32ad3ae4b4032a53e1086817cf"
+  "hash": "f9c3842f718c9d865a13eff39a158b0201993bd7"
  },
  "/services/social-media-content": {
   "date": "2026-11-30",
-  "hash": "0f8475f729a541d29fe4e7b6843e9171e876aed8"
+  "hash": "a2ec9b034de5d940cd614846c6e50c0a2c2eb311"
  },
  "/services/website-content": {
   "date": "2026-11-30",
-  "hash": "d15f66810f97288160daab6ca13412098562816d"
+  "hash": "d256811a5c53359c22f9fa93a67f102c6afb6639"
  },
  "/work": {
   "date": "2026-11-30",
-  "hash": "dc3f440b02c8ae64d359630e264b15353fcbec94"
+  "hash": "64d00b91fca7c6e28a650bdef93ae0cf040eb04d"
  },
  "/work/lakhani-investment-rajula-paper": {
   "date": "2026-11-30",
-  "hash": "f3b4c4aa5d4b59857dfa208f273fce09fb45f1ae"
+  "hash": "722be95773a18b4fb3271af13788697755c1edbc"
  },
  "/work/seleqt-investment-awareness-programme": {
   "date": "2026-11-30",
-  "hash": "28ef8546b990a21ddba690011e1a8a38fb21674b"
+  "hash": "f194c028326b739926cbe475b6bc5d67f14c9571"
  }
 }

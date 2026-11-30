@@ -340,7 +340,7 @@ def turn_page(path):
         p, no, name = SEQ[i + 1]
         links.append('<a class="turn-a next" href="%s"><span class="turn-l">%s &rarr;</span><b>%s</b></a>' % (p, "p. " + no if no != "back" else "the back pages", name))
     return ('<nav class="book turn" aria-label="Turn the page"><div class="row"><div class="turn-in">%s</div>'
-            '<p class="note">turn the page.</p></div></nav>') % "".join(links)
+            '<p class="note">turn the page. no licking your finger.</p></div></nav>') % "".join(links)
 
 
 def number_page(path, markup):
