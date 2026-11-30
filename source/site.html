@@ -376,34 +376,73 @@ html.is-dry .quote .u{text-decoration:none}
 /* the notebook's page numbers, the same circled numbers as the contents on the front page */
 .pgno{display:inline-block;margin-right:12px;padding:2px 8px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);letter-spacing:.04em;transform:rotate(-3deg)}
 /* the bottom of every page: the page before and the page after */
-.turn{margin-top:clamp(72px,9vw,120px)}
-.turn-in{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
-.turn-a{display:grid;gap:8px;align-content:start;padding:24px 0 6px;text-decoration:none}
-.turn-a.next{grid-column:2;text-align:right}
-.turn-l{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--grey)}
-.turn-a b{font-weight:500;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.015em}
-.turn-a:hover b{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:8px}
-.turn-a:hover .turn-l{color:var(--red)}
-@media (max-width:560px){.turn-a b{font-size:24px}}
 /* what happens after the form is sent */
 .next-steps{list-style:none;margin:0;padding:.4em 0 0;display:grid;gap:16px;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--ink-2)}
 .next-steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start}
 .next-steps b{display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--red);border-radius:50%;color:var(--red);font-weight:400;font-size:11px}
 .next-steps .steps-h{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0}
 @media (max-width:860px){.next-steps{margin-top:34px}}
-.foot{border-top:1px solid var(--rule)}
-.foot-in{max-width:var(--maxw);margin-inline:auto;padding:56px var(--pad) 64px;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:32px 40px;align-items:start}
-.foot-sign{display:grid;gap:12px}
-.foot-col{display:grid;gap:9px;font-family:var(--mono);font-size:13px}
-.foot-col a{text-decoration:none;width:fit-content}
-.foot-col a:hover{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:6px}
-.foot-col a span{display:inline-block;min-width:46px;color:var(--grey)}
-.foot-h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 4px}
-.foot-late a{font-family:var(--serif);font-size:16px;line-height:1.35}
-@media (max-width:960px){.foot-in{grid-template-columns:repeat(3,minmax(0,1fr))}.foot-sign{grid-column:1/-1}}
-@media (max-width:620px){.foot-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-late{grid-column:1/-1;order:3}}
-.foot-tag{font-size:clamp(24px,2.8vw,32px);font-style:italic;letter-spacing:-.01em}
-.foot-joke{font-family:var(--mono);font-size:13px;color:var(--grey)}
+/* tape: screenshots and phones are taped into the notebook, not floating over it */
+.winframe{overflow:visible}
+.wf-tabs{border-radius:10px 10px 0 0}
+.wf-shot img{border-radius:0 0 10px 10px}
+.winframe::before,.winframe::after,.nn-phones li::before{content:"";position:absolute;z-index:3;width:96px;height:26px;background:rgba(236,226,198,.78);box-shadow:0 1px 1px rgba(60,40,10,.06);pointer-events:none;clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+.winframe::before{top:-12px;left:clamp(16px,6%,48px);rotate:-4deg}
+.winframe::after{bottom:-12px;right:clamp(16px,6%,48px);rotate:3deg}
+.nn-phones li{position:relative}
+.nn-phones li::before{top:-11px;left:50%;width:64px;height:22px;translate:-50% 0;rotate:-3deg}
+.nn-phones li:nth-child(2)::before{rotate:4deg}
+html.is-dry .winframe::before,html.is-dry .winframe::after,html.is-dry .nn-phones li::before{display:none}
+/* the client's line, kept on a sticky note */
+#notes .quote{position:relative;width:fit-content;max-width:min(620px,100%);margin-top:18px;padding:clamp(26px,3vw,38px) clamp(26px,3.4vw,44px) clamp(22px,2.6vw,30px);background:#FFE98F;rotate:-1.6deg;box-shadow:0 1px 1px rgba(80,60,0,.06),0 18px 34px rgba(80,60,0,.16)}
+#notes .quote::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;translate:-50% 0;rotate:2deg;background:rgba(236,226,198,.8);clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+#notes .quote p{margin:0}
+#notes .quote footer{color:#6B5A14}
+/* a highlighter over one word of each page's title, after the title has written itself in */
+mark.hl{color:inherit;background:linear-gradient(100deg,rgba(255,226,122,0) .1em,rgba(255,226,122,.92) .22em,rgba(255,215,90,.8) calc(100% - .3em),rgba(255,226,122,0) calc(100% - .12em)) 0 82%/100% 40% no-repeat;padding:0 .06em;margin:0 -.06em;border-radius:.3em .6em .4em .5em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media (prefers-reduced-motion:no-preference){mark.hl{animation:hlSwipe .5s .78s cubic-bezier(.3,.6,.2,1) backwards}}
+@keyframes hlSwipe{from{background-size:0 40%}}
+/* the cold coffee, as promised */
+.hero .note-stack{position:relative;isolation:isolate}
+.stain{position:absolute;z-index:-1;top:38px;right:-34px;width:150px;height:150px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath d='M80 16c36 0 63 27 63 63s-27 64-63 64-64-28-64-64 28-63 64-63Z' fill='none' stroke='%23A0703C' stroke-opacity='.13' stroke-width='9'/%3E%3Cpath d='M80 13c38 1 66 29 66 66 0 30-19 54-45 62' fill='none' stroke='%23A0703C' stroke-opacity='.22' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M30 120c-9-12-14-26-14-41 0-30 20-55 47-62' fill='none' stroke='%23A0703C' stroke-opacity='.18' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M138 104c4 7 4 13 0 16' fill='none' stroke='%23A0703C' stroke-opacity='.16' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;rotate:18deg;pointer-events:none}
+html.is-dry .stain{display:none}
+@media (max-width:860px){.stain{display:none}}
+/* one line, on the house: a coupon to cut out */
+.coupon{position:relative;max-width:640px;margin-top:28px;padding:30px clamp(22px,3vw,34px) 26px;border:2px dashed var(--ink);border-radius:4px;background:#FFFDF6}
+.coupon::before{content:"";position:absolute;top:-14px;left:26px;width:26px;height:26px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316161A' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.6 7.6 20 17M8.6 16.4 20 7'/%3E%3C/svg%3E") center/20px no-repeat}
+.coupon .ctas{margin-top:22px}
+.cp-t{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.cp-no{position:absolute;top:28px;right:clamp(22px,3vw,34px);font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--grey)}
+/* the bottom of every page: one clear way on, a quiet way back */
+.turn{margin-top:clamp(80px,10vw,140px);padding-bottom:clamp(56px,7vw,96px)}
+.turn-in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:0}
+.turn-prev{font-family:var(--mono);font-size:13px;color:var(--grey);text-decoration:none}
+.turn-prev:hover{color:var(--ink);text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:6px}
+.turn-next{position:relative;display:grid;gap:6px;min-width:min(320px,100%);margin-left:auto;padding:26px 64px 26px 30px;background:var(--sheet);border:1px solid var(--rule);text-decoration:none;box-shadow:0 1px 1px rgba(0,0,0,.03),0 12px 28px rgba(32,28,20,.08);transition:box-shadow .3s,translate .3s cubic-bezier(.2,.7,.2,1)}
+.turn-next::before{content:"";position:absolute;top:-1px;right:-1px;width:30px;height:30px;background:linear-gradient(225deg,var(--paper) 50%,#E7E3D9 50%);box-shadow:-2px 2px 4px rgba(32,28,20,.08);transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1)}
+.turn-next:hover{translate:0 -2px;box-shadow:0 1px 1px rgba(0,0,0,.03),0 18px 36px rgba(32,28,20,.12)}
+.turn-next:hover::before{width:44px;height:44px}
+.turn-l{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.turn-next b{font-weight:500;font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em}
+.turn-next .turn-arr{position:absolute;right:26px;bottom:26px;font-size:24px;color:var(--red);transition:translate .3s}
+.turn-next:hover .turn-arr{translate:4px 0}
+@media (max-width:560px){.turn-next{width:100%}.turn-prev{order:2}}
+.foot{background:var(--ink);color:#ECEAE4}
+.foot-in{max-width:var(--maxw);margin-inline:auto;padding:clamp(56px,7vw,88px) var(--pad) 36px}
+.foot-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-bottom:clamp(32px,4vw,48px);border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-tag{margin:0;font-size:clamp(28px,3.6vw,46px);font-style:italic;line-height:1.1;letter-spacing:-.015em}
+.foot-hire{font-family:var(--pen);font-weight:700;font-size:24px;color:#FF6B6F;text-decoration:underline wavy #FF6B6F 1.5px;text-underline-offset:7px;white-space:nowrap}
+.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(32px,5vw,72px);padding-block:clamp(32px,4vw,48px)}
+.foot-col{display:grid;gap:12px;align-content:start;font-family:var(--mono);font-size:13.5px}
+.foot-col a{color:#ECEAE4;text-decoration:none;width:fit-content}
+.foot-col a:hover{text-decoration:underline wavy #FF6B6F 1.5px;text-underline-offset:6px}
+.foot-col a span{display:inline-block;min-width:52px;color:#8F8C85}
+.foot-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8F8C85;margin:0 0 6px}
+.foot-late a{font-family:var(--serif);font-size:17px;line-height:1.35}
+.foot-base{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--mono);font-size:12px;color:#8F8C85}
+.foot-base p{margin:0}
+@media (max-width:760px){.foot-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-late{grid-column:1/-1}}
+@media (max-width:460px){.foot-cols{grid-template-columns:minmax(0,1fr)}}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-family:var(--mono);font-size:13px;margin-top:10px}
 .foot-links a,.alt a{text-decoration:none}
 .foot-links a:hover,.alt a:hover{text-decoration:underline wavy var(--red) 1.5px;text-underline-offset:6px}
@@ -664,6 +703,7 @@ html.is-dry .clients-run .star{display:inline}
           <p class="dry-line only-dry">Dry mode on. The name is accurate now.</p>
         </div>
         <div class="note-stack">
+          <span class="stain" aria-hidden="true"></span>
           <p class="note pencil hn">draft 37. the first one with a pulse.</p>
           <p class="note hn">we tried dry. it didn't take.</p>
           <p class="note hn"><span class="arr">&larr; </span>co. as in company. also cold coffee. mostly cold coffee.</p>
@@ -745,9 +785,12 @@ html.is-dry .clients-run .star{display:inline}
       <div class="row">
         <div>
           <h2 class="h2" id="ol-title">One line, on the house.</h2>
-          <p class="body" style="margin-top:18px">Send us one line from your brand, like a tagline, a bio or a caption. We'll send it back better within a day. Free.</p>
-          <div class="ctas"><a class="btn" href="https://wa.me/917016227880?text=Hi!%20Here%27s%20my%20one%20line%3A%20" target="_blank" rel="noopener">Send us one line</a></div>
-          <p class="small">If we both like the result, we might ask to show it here.</p>
+          <div class="coupon">
+            <p class="cp-t">Valid for one line</p><span class="cp-no" aria-hidden="true">No. 0048</span>
+            <p class="body" style="margin-top:12px">Send us one line from your brand, like a tagline, a bio or a caption. We'll send it back better within a day. Free.</p>
+            <div class="ctas"><a class="btn" href="https://wa.me/917016227880?text=Hi!%20Here%27s%20my%20one%20line%3A%20" target="_blank" rel="noopener">Send us one line</a></div>
+            <p class="small">If we both like the result, we might ask to show it here.</p>
+          </div>
         </div>
         <p class="note">free, like advice from a relative. except useful.</p>
       </div>
@@ -815,7 +858,7 @@ html.is-dry .clients-run .star{display:inline}
 <div class="page" data-page="work" hidden>
   <div class="book">
     <header class="page-head row">
-      <div><p class="eyebrow">Work</p><h1 class="h1" tabindex="-1" data-reveal>The work</h1><p class="lede">Websites, posts, mails, newspaper concepts and the small stuff, made for clients. Plus 27 cold mails to brands we&rsquo;d like to write for.</p></div>
+      <div><p class="eyebrow">Work</p><h1 class="h1" tabindex="-1" data-reveal>The <mark class="hl">work</mark></h1><p class="lede">Websites, posts, mails, newspaper concepts and the small stuff, made for clients. Plus 27 cold mails to brands we&rsquo;d like to write for.</p></div>
       <p class="note">the work, minus the forty drafts it took.</p>
     </header>
     <section class="sec" id="clients" aria-labelledby="cl-title">
@@ -986,7 +1029,7 @@ Would love to tell you more if this sounds interesting.</p>
 <div class="page" data-page="services" hidden>
   <div class="book">
     <header class="page-head row">
-      <div><p class="eyebrow">Services</p><h1 class="h1" tabindex="-1" data-reveal>What we make</h1><p class="lede">A shopfront is everything a customer sees before they decide. We write what it says, build what it sits on, and keep the part behind it working. Priced per project, once we understand it.</p></div>
+      <div><p class="eyebrow">Services</p><h1 class="h1" tabindex="-1" data-reveal>What we <mark class="hl">make</mark></h1><p class="lede">A shopfront is everything a customer sees before they decide. We write what it says, build what it sits on, and keep the part behind it working. Priced per project, once we understand it.</p></div>
     <p class="note">a menu. but nothing on it is cold.</p>
     </header>
     <div class="row svc"><div><h3>Content writing</h3><p>Website content, copywriting, SEO content, long-form and ghostwriting.</p><p class="svc-more"><a href="/services/website-content">Website content writing &rarr;</a></p></div><p class="note">the words before &ldquo;add to cart&rdquo;.</p></div>
@@ -1029,7 +1072,7 @@ Would love to tell you more if this sounds interesting.</p>
 <div class="page" data-page="about" hidden>
   <div class="book">
     <header class="page-head row">
-      <div><p class="eyebrow">About</p><h1 class="h1" tabindex="-1" data-reveal>Hi, I'm Granth.</h1></div>
+      <div><p class="eyebrow">About</p><h1 class="h1" tabindex="-1" data-reveal>Hi, I'm <mark class="hl">Granth</mark>.</h1></div>
     <p class="note">hi. this is the part where we pretend to be humble.</p>
     </header>
     <div class="row"><p class="body">I started The Dry Text Co. to <span class="edit inline" data-keep="new"><span class="strike">make money</span> <span class="ins">make words cool again</span></span>.</p><p class="note">fine. the money was nice too.</p></div>
@@ -1080,7 +1123,7 @@ Would love to tell you more if this sounds interesting.</p>
 <div class="page" data-page="contact" hidden>
   <div class="book">
     <header class="page-head row">
-      <div><p class="eyebrow">Contact</p><h1 class="h1" tabindex="-1" data-reveal>Hire the pen.</h1><p class="lede">Fill in the blanks. It opens WhatsApp with your message ready to send.</p></div>
+      <div><p class="eyebrow">Contact</p><h1 class="h1" tabindex="-1" data-reveal>Hire the <mark class="hl">pen</mark>.</h1><p class="lede">Fill in the blanks. It opens WhatsApp with your message ready to send.</p></div>
       <p class="note">the pen is uncapped. this is a big deal for us.</p>
     </header>
     <div class="row"><div data-slot="form"></div>
@@ -1101,7 +1144,7 @@ Would love to tell you more if this sounds interesting.</p>
     <header class="page-head row" style="padding-bottom:clamp(80px,12vw,160px)">
       <div>
         <p class="bad-url"><span id="badUrl">thedrytextco.in/#nothing-here</span></p>
-        <h1 class="h1" tabindex="-1" data-reveal>This page didn't survive the edit.</h1>
+        <h1 class="h1" tabindex="-1" data-reveal>This page didn't <mark class="hl">survive</mark> the edit.</h1>
         <div class="ctas"><a class="btn" href="/">Back to the homepage</a><a class="pen-link" href="/work">See the work</a></div>
       </div>
       <p class="note">we looked under the sofa. just a pen cap.</p>
@@ -1113,12 +1156,12 @@ Would love to tell you more if this sounds interesting.</p>
 
 <footer class="foot">
   <div class="foot-in">
-    <div class="foot-sign">
+    <div class="foot-top">
       <p class="foot-tag only-wet">Don't go by the name, cuz we cheesy.</p>
       <p class="foot-tag only-dry">The Dry Text Co.</p>
-      <p class="foot-joke only-wet">Proofread seven times. Typos found: probably one.</p>
-      <p class="copy">&copy; <span id="yr">2026</span> The Dry Text Co., Ahmedabad</p>
+      <a class="foot-hire" href="/contact">Hire the pen &rarr;</a>
     </div>
+    <div class="foot-cols">
     <nav class="foot-col" aria-label="The notebook">
       <p class="foot-h">The notebook</p>
       <a href="/work"><span>p. 02</span>The work</a>
@@ -1140,6 +1183,8 @@ Would love to tell you more if this sounds interesting.</p>
       <a href="https://www.linkedin.com/company/the-dry-text-co/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="/brand">Brand kit</a>
     </nav>
+    </div>
+    <div class="foot-base"><p class="only-wet">Proofread seven times. Typos found: probably one.</p><p>&copy; <span id="yr">2026</span> The Dry Text Co., Ahmedabad</p></div>
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

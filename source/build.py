@@ -335,10 +335,11 @@ def turn_page(path):
     links = []
     if i > 0:
         p, no, name = SEQ[i - 1]
-        links.append('<a class="turn-a prev" href="%s"><span class="turn-l">&larr; %s</span><b>%s</b></a>' % (p, "p. " + no if no != "back" else "back pages", name))
+        links.append('<a class="turn-prev" href="%s">&larr; back to p. %s, %s</a>' % (p, no, name))
     if i < len(SEQ) - 1:
         p, no, name = SEQ[i + 1]
-        links.append('<a class="turn-a next" href="%s"><span class="turn-l">%s &rarr;</span><b>%s</b></a>' % (p, "p. " + no if no != "back" else "the back pages", name))
+        links.append('<a class="turn-next" href="%s"><span class="turn-l">%s</span><b>%s</b><span class="turn-arr" aria-hidden="true">&rarr;</span></a>'
+                     % (p, "Turn to p. " + no if no != "back" else "The back pages", name))
     return ('<nav class="book turn" aria-label="Turn the page"><div class="row"><div class="turn-in">%s</div>'
             '<p class="note">turn the page. no licking your finger.</p></div></nav>') % "".join(links)
 
