@@ -152,6 +152,8 @@ for f in sorted((HERE / "pages").glob("*.html")):
     EXTRA.append(meta)
 
 notes = sorted([p for p in EXTRA if p.get("kind") == "note"], key=lambda p: p["date"], reverse=True)
+# the back cover lists the three newest Longhand pieces
+footer = footer.replace("<!--LATEST-->", "\n      ".join('<a href="%s">%s</a>' % (n["path"], n["crumb"]) for n in notes[:3]))
 note_list = "\n".join(
     '<li><a href="%s"><span class="nt-d">%s</span><span class="nt-t">%s</span><span class="nt-b">%s</span></a></li>'
     % (n["path"], datetime.date.fromisoformat(n["date"]).strftime("%d %b %Y"), n["title_short"], n["blurb"])
@@ -319,6 +321,36 @@ def schema(page):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
 
+
+# The notebook's pages, in order. Each gets its number in the page head and, at the bottom,
+# the page before and the page after.
+SEQ = [("/", "01", "The front page"), ("/work", "02", "The work"), ("/services", "03", "Services"),
+       ("/about", "04", "About"), ("/self-published", "05", "Self-published"), ("/contact", "06", "Contact"),
+       ("/longhand", "back", "Longhand")]
+PG = {path: (no, name) for path, no, name in SEQ}
+
+
+def turn_page(path):
+    i = [p for p, _, _ in SEQ].index(path)
+    links = []
+    if i > 0:
+        p, no, name = SEQ[i - 1]
+        links.append('<a class="turn-a prev" href="%s"><span class="turn-l">&larr; %s</span><b>%s</b></a>' % (p, "p. " + no if no != "back" else "back pages", name))
+    if i < len(SEQ) - 1:
+        p, no, name = SEQ[i + 1]
+        links.append('<a class="turn-a next" href="%s"><span class="turn-l">%s &rarr;</span><b>%s</b></a>' % (p, "p. " + no if no != "back" else "the back pages", name))
+    return ('<nav class="book turn" aria-label="Turn the page"><div class="row"><div class="turn-in">%s</div>'
+            '<p class="note">turn the page.</p></div></nav>') % "".join(links)
+
+
+def number_page(path, markup):
+    if path in PG and path not in ("/", "/longhand"):
+        markup = markup.replace('<p class="eyebrow">', '<p class="eyebrow"><span class="pgno">p. %s</span>' % PG[path][0], 1)
+    if path in PG and path != "/longhand":
+        markup += turn_page(path)
+    return markup
+
+
 def build_page(page):
     name, path = page["name"], page["path"]
     url = SITE + (path or "/")
@@ -353,7 +385,7 @@ def build_page(page):
         nav,
         '<main id="main">',
         '<div class="page" data-page="%s">' % name,
-        page["markup"],
+        number_page(path, page["markup"]),
         "</div>",
         "</main>",
         footer,
