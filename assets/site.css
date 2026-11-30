@@ -149,11 +149,12 @@ html.pen.is-dry .edit .ins{clip-path:none}
 html.pen .co path{animation:none}
 .note.pen-live{opacity:1!important;translate:none!important;transition:none!important}
 #pen{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden}
-#pen svg{position:absolute;overflow:visible}
-#pen .pot,#pen .pot-front{left:var(--px,auto);top:var(--py,auto);width:30px;height:30px}
-#pen .pen{left:0;top:0;width:96px;height:8px;margin-top:-4px;transform-origin:0 50%;will-change:transform;filter:drop-shadow(var(--lift,1px) calc(var(--lift,1px) * 1.4) calc(var(--lift,1px) * 1.2) rgba(40,24,12,.2))}
+#pen .pen{position:absolute;left:0;top:0;width:81px;height:31px;margin-top:-15.4px;overflow:visible;transform-origin:0 50%;will-change:transform;opacity:0;filter:drop-shadow(var(--lift,1px) calc(var(--lift,1px) * 1.4) calc(var(--lift,1px) * 1.2) rgba(40,24,12,.22))}
+#pen.on .pen{opacity:1}
 html.is-dry #pen{display:none}
-@media (max-width:900px){#pen .pot,#pen .pot-front{width:26px;height:26px}#pen .pen{width:76px;height:6px;margin-top:-3px}}
+/* the cursor turns into the red pen, then hands itself over to the pen that writes */
+html.pen-cur,html.pen-cur *{cursor:var(--c-pen),auto!important}
+html.pen-nocur,html.pen-nocur *{cursor:none!important}
 @media print{#pen{display:none}}
 .dry-line{position:absolute;top:.35em;left:0;margin:0;font-family:var(--mono);font-size:13px;color:var(--grey)}
 .edit.inline{display:inline}
