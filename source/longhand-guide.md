@@ -69,7 +69,12 @@ Copy the newest piece in `source/pages/longhand-*.html` exactly for markup. In s
   sparingly.
 - `h1` ending in a full stop, a `lede` of one or two sentences, the `nt-meta` line (Granth
   Hirapara, the date written as "6 October 2026", read time), and a lowercase `note` in the
-  margin: one dry line, no capital letters, like a pencil aside.
+  margin.
+- Three margin notes in every piece: the one in the header, one beside the prose (a `p
+  class="note"` as the last child of the prose section's `.row`, after the prose `div`) and one
+  beside the closing CTA (last child of that `.row`). Each is a different joke about that piece's
+  subject: funny, specific, one short line, no capital letters, no dashes, curly quotes as
+  entities, and never a claim about the agency that isn't true.
 - One `prose` section with `h2` subheads (the first `h2` carries the id the section's
   `aria-labelledby` points to), exactly one `p class="pull"`, lists where they help.
 - Two or three internal links in the prose: to Longhand pieces already published (or due

@@ -218,10 +218,22 @@ def read_next(path):
     items = "".join(
         '<li><a href="%s"><span class="nx-t">%s</span><span class="nx-b">%s</span></a></li>'
         % (p["path"], p["title_short"], p["blurb"]) for p in picks)
+    # its margin note, one of a few, picked by the page so neighbours differ and a page keeps its own
+    aside = NEXT_NOTES[sum(map(ord, path)) % len(NEXT_NOTES)]
     return ('<section class="sec nx" aria-labelledby="nx-h">'
             '<div class="row sec-head"><div><p class="eyebrow">Read next</p>'
-            '<h2 class="h2" id="nx-h">More Longhand.</h2></div></div>'
-            '<div class="row"><ul class="nx-list">%s</ul></div></section>') % items
+            '<h2 class="h2" id="nx-h">More Longhand.</h2></div><p class="note">%s</p></div>'
+            '<div class="row"><ul class="nx-list">%s</ul></div></section>') % (aside, items)
+
+
+NEXT_NOTES = [
+    "you finished one. the next one is shorter. probably.",
+    "one more. nobody's watching.",
+    "same pen, different rant.",
+    "keep reading. the chai is still warm.",
+    "read this far and you're basically on the team.",
+    "the next one has fewer exclamation marks. we checked.",
+]
 for p in EXTRA:
     # the questions are written once, in the page's header, so the page and the search result agree
     faq = "".join("<dt>%s</dt><dd>%s</dd>" % (q, a) for q, a in p.get("faq", []))
