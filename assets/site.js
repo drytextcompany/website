@@ -387,11 +387,12 @@
     });
   });
 
-  // The red pen. Every red mark on the page is made by one pen, and the pen is your cursor: the pencil
-  // turns into the red pen, the pen leaves the mouse to make the marks, then comes back and turns into the
-  // pencil again. On landing, at the services line and at the contact form, scrolling waits while it works
-  // (any click or key finishes it at once); everything else it writes as you scroll, only while it is on
-  // screen. The landing run signs off by circling "Hire the pen". On phones the pen comes from the top bar.
+  // The red pen. Every red mark on the page is made by one red pen, the size of the pen cursor. It comes
+  // out of your pencil (which stays where it is), or, before the mouse has moved and on phones, out of
+  // "Hire the pen". It makes the marks that are on screen, one at a time and in page order: the strike
+  // through Dry, "Cheesy", the ring round Co., the margin notes, the ticks, the ring along the services,
+  // and after the hero it signs off by circling "Hire the pen". When it writes, the nib follows each
+  // letter's strokes, lifting between them. Nothing waits for it: scroll away and the mark just appears.
   // Dry mode hides it; without motion the marks are simply there.
   const PEN = (() => {
     if (reduce || !root.classList.contains('ink') || !('IntersectionObserver' in window)) return null;
@@ -399,118 +400,155 @@
     const layer = document.createElement('div');
     layer.id = 'pen';
     layer.setAttribute('aria-hidden', 'true');
-    // the same drawing as the red pen cursor, at writing size
-    layer.innerHTML = '<svg class="pen" viewBox="0 -7 37 14"><g stroke="#16161A" stroke-width=".6" stroke-linejoin="round">' + pen + '</g></svg>';
+    // the same drawing as the red pen cursor
+    layer.innerHTML = '<svg class="pen" viewBox="0 -7 37 14"><g stroke="#16161A" stroke-width=".8" stroke-linejoin="round">' + pen + '</g></svg>';
     document.body.append(layer);
     const penEl = layer.querySelector('.pen');
-    const CUR = .45; // the cursor's size, as a share of the writing pen
-    const P = { x: 0, y: 0, a: 45, s: CUR, lift: 0 };
+    const P = { x: 0, y: 0, a: 45, lift: 0 };
     const place = () => {
-      penEl.style.transform = 'translate(' + P.x.toFixed(2) + 'px,' + P.y.toFixed(2) + 'px) rotate(' + P.a.toFixed(2) + 'deg) scale(' + (P.s * (1 + P.lift * .05)).toFixed(4) + ')';
-      penEl.style.setProperty('--lift', (1 + P.lift * 6).toFixed(1) + 'px');
+      penEl.style.transform = 'translate(' + P.x.toFixed(2) + 'px,' + P.y.toFixed(2) + 'px) rotate(' + P.a.toFixed(2) + 'deg)';
+      penEl.style.setProperty('--lift', (.6 + P.lift * 3).toFixed(2) + 'px');
     };
     const show = on => layer.classList.toggle('on', on);
 
-    // where the pen comes from and goes back to: the mouse, or on touch screens the top bar
-    let mouse = null, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = { x: e.clientX, y: e.clientY }; fine = true; } }, { passive: true });
+    // where the pen comes from and goes back to
+    let mouse = null;
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
     const origin = () => {
-      if (fine && mouse) return { x: mouse.x, y: mouse.y, cursor: true };
+      if (mouse) return { x: mouse.x + 2, y: mouse.y + 2 };
       const el = [document.querySelector('.hire-link'), document.getElementById('menuBtn')].find(e => e && e.offsetWidth);
       const r = el ? el.getBoundingClientRect() : { left: innerWidth - 60, top: 20, width: 40, height: 30 };
-      return { x: r.left + r.width / 2, y: r.top + r.height / 2, cursor: false };
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     };
 
     const ABORT = {};
-    let cur = null, skipping = false;
+    let cur = null; // the element being worked on: if it leaves the screen, the job stops and the mark just appears
     const gone = el => { const r = el.getBoundingClientRect(); return !r.width || r.bottom < 0 || r.top > innerHeight; };
     const frame = () => new Promise(r => requestAnimationFrame(r));
-    const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    const eio = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
     async function tween(ms, fn, e) {
       const t0 = performance.now();
       for (;;) {
         await frame();
-        if (skipping || root.classList.contains('is-dry') || (cur && gone(cur))) throw ABORT;
+        if (root.classList.contains('is-dry') || (cur && gone(cur))) throw ABORT;
         const u = Math.min(1, (performance.now() - t0) / ms);
         fn(e ? e(u) : u);
         if (u >= 1) return;
       }
     }
     const tipAt = q => { P.x = q.x; P.y = q.y; place(); };
-    // flies on a gentle curve to wherever the target is now, turning and resizing on the way
-    async function fly(to, a, sc) {
-      const x0 = P.x, y0 = P.y, a0 = P.a, s0 = P.s, s1 = sc == null ? 1 : sc, t = to(), d = Math.hypot(t.x - x0, t.y - y0);
-      if (d < 2 && Math.abs(a - a0) < 1 && Math.abs(s1 - s0) < .01) { tipAt(t); return; }
-      const arc = Math.min(48, d * .1);
-      await tween(Math.max(150, Math.min(460, 130 + d * .3)), u => {
-        const q = to(), v = 1 - u;
-        // a quadratic curve whose middle sits a little above the straight line
-        const mx = (x0 + q.x) / 2, my = (y0 + q.y) / 2 - arc;
+    // flies on a gentle curve to wherever the target is now, turning on the way
+    async function fly(to, a) {
+      const x0 = P.x, y0 = P.y, a0 = P.a, t = to(), d = Math.hypot(t.x - x0, t.y - y0);
+      if (d < 2) { P.a = a; tipAt(t); return; }
+      const arc = Math.min(40, d * .1);
+      await tween(Math.max(140, Math.min(480, 120 + d * .32)), u => {
+        const q = to(), v = 1 - u, mx = (x0 + q.x) / 2, my = (y0 + q.y) / 2 - arc;
         P.x = v * v * x0 + 2 * v * u * mx + u * u * q.x;
         P.y = v * v * y0 + 2 * v * u * my + u * u * q.y;
         P.a = a0 + (a - a0) * u;
-        P.s = s0 + (s1 - s0) * u;
         P.lift = Math.sin(Math.PI * u);
         place();
-      }, ease);
+      }, eio);
       P.lift = 0;
       place();
     }
 
-    // Letters. Each glyph is drawn once on a small canvas in its own font; the nib's route runs through
-    // it left to right, staying on the ink and sweeping up and down through the strokes like a hand.
-    // Routes are smoothed and walked at an even speed, so the pen glides rather than steps.
+    // Letters. Each glyph is drawn once, at twice its size, on a small canvas in its own font, then thinned
+    // to its centre line. The pen's route walks those strokes, leftmost first, the way a hand writes them.
     const routes = new Map(), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    function thin(b, W, H) {
+      const del = [];
+      for (let changed = true; changed;) {
+        changed = false;
+        for (let step = 0; step < 2; step++) {
+          del.length = 0;
+          for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+            const i = y * W + x;
+            if (!b[i]) continue;
+            const p2 = b[i - W], p3 = b[i - W + 1], p4 = b[i + 1], p5 = b[i + W + 1], p6 = b[i + W], p7 = b[i + W - 1], p8 = b[i - 1], p9 = b[i - W - 1];
+            const n = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+            if (n < 2 || n > 6) continue;
+            const seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2];
+            let t = 0;
+            for (let k = 0; k < 8; k++) if (!seq[k] && seq[k + 1]) t++;
+            if (t !== 1) continue;
+            if (step === 0 ? (p2 * p4 * p6 || p4 * p6 * p8) : (p2 * p4 * p8 || p2 * p6 * p8)) continue;
+            del.push(i);
+          }
+          if (del.length) { changed = true; del.forEach(i => { b[i] = 0; }); }
+        }
+      }
+    }
     function route(text, font) {
       const key = font + '|' + text;
       if (routes.has(key)) return routes.get(key);
+      const SC = 2;
+      cx.setTransform(1, 0, 0, 1, 0, 0);
       cx.font = font;
       const m = cx.measureText(text), asc = Math.ceil(m.fontBoundingBoxAscent || m.actualBoundingBoxAscent || 20), dsc = Math.ceil(m.fontBoundingBoxDescent || 6);
-      const W = Math.ceil(m.width) + 8, H = asc + dsc + 8;
+      const W = (Math.ceil(m.width) + 8) * SC, H = (asc + dsc + 8) * SC;
       cv.width = W; cv.height = H;
+      cx.setTransform(SC, 0, 0, SC, 0, 0);
       cx.font = font;
       cx.fillText(text, 4, 4 + asc);
-      const px = cx.getImageData(0, 0, W, H).data, pts = [];
-      let lastY = null, phase = 0;
-      for (let x = 0; x < W; x += 1) {
-        const runs = [];
-        let start = -1;
-        for (let y = 0; y < H; y++) {
-          const on = px[(y * W + x) * 4 + 3] > 90;
-          if (on && start < 0) start = y;
-          if (!on && start >= 0) { runs.push([start, y - 1]); start = -1; }
+      const px = cx.getImageData(0, 0, W, H).data, b = new Uint8Array(W * H);
+      for (let i = 0; i < W * H; i++) b[i] = px[i * 4 + 3] > 110 ? 1 : 0;
+      thin(b, W, H);
+      // walk the skeleton into strokes: start at the leftmost loose end, keep going the way the line goes
+      const nb = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+      const seen = new Uint8Array(W * H), left = [];
+      for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) if (b[y * W + x]) left.push(y * W + x);
+      const free = i => { const x = i % W, y = (i / W) | 0; let n = 0; nb.forEach(([dx, dy]) => { const j = (y + dy) * W + x + dx; if (b[j] && !seen[j]) n++; }); return n; };
+      const strokes = [];
+      for (;;) {
+        const rest = left.filter(i => !seen[i]);
+        if (!rest.length) break;
+        const start = rest.find(i => free(i) <= 1) ?? rest[0];
+        const line = [start];
+        seen[start] = 1;
+        let i = start, dx0 = 0, dy0 = 0;
+        for (;;) {
+          const x = i % W, y = (i / W) | 0;
+          let best = -1, bs = -9, bdx = 0, bdy = 0;
+          nb.forEach(([dx, dy]) => {
+            const j = (y + dy) * W + x + dx;
+            if (!b[j] || seen[j]) return;
+            const sc = (dx * dx0 + dy * dy0) / Math.hypot(dx, dy) - (dx && dy ? .05 : 0);
+            if (sc > bs) { bs = sc; best = j; bdx = dx; bdy = dy; }
+          });
+          if (best < 0) break;
+          seen[best] = 1;
+          line.push(best);
+          dx0 = dx0 * .6 + bdx * .4; dy0 = dy0 * .6 + bdy * .4;
+          i = best;
         }
-        if (start >= 0) runs.push([start, H - 1]);
-        if (!runs.length) continue;
-        phase += .26;
-        const lo = runs[0][0], hi = runs[runs.length - 1][1], want = lo + (hi - lo) * (.5 + .5 * Math.sin(phase));
-        let best = runs[0], bd = 1e9;
-        runs.forEach(r => { const c = Math.min(Math.max(want, r[0]), r[1]), dd = Math.abs(c - want) + (lastY === null ? 0 : Math.abs(c - lastY) * .5); if (dd < bd) { bd = dd; best = r; } });
-        const y = Math.min(Math.max(want, best[0]), best[1]);
-        lastY = y;
-        pts.push({ x: x - 4, y: y - 4 - asc });
+        if (line.length > 2 || strokes.length === 0) strokes.push(line.map(j => ({ x: (j % W) / SC - 4, y: ((j / W) | 0) / SC - 4 - asc })));
       }
-      // smooth the wobble out of it
-      for (let pass = 0; pass < 3; pass++) for (let i = 1; i < pts.length - 1; i++) pts[i].y = (pts[i - 1].y + 2 * pts[i].y + pts[i + 1].y) / 4;
-      const r = { pts, asc, dsc, w: m.width };
+      // smooth each stroke a little
+      strokes.forEach(st => { for (let pass = 0; pass < 2; pass++) for (let k = 1; k < st.length - 1; k++) { st[k] = { x: (st[k - 1].x + 2 * st[k].x + st[k + 1].x) / 4, y: (st[k - 1].y + 2 * st[k].y + st[k + 1].y) / 4 }; } });
+      const r = { strokes, asc, dsc, w: m.width };
       routes.set(key, r);
       return r;
     }
-    // a list of points, resampled so equal steps cover equal distance
-    function even(pts) {
-      if (pts.length < 2) return pts;
-      const out = [pts[0]], step = 1.2;
+    // strokes joined end to end (the joins are where the pen lifts), resampled so the pen moves at an even speed
+    function path(strokes) {
+      const raw = [];
+      strokes.forEach(st => st.forEach((q, k) => raw.push({ x: q.x, y: q.y, up: k === 0 })));
+      if (raw.length < 2) return raw.map(q => ({ x: q.x, y: q.y, up: 0 }));
+      const out = [{ x: raw[0].x, y: raw[0].y, up: 0 }], step = 1;
       let carry = 0;
-      for (let i = 1; i < pts.length; i++) {
-        const a = pts[i - 1], b = pts[i], d = Math.hypot(b.x - a.x, b.y - a.y);
+      for (let i = 1; i < raw.length; i++) {
+        const a = raw[i - 1], c = raw[i], d = Math.hypot(c.x - a.x, c.y - a.y);
         let t = step - carry;
-        while (t <= d) { out.push({ x: a.x + (b.x - a.x) * t / d, y: a.y + (b.y - a.y) * t / d }); t += step; }
+        while (t <= d) { out.push({ x: a.x + (c.x - a.x) * t / d, y: a.y + (c.y - a.y) * t / d, up: c.up ? 1 : 0 }); t += step; }
         carry = d - (t - step);
       }
-      out.push(pts[pts.length - 1]);
+      out.push({ x: raw[raw.length - 1].x, y: raw[raw.length - 1].y, up: 0 });
       return out;
     }
-    const along = (pts, u) => { const f = u * (pts.length - 1), i = Math.floor(f), k = f - i, a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)]; return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; };
+    const along = (pts, u) => { const f = u * (pts.length - 1), i = Math.floor(f), k = f - i, a = pts[i], b = pts[Math.min(i + 1, pts.length - 1)]; return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, up: a.up }; };
+    const SPEED = .5; // pixels of stroke per millisecond
     // every character of an element, with where it sits now
     function glyphs(el) {
       const out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange();
@@ -525,7 +563,20 @@
       }
       return out;
     }
-    // writes the text of an element line by line, one continuous stroke per line, ink just behind the nib
+    // runs the nib along a path; the ink is revealed up to the furthest point the nib has reached
+    async function stroke(pts, at, reveal) {
+      let far = -1e9;
+      await fly(() => at(pts[0]), -48);
+      await tween(60 + pts.length / SPEED, u => {
+        const q = along(pts, u);
+        if (!q.up) far = Math.max(far, q.x);
+        P.lift = q.up ? .5 : 0;
+        tipAt(at(q));
+        reveal(far + 2);
+      });
+      P.lift = 0;
+    }
+    // writes the text of an element, line by line
     async function write(el, reveal) {
       const gs = glyphs(el);
       if (!gs.length) return;
@@ -538,15 +589,14 @@
       });
       lines.sort((a, b) => a.t - b.t);
       for (let li = 0; li < lines.length; li++) {
-        const L = lines[li], raw = [];
+        const L = lines[li], strokes = [];
         L.gs.forEach(g => {
           const rt = route(g.ch, g.font), ox = g.r.left - box0.left, base = g.r.top - box0.top + rt.asc;
-          rt.pts.forEach(q => raw.push({ x: ox + q.x, y: base + q.y }));
+          rt.strokes.forEach(st => strokes.push(st.map(q => ({ x: ox + q.x, y: base + q.y }))));
         });
-        if (!raw.length) continue;
-        const pts = even(raw), at = u => { const q = along(pts, u), b = el.getBoundingClientRect(); return { x: b.left + q.x, y: b.top + q.y }; };
-        await fly(() => at(0), -48);
-        await tween(50 + pts.length * .62, u => { tipAt(at(u)); reveal(li, L, along(pts, u).x + 3, box0); });
+        if (!strokes.length) continue;
+        const pts = path(strokes);
+        await stroke(pts, q => { const r = el.getBoundingClientRect(); return { x: r.left + q.x, y: r.top + q.y }; }, x => reveal(li, L, x, box0));
       }
     }
     async function note(n) {
@@ -558,13 +608,13 @@
         n.style.clipPath = 'polygon(-40px ' + top + 'px,' + W + 'px ' + top + 'px,' + W + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + a + 'px,' + x.toFixed(1) + 'px ' + b + 'px,-40px ' + b + 'px)';
       });
     }
-    // follows an SVG path (a ring, a tick) and draws it as it goes
-    async function trace(path, ms, set) {
-      const len = path.getTotalLength();
-      const at = u => { const pt = path.getPointAtLength(len * u).matrixTransform(path.getScreenCTM()); return { x: pt.x, y: pt.y }; };
-      path.style.transition = 'none';
-      await fly(() => at(0), -52);
-      await tween(ms, u => { (set || (v => { path.style.strokeDashoffset = String(1 - v); }))(u); tipAt(at(u)); }, u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+    // follows an SVG path (a ring, a tick, a circle) exactly, and draws it as it goes
+    async function trace(pth, ms, set) {
+      const len = pth.getTotalLength();
+      const at = u => { const pt = pth.getPointAtLength(len * u).matrixTransform(pth.getScreenCTM()); return { x: pt.x, y: pt.y }; };
+      pth.style.transition = 'none';
+      await fly(() => at(0), -50);
+      await tween(ms, u => { (set || (v => { pth.style.strokeDashoffset = String(1 - v); }))(u); tipAt(at(u)); }, eio);
     }
     // the strike, then the word written in above it
     async function edit(el) {
@@ -572,49 +622,25 @@
       if (st) {
         const tilt = Math.tan((inline ? -2 : -4) * Math.PI / 180);
         const at = u => { const r = st.getBoundingClientRect(), pad = r.width * (inline ? .02 : .05), x0 = r.left - pad, x = x0 + (r.width + 2 * pad) * u; return { x, y: r.top + r.height * .55 + (x - x0) * tilt }; };
-        await fly(() => at(0), -50);
-        await tween(380, u => { st.style.setProperty('--sx', u.toFixed(3)); tipAt(at(u)); }, u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2);
+        await fly(() => at(0), -48);
+        await tween(360, u => { st.style.setProperty('--sx', u.toFixed(3)); tipAt(at(u)); }, eio);
         if (!inline) st.style.color = 'var(--grey)';
       }
       if (!ins) return;
       ins.style.opacity = '1';
       if (ins.firstChild) { await write(ins, (i, L, x) => ins.style.setProperty('--cr', Math.max(0, 1 - x / ins.offsetWidth).toFixed(3))); return; }
-      // "Cheesy" is drawn by CSS, so its letters are routed from the same font, tilted the way it sits
+      // "Cheesy" is drawn by CSS, so the word is routed whole in the same font, tilted the way it sits
       const cs = getComputedStyle(ins, '::after'), text = (cs.content || '').replace(/^["']|["']$/g, '');
-      const rt = route(text, cs.font), pts = even(rt.pts), rot = -5 * Math.PI / 180, cos = Math.cos(rot), sin = Math.sin(rot);
-      const at = u => {
-        const q = along(pts, u), r = ins.getBoundingClientRect(), w = ins.offsetWidth, h = ins.offsetHeight;
+      const rt = route(text, cs.font), pts = path(rt.strokes), rot = -5 * Math.PI / 180, cos = Math.cos(rot), sin = Math.sin(rot);
+      await stroke(pts, q => {
+        const r = ins.getBoundingClientRect(), w = ins.offsetWidth, h = ins.offsetHeight;
         const lx = q.x - w / 2, ly = q.y + rt.asc - h / 2 - (h - rt.asc - rt.dsc) / 2;
         return { x: r.left + r.width / 2 + lx * cos - ly * sin, y: r.top + r.height / 2 + lx * sin + ly * cos };
-      };
-      await fly(() => at(0), -48);
-      await tween(60 + pts.length * .85, u => { tipAt(at(u)); ins.style.setProperty('--cr', Math.max(0, 1 - (along(pts, u).x + 4) / ins.offsetWidth).toFixed(3)); });
+      }, x => ins.style.setProperty('--cr', Math.max(0, 1 - x / ins.offsetWidth).toFixed(3)));
     }
 
     // the finished look, for marks the pen did not get to
     let hire = document.querySelector('.hire-link');
-    const finish = el => {
-      if (el.classList.contains('edit')) {
-        const st = el.querySelector('.strike'), ins = el.querySelector('.ins');
-        if (st) st.style.setProperty('--sx', '1');
-        if (ins) { ins.style.setProperty('--cr', '0'); ins.style.opacity = '1'; }
-      } else if (el.matches('.co, .tick')) {
-        const pa = el.querySelector('path'); pa.style.transition = 'none'; pa.style.strokeDashoffset = '0';
-      } else if (el === hire) {
-        const pa = el.querySelector('path'); pa.style.strokeDasharray = ''; pa.style.strokeDashoffset = '';
-        try { sessionStorage.setItem('hireDrawn', '1'); } catch (e) {}
-      } else if (el.matches('.note')) { el.style.clipPath = ''; el.classList.remove('pen-live'); }
-      el.classList.add('inked');
-      if (el.matches('.co') && el.closest('.hero')) { const st = document.querySelector('.hero .strike'); root.classList.remove('hero-wait'); if (st) st.style.color = ''; }
-    };
-    const run = async el => {
-      if (typeof el === 'function') return el();
-      if (el.classList.contains('edit')) await edit(el);
-      else if (el.matches('.co, .tick')) await trace(el.querySelector('path'), el.matches('.co') ? 760 : 420);
-      else if (el === hire) await trace(el.querySelector('path'), 820);
-      else await note(el);
-    };
-    // The Hire circle is the landing run's sign-off, once a visit
     try { if (sessionStorage.getItem('hireDrawn') === '1') hire = null; } catch (e) {}
     if (hire) {
       const pa = hire.querySelector('path');
@@ -624,157 +650,112 @@
       pa.style.strokeDasharray = '1 2';
       pa.style.strokeDashoffset = '1';
     }
-
-    // Scroll waits while a locked run plays; a click or a key finishes it at once
-    let locked = false;
-    const block = e => { if (locked) e.preventDefault(); };
-    const skip = () => { if (locked) skipping = true; };
-    addEventListener('wheel', block, { passive: false });
-    addEventListener('touchmove', block, { passive: false });
-    addEventListener('keydown', e => { if (locked) { e.preventDefault(); skip(); } });
-    addEventListener('pointerdown', skip);
-
-    // out from the cursor (or the top bar), and back again
-    async function emerge(lockedRun) {
-      const o = origin();
-      if (o.cursor && lockedRun) {
-        root.classList.add('pen-cur');           // the pencil becomes the red pen
-        await wait(260);
-        root.classList.add('pen-nocur');         // and hands over to the pen that writes
+    const finish = el => {
+      if (el.classList.contains('edit')) {
+        const st = el.querySelector('.strike'), ins = el.querySelector('.ins');
+        if (st) st.style.setProperty('--sx', '1');
+        if (ins) { ins.style.setProperty('--cr', '0'); ins.style.opacity = '1'; }
+      } else if (el === hire) {
+        const pa = el.querySelector('path'); pa.style.strokeDasharray = ''; pa.style.strokeDashoffset = '';
+        try { sessionStorage.setItem('hireDrawn', '1'); } catch (e) {}
+      } else if (el.matches('.co, .tick')) {
+        const pa = el.querySelector('path'); pa.style.transition = 'none'; pa.style.strokeDashoffset = '0';
+      } else if (el.matches('.note')) { el.style.clipPath = ''; el.classList.remove('pen-live'); }
+      el.classList.add('inked');
+      if (el.matches('.co') && el.closest('.hero')) {
+        const st = document.querySelector('.hero .strike');
+        root.classList.remove('hero-wait');
+        if (st) st.style.color = '';
+        if (hire) want(hire); // the sign-off, once the hero is done
       }
-      Object.assign(P, { x: o.x, y: o.y, a: 45, s: o.cursor ? CUR : .2, lift: 0 });
-      place();
-      show(true);
-    }
-    async function back(lockedRun) {
-      const o = origin();
-      skipping = false;
-      cur = null;
-      try { await fly(() => { const q = origin(); return { x: q.x, y: q.y }; }, 45, o.cursor ? CUR : .2); }
-      catch (e) { if (e !== ABORT) throw e; }
-      show(false);
-      if (root.classList.contains('pen-nocur')) {
-        root.classList.remove('pen-nocur');      // the red pen cursor again
-        await wait(220);
-      }
-      root.classList.remove('pen-cur');          // and the pencil
-    }
+    };
+    const run = async el => {
+      if (typeof el === 'function') return el();
+      if (el.classList.contains('edit')) await edit(el);
+      else if (el === hire) await trace(el.querySelector('path'), 800);
+      else if (el.matches('.co, .tick')) await trace(el.querySelector('path'), el.matches('.co') ? 760 : 420);
+      else await note(el);
+    };
 
-    const done = new Set(), tasks = [];
-    let running = false, started = false;
-    const order = (a, b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    // one run at a time: out of the cursor, the marks on screen in page order, back into the cursor
+    const done = new Set(), queue = [];
+    let running = false, started = false, ring = null;
+    const order = (a, b) => a === hire ? 1 : b === hire ? -1 : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    function want(el) {
+      if (done.has(el) || queue.includes(el)) return;
+      queue.push(el);
+      queue.sort(order);
+      pump();
+    }
     const untilWet = () => new Promise(r => {
       const mo = new MutationObserver(() => { if (!root.classList.contains('is-dry')) { mo.disconnect(); r(); } });
       mo.observe(root, { attributes: true, attributeFilter: ['class'] });
     });
-    function loose(el) {
-      if (done.has(el)) return;
-      let t = tasks.find(x => !x.locked);
-      if (!t) tasks.push(t = { locked: false, els: [] });
-      if (!t.els.includes(el)) { t.els.push(el); t.els.sort(order); }
-      pump();
-    }
     async function pump() {
       if (running || !started) return;
       running = true;
       try {
-        while (tasks.length) {
+        for (;;) {
           if (root.classList.contains('is-dry')) await untilWet();
-          tasks.sort((a, b) => b.locked - a.locked);
-          await sortie(tasks.shift());
-          // back to the services ring if its line is still on screen
-          const does = document.getElementById('does');
-          if (!tasks.length && ring && does && does.dataset.penDone && !gone(does)) {
+          const does = document.getElementById('does'), ringDue = ring && does && !gone(does) && does.dataset.penSeen;
+          if (!queue.length && !ringDue) break;
+          // out of the cursor
+          Object.assign(P, origin(), { a: 45, lift: 0 });
+          place();
+          show(true);
+          for (;;) {
+            while (queue.length) {
+              const el = queue.shift();
+              if (done.has(el)) continue;
+              done.add(el);
+              if (gone(el)) { finish(el); continue; }
+              cur = el;
+              try { await run(el); } catch (e) { if (e !== ABORT) throw e; }
+              finish(el);
+              cur = null;
+            }
+            // the services ring keeps moving while its line is on screen and nothing else is waiting
+            const d = document.getElementById('does');
+            if (!(ring && d && d.dataset.penSeen && !gone(d))) break;
+            cur = d;
+            try { await ring(); } catch (e) { if (e !== ABORT) throw e; }
+            cur = null;
             const t0 = performance.now();
-            while (!tasks.length && performance.now() - t0 < 2200 && !gone(does)) await wait(60);
-            if (!tasks.length && !gone(does) && !root.classList.contains('is-dry')) tasks.push({ locked: false, area: does, els: [ring], linger: ring });
+            while (!queue.length && performance.now() - t0 < 1800 && !gone(d) && !root.classList.contains('is-dry')) await wait(60);
+            if (gone(d) || root.classList.contains('is-dry')) break;
           }
+          // back into the cursor
+          try { await fly(() => origin(), 45); } catch (e) { if (e !== ABORT) throw e; }
+          show(false);
         }
       } catch (e) {
-        tasks.splice(0).forEach(t => t.els.forEach(el => typeof el !== 'function' && finish(el)));
+        queue.splice(0).forEach(el => { if (typeof el !== 'function') finish(el); });
         document.querySelectorAll('.pen-live').forEach(finish);
+        cur = null;
         show(false);
-        locked = false;
-        root.classList.remove('pen-cur', 'pen-nocur');
       }
       running = false;
     }
-    async function sortie(t) {
-      const els = t.els.filter(el => typeof el === 'function' || !done.has(el));
-      if (!els.length && !t.sign && !t.linger) return;
-      if (t.locked) locked = true;
-      await emerge(t.locked);
-      const one = async el => {
-        if (typeof el !== 'function') {
-          if (done.has(el)) return;
-          done.add(el);
-          if (skipping || gone(el)) { finish(el); return; }
-        }
-        cur = typeof el === 'function' ? t.area : el;
-        try { await run(el); } catch (e) { if (e !== ABORT) throw e; }
-        if (typeof el !== 'function') finish(el);
-        cur = null;
-      };
-      while (els.length) {
-        await one(els.shift());
-        // a loose run picks up anything else that came into view while the pen was out
-        if (!t.locked) { const more = tasks.find(x => !x.locked); if (more) { tasks.splice(tasks.indexOf(more), 1); els.push(...more.els.filter(e => !els.includes(e))); els.sort(order); } }
-      }
-      if (t.sign && hire && !done.has(hire)) {
-        await one(hire);
-        // rests in the circle for a moment, then goes home
-        if (!skipping) { const y = P.y; try { await tween(420, u => { P.y = y + Math.sin(Math.PI * u) * 3; place(); }); } catch (e) {} }
-      }
-      if (t.locked) { locked = false; skipping = false; }
-      // the services line keeps its ring moving while it stays on screen and nothing else is waiting
-      if (t.linger) {
-        try {
-          for (;;) {
-            const t0 = performance.now();
-            while (performance.now() - t0 < 2200) { await wait(60); if (tasks.length || gone(t.area) || root.classList.contains('is-dry')) throw ABORT; }
-            cur = t.area;
-            await t.linger();
-            cur = null;
-          }
-        } catch (e) { if (e !== ABORT) throw e; cur = null; }
-      }
-      await back(t.locked);
-    }
-
-    // Marks in the three locked moments wait for their moment; the rest are written as they come into view
-    const areas = [document.querySelector('.hero'), document.getElementById('does'), document.getElementById('hire')].filter(Boolean);
-    const inArea = el => areas.find(a => a.contains(el));
+    // marks join the queue as they come into view, and leave it (finished) if they scroll away first
     const seen = new IntersectionObserver(entries => {
       entries.forEach(en => {
         const el = en.target;
-        if (en.isIntersecting) loose(el);
-        else { const t = tasks.find(x => !x.locked && x.els.includes(el)); if (t) { t.els.splice(t.els.indexOf(el), 1); done.add(el); finish(el); seen.unobserve(el); } }
+        if (el.id === 'does') { if (en.isIntersecting) { el.dataset.penSeen = '1'; pump(); } return; }
+        if (en.isIntersecting) want(el);
+        else if (queue.includes(el)) { queue.splice(queue.indexOf(el), 1); done.add(el); finish(el); seen.unobserve(el); }
       });
     }, { threshold: .5, rootMargin: '0px 0px -6% 0px' });
     document.querySelectorAll('.edit, .co, .note:not(.pencil), .tick').forEach(el => {
       if (el.closest('.clients-run')) el.classList.add('inked');
-      else if (!inArea(el)) seen.observe(el);
+      else seen.observe(el);
     });
-    let ring = null; // set by the services line: its first ring is part of the locked moment, then it keeps moving
-    const moment = area => {
-      if (area.dataset.penDone) return;
-      area.dataset.penDone = '1';
-      const els = [...area.querySelectorAll('.edit, .co, .note:not(.pencil)')].filter(el => !done.has(el) && !el.closest('.clients-run'));
-      if (area.id === 'does' && ring) els.unshift(ring);
-      tasks.push({ locked: true, area, els, sign: area.classList.contains('hero'), linger: area.id === 'does' ? ring : null });
-      pump();
-    };
-    const big = new IntersectionObserver(entries => entries.forEach(en => {
-      if (!started || !en.isIntersecting) return;
-      if (en.intersectionRatio >= .55 || en.intersectionRect.height >= innerHeight * .6) { big.unobserve(en.target); moment(en.target); }
-    }), { threshold: [0, .25, .4, .55, .7, .85, 1] });
-
     return {
       start() {
         if (started) return;
         started = true;
-        areas.forEach(a => big.observe(a));
-        if (!document.querySelector('.hero') && hire) tasks.push({ locked: false, els: [], sign: true });
+        const d = document.getElementById('does');
+        if (d) seen.observe(d);
+        if (hire && !document.querySelector('.hero')) want(hire);
         pump();
       },
       trace,
