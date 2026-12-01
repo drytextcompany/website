@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Mon, 30 Nov 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The team page: short staff bios people actually read</title>
+    <link>https://www.thedrytextco.in/longhand/team-page-bios</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/team-page-bios</guid>
+    <description>Designations and warm lines nobody reads. How to write staff bios that say who customers will deal with.</description>
+    <pubDate>Tue, 01 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>Order confirmations and delivery updates customers actually read</title>
     <link>https://www.thedrytextco.in/longhand/order-confirmation-and-delivery-messages</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/naming-service-packages</guid>
     <description>Silver, Gold and Platinum only tell a customer the price order. How to name packages that explain themselves.</description>
     <pubDate>Sat, 07 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing a Reel script: the first two seconds, and what to say in the rest</title>
-    <link>https://www.thedrytextco.in/longhand/reel-script</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/reel-script</guid>
-    <description>Most Reels are scrolled past before the logo appears. How to write the first two seconds, and the rest.</description>
-    <pubDate>Fri, 06 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
