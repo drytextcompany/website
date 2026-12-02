@@ -158,7 +158,7 @@ website costs; nine overused words.
 - [x] The IVR and the hold message: the words people hear when they call you (words) (2 December 2026)
 - [x] Writing an admissions notice for a school or coaching class (words) (3 December 2026)
 - [x] The email signature and the out-of-office reply (words) (4 December 2026)
-- [ ] The scope section of a proposal, written so nobody argues about it later (working together)
+- [x] The scope section of a proposal, written so nobody argues about it later (working together) (5 December 2026)
 - [ ] Care labels and instructions: the small print customers actually follow (words)
 - [ ] The "How it works" section: three steps that make a service feel easy to buy (website copy)
 - [ ] A New Year message to clients that is not a greeting card (words) (timely: window 26 December to 2 January)
