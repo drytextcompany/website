@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Tue, 01 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The IVR and the hold message: the words people hear when they call you</title>
+    <link>https://www.thedrytextco.in/longhand/ivr-and-hold-message</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/ivr-and-hold-message</guid>
+    <description>Every caller hears it, usually annoyed already. How to write an IVR menu and hold message people can follow.</description>
+    <pubDate>Wed, 02 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The team page: short staff bios people actually read</title>
     <link>https://www.thedrytextco.in/longhand/team-page-bios</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/apology-to-a-customer</guid>
     <description>Most business apologies regret the inconvenience and skip the mistake. How to write one that names it.</description>
     <pubDate>Sun, 08 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Naming your service packages so customers can tell them apart</title>
-    <link>https://www.thedrytextco.in/longhand/naming-service-packages</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/naming-service-packages</guid>
-    <description>Silver, Gold and Platinum only tell a customer the price order. How to name packages that explain themselves.</description>
-    <pubDate>Sat, 07 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
