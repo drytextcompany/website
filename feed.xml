@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Wed, 02 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>Writing an admissions notice for a school or coaching class</title>
+    <link>https://www.thedrytextco.in/longhand/admissions-notice</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/admissions-notice</guid>
+    <description>"Admissions open", toppers' photos, no dates or fees. What parents look for, and how to write a notice they can act on.</description>
+    <pubDate>Thu, 03 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The IVR and the hold message: the words people hear when they call you</title>
     <link>https://www.thedrytextco.in/longhand/ivr-and-hold-message</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/notices-on-a-clinic-or-shop-wall</guid>
     <description>Everyone in the waiting room reads the wall. How to write notices that answer questions instead of telling people off.</description>
     <pubDate>Mon, 09 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing an apology to a customer when you got it wrong</title>
-    <link>https://www.thedrytextco.in/longhand/apology-to-a-customer</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/apology-to-a-customer</guid>
-    <description>Most business apologies regret the inconvenience and skip the mistake. How to write one that names it.</description>
-    <pubDate>Sun, 08 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
