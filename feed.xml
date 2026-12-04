@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 03 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The email signature and the out-of-office reply</title>
+    <link>https://www.thedrytextco.in/longhand/email-signature-and-out-of-office</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/email-signature-and-out-of-office</guid>
+    <description>Eight-line signatures, logos as attachments, "limited access to email". What both should say instead.</description>
+    <pubDate>Fri, 04 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>Writing an admissions notice for a school or coaching class</title>
     <link>https://www.thedrytextco.in/longhand/admissions-notice</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/one-page-business-summary</guid>
     <description>The bank asked for a short note and got fourteen pages. What belongs on one page, and in what order.</description>
     <pubDate>Tue, 10 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The notices on a clinic or shop wall: what people read while they wait</title>
-    <link>https://www.thedrytextco.in/longhand/notices-on-a-clinic-or-shop-wall</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/notices-on-a-clinic-or-shop-wall</guid>
-    <description>Everyone in the waiting room reads the wall. How to write notices that answer questions instead of telling people off.</description>
-    <pubDate>Mon, 09 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
