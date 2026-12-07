@@ -6,7 +6,21 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Sat, 05 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The "How it works" section: the steps that make a service easy to buy</title>
+    <link>https://www.thedrytextco.in/longhand/how-it-works-section</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/how-it-works-section</guid>
+    <description>"Consult, design, execute" answers nothing. How to write steps a buyer can picture.</description>
+    <pubDate>Mon, 07 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
+  <item>
+    <title>Care labels and instructions: the small print customers actually follow</title>
+    <link>https://www.thedrytextco.in/longhand/care-labels-and-instructions</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/care-labels-and-instructions</guid>
+    <description>"Handle with care" tells nobody what to do. How to write instructions that get followed.</description>
+    <pubDate>Sun, 06 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The scope section of a proposal, written so nobody argues about it later</title>
     <link>https://www.thedrytextco.in/longhand/proposal-scope</link>
@@ -167,20 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/quotation-cover-note</guid>
     <description>Most quotes open with "we are pleased to submit". What to write above the price so the number makes sense.</description>
     <pubDate>Fri, 13 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The out-of-stock and "back soon" message: what to tell customers when you cannot deliver</title>
-    <link>https://www.thedrytextco.in/longhand/out-of-stock-message</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/out-of-stock-message</guid>
-    <description>"Out of stock" ends the sale. What to tell a customer who wanted to buy, so they wait or buy something else.</description>
-    <pubDate>Thu, 12 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Following up on a quote after the silence, without sounding desperate</title>
-    <link>https://www.thedrytextco.in/longhand/following-up-on-a-quote</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/following-up-on-a-quote</guid>
-    <description>The quote went out and the client went quiet. How to follow up with something they can actually reply to.</description>
-    <pubDate>Wed, 11 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
