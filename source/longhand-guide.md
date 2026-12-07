@@ -164,7 +164,7 @@ website costs; nine overused words.
 - [ ] A New Year message to clients that is not a greeting card (words) (timely: window 26 December to 2 January)
 - [x] A returns and refund policy customers can understand before they buy (website copy) (8 December 2026)
 - [x] The welcome mail a new client gets after they say yes (working together) (9 December 2026)
-- [ ] The thank-you message after a first order, a first visit or a first meeting (words)
+- [x] The thank-you message after a first order, a first visit or a first meeting (words) (10 December 2026)
 - [ ] The shop sign: what goes above the shutter besides the name (advertising)
 - [ ] A WhatsApp group description and pinned rules for a customer community (words)
 - [ ] Saying no to a client or a job without burning the bridge (working together)
