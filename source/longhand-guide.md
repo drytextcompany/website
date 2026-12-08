@@ -165,7 +165,7 @@ website costs; nine overused words.
 - [x] A returns and refund policy customers can understand before they buy (website copy) (8 December 2026)
 - [x] The welcome mail a new client gets after they say yes (working together) (9 December 2026)
 - [x] The thank-you message after a first order, a first visit or a first meeting (words) (10 December 2026)
-- [ ] The shop sign: what goes above the shutter besides the name (advertising)
+- [x] The shop sign: what goes above the shutter besides the name (advertising) (11 December 2026)
 - [ ] A WhatsApp group description and pinned rules for a customer community (words)
 - [ ] Saying no to a client or a job without burning the bridge (working together)
 - [ ] The appointment reminder for a clinic, a salon or a service visit, so people turn up (words)
