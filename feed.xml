@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Mon, 07 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>A returns and refund policy customers can understand before they buy</title>
+    <link>https://www.thedrytextco.in/longhand/returns-and-refund-policy</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/returns-and-refund-policy</guid>
+    <description>Most returns policies are written for the thief. How to write one for the buyer.</description>
+    <pubDate>Tue, 08 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The "How it works" section: the steps that make a service easy to buy</title>
     <link>https://www.thedrytextco.in/longhand/how-it-works-section</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/writing-a-small-ad</guid>
     <description>A headline and one line, usually spent on a slogan. What to put there so the right person taps.</description>
     <pubDate>Sat, 14 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The cover note on a quotation: the lines above the price</title>
-    <link>https://www.thedrytextco.in/longhand/quotation-cover-note</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/quotation-cover-note</guid>
-    <description>Most quotes open with "we are pleased to submit". What to write above the price so the number makes sense.</description>
-    <pubDate>Fri, 13 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
