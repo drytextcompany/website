@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The welcome mail a new client gets after they say yes</title>
+    <link>https://www.thedrytextco.in/longhand/welcome-mail-for-a-new-client</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/welcome-mail-for-a-new-client</guid>
+    <description>The yes is the easy part. What to write in the first mail after it.</description>
+    <pubDate>Wed, 09 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>A returns and refund policy customers can understand before they buy</title>
     <link>https://www.thedrytextco.in/longhand/returns-and-refund-policy</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/linkedin-post-nothing-to-announce</guid>
     <description>No launch, no award, no hire. Where a founder finds a post in a normal week, and how to write it.</description>
     <pubDate>Sun, 15 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>A small search or Instagram ad: the headline and the one line under it</title>
-    <link>https://www.thedrytextco.in/longhand/writing-a-small-ad</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/writing-a-small-ad</guid>
-    <description>A headline and one line, usually spent on a slogan. What to put there so the right person taps.</description>
-    <pubDate>Sat, 14 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
