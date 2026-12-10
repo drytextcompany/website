@@ -167,7 +167,7 @@ website costs; nine overused words.
 - [x] The thank-you message after a first order, a first visit or a first meeting (words) (10 December 2026)
 - [x] The shop sign: what goes above the shutter besides the name (advertising) (11 December 2026)
 - [x] A WhatsApp group description and pinned rules for a customer community (words) (12 December 2026)
-- [ ] Saying no to a client or a job without burning the bridge (working together)
+- [x] Saying no to a client or a job without burning the bridge (working together) (13 December 2026)
 - [ ] The appointment reminder for a clinic, a salon or a service visit, so people turn up (words)
 - [ ] Writing a gift hamper or corporate gifting note that doesn't read like a catalogue (words)
 - [ ] Telling existing customers you have renamed or rebranded, so they don't think you've been sold (words)
