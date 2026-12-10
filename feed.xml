@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Wed, 09 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The thank-you message after a first order, a first visit or a first meeting</title>
+    <link>https://www.thedrytextco.in/longhand/thank-you-message</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/thank-you-message</guid>
+    <description>Most thank-you messages are receipts with manners. How to write one a customer remembers.</description>
+    <pubDate>Thu, 10 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The welcome mail a new client gets after they say yes</title>
     <link>https://www.thedrytextco.in/longhand/welcome-mail-for-a-new-client</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/payment-reminder</guid>
     <description>Most payment reminders grovel or threaten. How to write one that gets the invoice paid and keeps the client.</description>
     <pubDate>Mon, 16 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>A founder's LinkedIn post when there is nothing to announce</title>
-    <link>https://www.thedrytextco.in/longhand/linkedin-post-nothing-to-announce</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/linkedin-post-nothing-to-announce</guid>
-    <description>No launch, no award, no hire. Where a founder finds a post in a normal week, and how to write it.</description>
-    <pubDate>Sun, 15 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
