@@ -406,7 +406,8 @@
       if (e.isIntersecting) { v.preload = 'auto'; try { v.currentTime = 0; } catch (err) {} v.play().catch(() => {}); }
       else v.pause();
     }), { threshold: .45 });
-    intros.forEach(v => seenIntro.observe(v));
+    const nearIntro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; nearIntro.unobserve(e.target); } }), { rootMargin: '700px 0px' });
+    intros.forEach(v => { seenIntro.observe(v); nearIntro.observe(v); });
   }
 
   // Fill-in-the-blanks form: opens WhatsApp (or email) with the sentence ready to send
