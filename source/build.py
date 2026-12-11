@@ -117,7 +117,7 @@ if images.exists():
 picture_refs = set(re.findall(r"url\((images/[^)]+)\)", css))
 for markup in [(HERE / "site.html").read_text(encoding="utf-8")] + [
         f.read_text(encoding="utf-8") for f in sorted((HERE / "pages").glob("*.html"))]:
-    picture_refs |= {m.lstrip("/") for m in re.findall(r'src="(/?images/[^"]+)"', markup)}
+    picture_refs |= {m.lstrip("/") for m in re.findall(r'(?:src|poster)="(/?images/[^"]+)"', markup)}
 for rel in sorted(picture_refs):
     source_file = HERE / rel
     if not source_file.exists():
