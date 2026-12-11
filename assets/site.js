@@ -397,6 +397,17 @@
     if (io) io.observe(el); else el.classList.add('inked');
   });
 
+  // Client sites on the Work page play their own opening when they come into view, from the start each time
+  const intros = [...document.querySelectorAll('.wf-shot img[data-src]')];
+  if (intros.length && !reduce && 'IntersectionObserver' in window) {
+    const seenIntro = new IntersectionObserver(es => es.forEach(e => {
+      const img = e.target;
+      if (!img.dataset.poster) img.dataset.poster = img.getAttribute('src');
+      img.src = e.isIntersecting ? img.dataset.src + '#' + Date.now() : img.dataset.poster;
+    }), { threshold: .45 });
+    intros.forEach(img => seenIntro.observe(img));
+  }
+
   // Fill-in-the-blanks form: opens WhatsApp (or email) with the sentence ready to send
   const form = document.getElementById('hireForm');
   const blanks = form ? [...form.querySelectorAll('input[data-blank]')] : [];
