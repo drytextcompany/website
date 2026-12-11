@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 10 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The shop sign: what goes above the shutter besides the name</title>
+    <link>https://www.thedrytextco.in/longhand/shop-sign</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/shop-sign</guid>
+    <description>Most shop signs give the name and leave you to guess the rest. What else belongs above the shutter.</description>
+    <pubDate>Fri, 11 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The thank-you message after a first order, a first visit or a first meeting</title>
     <link>https://www.thedrytextco.in/longhand/thank-you-message</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/press-release</guid>
     <description>Most press releases are written for the founder. How to write one a city reporter can actually run.</description>
     <pubDate>Tue, 17 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Payment reminders that get the invoice paid without souring the client</title>
-    <link>https://www.thedrytextco.in/longhand/payment-reminder</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/payment-reminder</guid>
-    <description>Most payment reminders grovel or threaten. How to write one that gets the invoice paid and keeps the client.</description>
-    <pubDate>Mon, 16 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
