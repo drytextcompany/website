@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>A WhatsApp group description and pinned rules for a customer community</title>
+    <link>https://www.thedrytextco.in/longhand/whatsapp-group-description-and-rules</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/whatsapp-group-description-and-rules</guid>
+    <description>Most customer groups open with a line about decorum and fill up with forwards. What to write instead.</description>
+    <pubDate>Sat, 12 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The shop sign: what goes above the shutter besides the name</title>
     <link>https://www.thedrytextco.in/longhand/shop-sign</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/youtube-title-and-description</guid>
     <description>Business videos get titled like file names. How to write the title and description so the right people find them.</description>
     <pubDate>Wed, 18 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing a press release a local reporter will actually use</title>
-    <link>https://www.thedrytextco.in/longhand/press-release</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/press-release</guid>
-    <description>Most press releases are written for the founder. How to write one a city reporter can actually run.</description>
-    <pubDate>Tue, 17 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
