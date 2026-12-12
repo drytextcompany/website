@@ -169,7 +169,7 @@ website costs; nine overused words.
 - [x] A WhatsApp group description and pinned rules for a customer community (words) (12 December 2026)
 - [x] Saying no to a client or a job without burning the bridge (working together) (13 December 2026)
 - [x] The appointment reminder for a clinic, a salon or a service visit, so people turn up (words) (14 December 2026)
-- [ ] Writing a gift hamper or corporate gifting note that doesn't read like a catalogue (words)
+- [x] Writing a gift hamper or corporate gifting note that doesn't read like a catalogue (words) (15 December 2026)
 - [ ] Telling existing customers you have renamed or rebranded, so they don't think you've been sold (words)
 - [ ] The notice that goes out when your website, app or phone line is down (words)
 - [ ] The lines at the bottom of a bill or receipt, under the total (words)
