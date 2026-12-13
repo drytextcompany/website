@@ -1,374 +1,378 @@
 {
  "/": {
-  "date": "2026-12-12",
-  "hash": "d67a4547e18516f5d460d1f8e3d177afa0bed64f"
+  "date": "2026-12-13",
+  "hash": "1be33a9f919f6e55f7b5ccaa3fdb345dfb58ca03"
  },
  "/about": {
-  "date": "2026-12-12",
-  "hash": "adfe8664d292f91a6006d94f501375ebb58f8a58"
+  "date": "2026-12-13",
+  "hash": "6b9afe6d3252d3595287be50bcdfe6add9a2225d"
  },
  "/brand": {
-  "date": "2026-12-12",
-  "hash": "734c32b1bf2538bb7e0eca568e9abff5dec963fb"
+  "date": "2026-12-13",
+  "hash": "1013d2ec1d01fb54ca3bb3791c11b806507ab09f"
  },
  "/contact": {
-  "date": "2026-12-12",
-  "hash": "e607228f254f5e06cd1a937128c910c106437aef"
+  "date": "2026-12-13",
+  "hash": "84ed212e686af5ec64b80136b85c6f3f1dd1c8a4"
  },
  "/longhand": {
-  "date": "2026-12-12",
-  "hash": "33b0cf20a168dbb7e0ed02a31caa871f04fff3f4"
+  "date": "2026-12-13",
+  "hash": "fc6079a26832fca5b5a0b3e3e9002c5eba9569ad"
  },
  "/longhand/27-cold-mails-and-what-wed-change": {
-  "date": "2026-12-12",
-  "hash": "4ae62e6957bf05c3a0a78f4cab94af58945ad4c1"
+  "date": "2026-12-13",
+  "hash": "958f573ba7c593c14e1abcfe2fd0d72138385b3b"
  },
  "/longhand/admissions-notice": {
-  "date": "2026-12-12",
-  "hash": "f2243032536e039a1fc3b0e5d3773ab5173a6cd2"
+  "date": "2026-12-13",
+  "hash": "eed2a09cbdac6f3b13ae72c743a3b6714263894e"
  },
  "/longhand/apology-to-a-customer": {
-  "date": "2026-12-12",
-  "hash": "24bae8fc63f97594ca90d65606fab1057aaf0f19"
+  "date": "2026-12-13",
+  "hash": "95ace1ae4de2837e0b6556db732ff23db89185d9"
  },
  "/longhand/asking-for-a-referral": {
-  "date": "2026-12-12",
-  "hash": "44a60c0c73f93750d0efbf1abe478d1990293c29"
+  "date": "2026-12-13",
+  "hash": "9fd3ed4471d24c3e182719f96d801c1eec43efd7"
  },
  "/longhand/back-of-the-pack": {
-  "date": "2026-12-12",
-  "hash": "7ff2ca3af322b14cb253c00720b7cc2abff1b1a5"
+  "date": "2026-12-13",
+  "hash": "0fbe32c0e93bf508331bf61cf70b8b27f0c85921"
  },
  "/longhand/brochures": {
-  "date": "2026-12-12",
-  "hash": "93b000afd10acdbfec87f2681d6933aff854c095"
+  "date": "2026-12-13",
+  "hash": "ff7102dca47f2d119697c5354d473c4db386a2f7"
  },
  "/longhand/buttons-error-messages-empty-states": {
-  "date": "2026-12-12",
-  "hash": "27835b616eb9e37ad1b2ed97f55cc7e29a86aa84"
+  "date": "2026-12-13",
+  "hash": "63f5a5ad4fc5252fd18ddb49738179866471e428"
  },
  "/longhand/care-labels-and-instructions": {
-  "date": "2026-12-12",
-  "hash": "0d58e00749e9130dc0fcf94fcbf42c291beadda4"
+  "date": "2026-12-13",
+  "hash": "fd16d7685d4697d3c28ad3df820ea45a45b9e943"
  },
  "/longhand/case-study-without-naming-the-client": {
-  "date": "2026-12-12",
-  "hash": "907abcb7dbdbab590f23435e1a95772b40f8109a"
+  "date": "2026-12-13",
+  "hash": "83a3ff78a183b5498e136ab552d638828408924d"
  },
  "/longhand/cold-mail-first-line": {
-  "date": "2026-12-12",
-  "hash": "78abd458f729c0b9fa800ce514f7941f385708bc"
+  "date": "2026-12-13",
+  "hash": "401395e81f8c7ab2aa61212b801cd51e12d3db38"
  },
  "/longhand/company-page-or-founder-profile": {
-  "date": "2026-12-12",
-  "hash": "8a70edda91892e50332598994c240013c4f73ea6"
+  "date": "2026-12-13",
+  "hash": "43dc4892dc88d069b40b9c8ce22592cd0795ec7e"
  },
  "/longhand/company-profile-for-a-tender": {
-  "date": "2026-12-12",
-  "hash": "36f43a0b79747c793d18dfd1c0f5a8aebe910170"
+  "date": "2026-12-13",
+  "hash": "eaf95d87cddc79ecc13d945f5fbda680ffa37125"
  },
  "/longhand/contact-page": {
-  "date": "2026-12-12",
-  "hash": "8c0d138e7675c04c2c41c47d6bca36d40800129e"
+  "date": "2026-12-13",
+  "hash": "58a87551546f5661cfd6b0be9a73ef5cddace074"
  },
  "/longhand/copy-that-sounds-nervous": {
-  "date": "2026-12-12",
-  "hash": "12a3a6a8258ff90f727bf9fb0b4358cf656a1356"
+  "date": "2026-12-13",
+  "hash": "39d9a45dd769c6dffd84c3d2c9a48c5f0c3ab582"
  },
  "/longhand/copywriter-or-content-writer": {
-  "date": "2026-12-12",
-  "hash": "383f484431bfc2b38e3a5ad3e562387aa93ab7f2"
+  "date": "2026-12-13",
+  "hash": "f6285954c437585b2ba9653dfcd24466a1e46a29"
  },
  "/longhand/do-you-need-a-tagline": {
-  "date": "2026-12-12",
-  "hash": "df6189bdb6f94a4fbfa86d61781fa32e0b1eb0fb"
+  "date": "2026-12-13",
+  "hash": "5c46828495645f82adf410d5af98d0ed2e20e3bf"
  },
  "/longhand/email-signature-and-out-of-office": {
-  "date": "2026-12-12",
-  "hash": "918742483e4874fa3dba2e36ad89eea1d6b9b2ec"
+  "date": "2026-12-13",
+  "hash": "9a3067f3d15c1897b2d3391a8f0bdfeedd91b6ce"
  },
  "/longhand/email-subject-lines": {
-  "date": "2026-12-12",
-  "hash": "7996c5a536c3d5e4256fae9f470172deed1d7764"
+  "date": "2026-12-13",
+  "hash": "1815efb5488001504ef502583f6c17ccfed7a897"
  },
  "/longhand/event-invitation": {
-  "date": "2026-12-12",
-  "hash": "b2562d5e80b934933c3d726fe22500130e50d9ac"
+  "date": "2026-12-13",
+  "hash": "29412f616cb0527c011bcff83dff4e63b4565d9b"
  },
  "/longhand/following-up-on-a-quote": {
-  "date": "2026-12-12",
-  "hash": "02f3434c4d6b5e0b1a16fe2443d57394dd292c9b"
+  "date": "2026-12-13",
+  "hash": "884b0b15e37d5fe5f76d8196b6fb4cc6fcc052a8"
  },
  "/longhand/founder-bio": {
-  "date": "2026-12-12",
-  "hash": "40498acaebd0b3e6de4020c77a9b53d829925e47"
+  "date": "2026-12-13",
+  "hash": "714f47a0f3eec33e4138cf2f88acf72cffcb9014"
  },
  "/longhand/google-business-profile-description": {
-  "date": "2026-12-12",
-  "hash": "1abbbeee6d7bec5fc5728950814942318971e073"
+  "date": "2026-12-13",
+  "hash": "fe631f9a082cdc6c8a389a5e8f0f2a743b8af1b3"
  },
  "/longhand/gujarati-or-english": {
-  "date": "2026-12-12",
-  "hash": "38e1026e496a5fc329ad4ec2a0b85f21cd45fb22"
+  "date": "2026-12-13",
+  "hash": "0f94fed8da56a03ef41c329806b2099e4dc675fe"
  },
  "/longhand/hinglish-in-brand-copy": {
-  "date": "2026-12-12",
-  "hash": "f4dd7fa7cd14ef1318af86e22163636d5a0a5fe1"
+  "date": "2026-12-13",
+  "hash": "b48713a22c88cf46248cb8b9e0a9981371f152c8"
  },
  "/longhand/homepage-headline": {
-  "date": "2026-12-12",
-  "hash": "c4621cf2ab93cc3c63fbf90e99f91a407d00152c"
+  "date": "2026-12-13",
+  "hash": "c35ed5186f0192065af894d0c95cf20b5d17bcbc"
  },
  "/longhand/how-it-works-section": {
-  "date": "2026-12-12",
-  "hash": "af882a8d6ff13c8cc56936b7fbff59edb537efe4"
+  "date": "2026-12-13",
+  "hash": "ec911d1f23453b0f0497962501d804b2f60da43b"
  },
  "/longhand/how-long-an-instagram-caption-should-be": {
-  "date": "2026-12-12",
-  "hash": "5524a0517d25bdb3fc850a0213c1b305bd7d5741"
+  "date": "2026-12-13",
+  "hash": "ea6707e1bd558ba22a8de124b013c1fee1a2fa82"
  },
  "/longhand/how-many-revisions": {
-  "date": "2026-12-12",
-  "hash": "24db990a7597a57f35451f71b7874c2c18984ebf"
+  "date": "2026-12-13",
+  "hash": "0d5eddac77c720f465cbf737bd67adf0172aa195"
  },
  "/longhand/how-to-ask-for-a-testimonial": {
-  "date": "2026-12-12",
-  "hash": "3693598a7014d4e856c602b863c0fe1665a91641"
+  "date": "2026-12-13",
+  "hash": "56a389acf609f9c9eda3b51a516c8da8a622f652"
  },
  "/longhand/how-to-brief-a-writer": {
-  "date": "2026-12-12",
-  "hash": "27f14e3dbdde960c312c67c85d61f9c14906c26a"
+  "date": "2026-12-13",
+  "hash": "ef6023b83f1d970611f78d29df62eb4964b17209"
  },
  "/longhand/how-to-give-feedback-on-a-draft": {
-  "date": "2026-12-12",
-  "hash": "ae3d478189f438345aec066bacfcbb246e317248"
+  "date": "2026-12-13",
+  "hash": "8912487dfb898e1ad136e95b849a2db7f5e2d337"
  },
  "/longhand/how-to-write-a-diwali-post": {
-  "date": "2026-12-12",
-  "hash": "da1cbabced1aa83113832b794b536b1aa9c3ee55"
+  "date": "2026-12-13",
+  "hash": "421f7ba212910b487d186e91769190952139f957"
  },
  "/longhand/how-to-write-a-job-post": {
-  "date": "2026-12-12",
-  "hash": "ce90ae34d455bca4d572c1e0e530268e8d1c92cf"
+  "date": "2026-12-13",
+  "hash": "a8566b432800143b6d7b91ca8c69b16d78e00f85"
  },
  "/longhand/how-to-write-a-product-description": {
-  "date": "2026-12-12",
-  "hash": "fe1dd8ab0f78baca6639e525898b021fc88ec95c"
+  "date": "2026-12-13",
+  "hash": "e551f44b45bb3f725aaafeb28bd9fd948b015f25"
  },
  "/longhand/how-to-write-an-about-page": {
-  "date": "2026-12-12",
-  "hash": "fe6a37c13f73aee2b05808040e1100576d63e084"
+  "date": "2026-12-13",
+  "hash": "59bd2ef6c9593b4f12133b8752630ccffc739983"
  },
  "/longhand/how-to-write-an-faq-page": {
-  "date": "2026-12-12",
-  "hash": "60bbb77c8bd45b9a1c6af49f97361192c66b1c28"
+  "date": "2026-12-13",
+  "hash": "c556a23d15c8146383cab46210d3408f4550a7e4"
  },
  "/longhand/instagram-bio": {
-  "date": "2026-12-12",
-  "hash": "7c08fde589fd789a3fb355c3686f3d75080eed7d"
+  "date": "2026-12-13",
+  "hash": "43132a06a37512c58ac7c96bea73f7ecace5f286"
  },
  "/longhand/ivr-and-hold-message": {
-  "date": "2026-12-12",
-  "hash": "7f3608269c3f3f6caefd9c76852e7f6689549b2d"
+  "date": "2026-12-13",
+  "hash": "7b1ccc7b8b29d64e3dd60118636837db67e8582f"
  },
  "/longhand/linkedin-headline": {
-  "date": "2026-12-12",
-  "hash": "ab4350075e2b3a8ef87a6fce518f484c44ae4bd4"
+  "date": "2026-12-13",
+  "hash": "64a371c1c421e38c68a4bcbcea971b9e5a7f07f5"
  },
  "/longhand/linkedin-post-nothing-to-announce": {
-  "date": "2026-12-12",
-  "hash": "41064367a90780ae9e00805c4e2b3e173c16d2b8"
+  "date": "2026-12-13",
+  "hash": "d20ce12889c54b10d7b4547eb5eab7e4f0618c86"
  },
  "/longhand/meta-description": {
-  "date": "2026-12-12",
-  "hash": "e168b0a9efe64eb2698ce8f250a2e7be08ab9622"
+  "date": "2026-12-13",
+  "hash": "1b81e7d238a0d44187f611b8e71cdecacc3c091d"
  },
  "/longhand/moved-new-timings-or-closed": {
-  "date": "2026-12-12",
-  "hash": "9ba4ddc832b2f7b43bbe40856d5bf8467ab1b210"
+  "date": "2026-12-13",
+  "hash": "009aa03aeff176dcafbdce4902771d9e60139c7a"
  },
  "/longhand/naming-service-packages": {
-  "date": "2026-12-12",
-  "hash": "fb246546c0a041def0d01a13ac74bbcce48e510d"
+  "date": "2026-12-13",
+  "hash": "fafe9b5164fdbd32b5fc1eb6b1c958e77cdc19ae"
  },
  "/longhand/nine-words-indian-brands-overuse": {
-  "date": "2026-12-12",
-  "hash": "e4a5ad0f157169b3e2878689ce98e41d9055b54f"
+  "date": "2026-12-13",
+  "hash": "f4e978cbb1a78ecdb544cb24ce59945962102673"
  },
  "/longhand/notices-on-a-clinic-or-shop-wall": {
-  "date": "2026-12-12",
-  "hash": "7d8b7bf8294a9cc5edaac8005c631d77d0f83cb3"
+  "date": "2026-12-13",
+  "hash": "15768ae4b0f6d65deaf54f9e3857ae3de9b42f6f"
  },
  "/longhand/one-page-business-summary": {
-  "date": "2026-12-12",
-  "hash": "5fedb018b00fc6eee24ae04ca6fa5ca092ed596b"
+  "date": "2026-12-13",
+  "hash": "65ec6c64fa90861688e4407d6c3eed0132c1b514"
  },
  "/longhand/order-confirmation-and-delivery-messages": {
-  "date": "2026-12-12",
-  "hash": "0d6a8f2faf7efc19e3572e0c714dee244d601e28"
+  "date": "2026-12-13",
+  "hash": "cb351fca89f46492ac5180f6b575d0f1aa996553"
  },
  "/longhand/out-of-stock-message": {
-  "date": "2026-12-12",
-  "hash": "56c017a1c0ddcfa9bf850b2ed328b3fb829588bf"
+  "date": "2026-12-13",
+  "hash": "414e292e3385a65ec3959b6a7bba89220c0dce2d"
  },
  "/longhand/payment-reminder": {
-  "date": "2026-12-12",
-  "hash": "fb2b92c604c861303f0534067c790dcc1290819e"
+  "date": "2026-12-13",
+  "hash": "a71ebb3e68cfd1b0fc5ee53dff24d5b48e806b84"
  },
  "/longhand/press-release": {
-  "date": "2026-12-12",
-  "hash": "517c434be47b202a6adc6d59cf6e24888387200d"
+  "date": "2026-12-13",
+  "hash": "f49a4b6775098aeff605e61ee046da12bec10728"
  },
  "/longhand/price-increase-message": {
-  "date": "2026-12-12",
-  "hash": "7d9d6db7615d5695cf16fceb0c74645be56b9c22"
+  "date": "2026-12-13",
+  "hash": "7e452c2ec4188f597fd4487d93efac4494d00005"
  },
  "/longhand/property-listing": {
-  "date": "2026-12-12",
-  "hash": "c3a816738b2e8b285b7ff2c121d6eb5a17275cef"
+  "date": "2026-12-13",
+  "hash": "91e633d3db0a4543a4faaf0bd535b50c556a9fea"
  },
  "/longhand/proposal-scope": {
-  "date": "2026-12-12",
-  "hash": "56ad8607dc1879b553baf16d8de19b79b820c5da"
+  "date": "2026-12-13",
+  "hash": "e16f3a02a275f53e05f0a90676b19cd21c0ba468"
  },
  "/longhand/quotation-cover-note": {
-  "date": "2026-12-12",
-  "hash": "7e098bb23672f2a76a7b6b83fcf4b38781516611"
+  "date": "2026-12-13",
+  "hash": "602bc52c6316099ed0341dd279a14fb5624509f7"
  },
  "/longhand/reel-script": {
-  "date": "2026-12-12",
-  "hash": "37064a4189cdab41088548d418a84fdfe73e2001"
+  "date": "2026-12-13",
+  "hash": "76a95ea4e973b2621cf4009b161360de9906e3a3"
  },
  "/longhand/replying-to-google-reviews": {
-  "date": "2026-12-12",
-  "hash": "88437bc82ce4b8a0d1c7429dccfca630fde254cf"
+  "date": "2026-12-13",
+  "hash": "6762a09e2c281c9571823aa44992f3d050709404"
  },
  "/longhand/replying-to-price-in-dms": {
-  "date": "2026-12-12",
-  "hash": "460ee610cff4ec57107ce44c697695c551f77a60"
+  "date": "2026-12-13",
+  "hash": "c0af67db856156ab5e9564d82c60a9fe59007f8d"
  },
  "/longhand/returns-and-refund-policy": {
-  "date": "2026-12-12",
-  "hash": "7e4107c8f25fca6e0989bae7fa13a4ecb64383d7"
+  "date": "2026-12-13",
+  "hash": "05c8d1b56e2bdecb7c395760b970dcaa91832fe3"
  },
  "/longhand/sale-post": {
-  "date": "2026-12-12",
-  "hash": "5437330085923a7c552d63106fb8aa9ebd7abc8a"
+  "date": "2026-12-13",
+  "hash": "c423f45b462de02306878551a34c8f00fc4500f5"
+ },
+ "/longhand/saying-no-to-a-client": {
+  "date": "2026-12-13",
+  "hash": "e0974915b135f0e9ac7577b5e5543813c4d6c663"
  },
  "/longhand/shop-sign": {
-  "date": "2026-12-12",
-  "hash": "27076f9d3665c6e367e93fed16b406037b75f906"
+  "date": "2026-12-13",
+  "hash": "7f93e1f0f8fea014494f9ce66b7eb2a52f96ea5e"
  },
  "/longhand/should-your-website-show-prices": {
-  "date": "2026-12-12",
-  "hash": "c31f86328a64b58d6a8021c5f50aeddb8f23e15f"
+  "date": "2026-12-13",
+  "hash": "5a0c7e1af3daa7ec20e82dc659872485199d6424"
  },
  "/longhand/small-business-newsletter": {
-  "date": "2026-12-12",
-  "hash": "e44ac0abb48addf880b2335319673633fcea3243"
+  "date": "2026-12-13",
+  "hash": "62347cb531503d846c68b67a637fd7e078be3189"
  },
  "/longhand/team-page-bios": {
-  "date": "2026-12-12",
-  "hash": "b54490c00c889f67e781622e65228681f099d959"
+  "date": "2026-12-13",
+  "hash": "4b926205c0b7d892b66f1269f0759b6c707e09c2"
  },
  "/longhand/thank-you-message": {
-  "date": "2026-12-12",
-  "hash": "d6f573009ab71e0356c36c0398d765bc886636df"
+  "date": "2026-12-13",
+  "hash": "7b75ed105d4d27bc51d6fb8681f74983a4415439"
  },
  "/longhand/visiting-card": {
-  "date": "2026-12-12",
-  "hash": "d29b3197321c82268fb63e16c5bae983e57062e6"
+  "date": "2026-12-13",
+  "hash": "79b28136a6f6d9f9025a8961cce280ebe003b4d8"
  },
  "/longhand/welcome-mail-for-a-new-client": {
-  "date": "2026-12-12",
-  "hash": "4b4c9bbe258e63899b308b51099cec7258a549be"
+  "date": "2026-12-13",
+  "hash": "50e4a26b894e5843e6b1c0c5d8632869de545cc4"
  },
  "/longhand/what-a-linkedin-ghostwriter-does": {
-  "date": "2026-12-12",
-  "hash": "bb8441e5af0955ec25af1dfd925ad3830e13a6e9"
+  "date": "2026-12-13",
+  "hash": "9019ca7eb314ba8b3495fd8a7798078231cdca94"
  },
  "/longhand/what-a-website-costs-in-india": {
-  "date": "2026-12-12",
-  "hash": "11a3d62e9285264ee5be577a080b1644636b7422"
+  "date": "2026-12-13",
+  "hash": "12855a794edec2c833b62fb4793a50b91b4762fc"
  },
  "/longhand/what-content-writing-costs-in-india": {
-  "date": "2026-12-12",
-  "hash": "e575ff253090abf1a877d5d72298e6761eea245f"
+  "date": "2026-12-13",
+  "hash": "b131f88f340de762d3c00e4d6f09c701764d3598"
  },
  "/longhand/what-is-brand-voice": {
-  "date": "2026-12-12",
-  "hash": "596f5591ca42445cfc3c83b76646b74020bfd6f2"
+  "date": "2026-12-13",
+  "hash": "bed8f0e0d223a7a03620a57383554799608e68d5"
  },
  "/longhand/whatsapp-broadcast-messages": {
-  "date": "2026-12-12",
-  "hash": "22851a84dfaced5463d113692ab6c2af843821c8"
+  "date": "2026-12-13",
+  "hash": "f247f629b5e0bfe8d39ac8ae8970979a7b8fef3b"
  },
  "/longhand/whatsapp-business-away-message": {
-  "date": "2026-12-12",
-  "hash": "53ce9ba41419720906a670dbfa5010b5f07fcecf"
+  "date": "2026-12-13",
+  "hash": "321bcb852054dbcca810cc7b699715b45acba514"
  },
  "/longhand/whatsapp-catalogue": {
-  "date": "2026-12-12",
-  "hash": "d03d8ec318ded3233a3b7db13f7c874636dceedb"
+  "date": "2026-12-13",
+  "hash": "e7ee08d30f2c20a9cc27b68d8c6d3326b9b7e172"
  },
  "/longhand/whatsapp-group-description-and-rules": {
-  "date": "2026-12-12",
-  "hash": "d5bd6810836a68db8cd90853e5eab1b8fd611a03"
+  "date": "2026-12-13",
+  "hash": "2d80da441185b7791cd5bc6cc996f669dbf59b12"
  },
  "/longhand/writing-a-hoarding": {
-  "date": "2026-12-12",
-  "hash": "690d8b4c8336cc47637f2108629f2506a6fbc311"
+  "date": "2026-12-13",
+  "hash": "a8c94ae5b1e8f865bebd7d925e85803a0246ba88"
  },
  "/longhand/writing-a-menu": {
-  "date": "2026-12-12",
-  "hash": "705c836b75fe6e8d6d59a44a144354d4ebd99c3d"
+  "date": "2026-12-13",
+  "hash": "fd97798cbe6d032b94aebbd05ffaab77489959e0"
  },
  "/longhand/writing-a-service-page": {
-  "date": "2026-12-12",
-  "hash": "ae8a252d7cc73d1dc2bec3b388ff4b81c2957968"
+  "date": "2026-12-13",
+  "hash": "a2bec8c045cbe65253dd8dc7fd31689142d9fa27"
  },
  "/longhand/writing-a-small-ad": {
-  "date": "2026-12-12",
-  "hash": "bda4a419b431f1c85887380a400ed37744497239"
+  "date": "2026-12-13",
+  "hash": "8a7e7c38510e2e4ec30a1318815efabb34709b5c"
  },
  "/longhand/writing-for-doctors-lawyers-and-cas": {
-  "date": "2026-12-12",
-  "hash": "7f06b21c3376a44ba27979fa18b9d9ead04003fc"
+  "date": "2026-12-13",
+  "hash": "754c608b0e3ca9c3b7a86e22f0ffe10a221f68a8"
  },
  "/longhand/youtube-title-and-description": {
-  "date": "2026-12-12",
-  "hash": "8432937eceb40751422f9329204c893ab2aa46d6"
+  "date": "2026-12-13",
+  "hash": "6f1b47524ec2c0c9e13c0ea5af640c7c6c11e1f3"
  },
  "/self-published": {
-  "date": "2026-12-12",
-  "hash": "c8c09c4a97690fc3b4811a3edec8f5bff89bb1c6"
+  "date": "2026-12-13",
+  "hash": "4d667fc135e812c45c51f260766df9907fcd473b"
  },
  "/services": {
-  "date": "2026-12-12",
-  "hash": "560fd5622fea31200ab37e0b4c61639957fe23b9"
+  "date": "2026-12-13",
+  "hash": "95b346af82cf2ba6077bb280d114cb06edbf11c3"
  },
  "/services/content-writing-ahmedabad": {
-  "date": "2026-12-12",
-  "hash": "781504387a8eedfab3661c1607b16aed7604e181"
+  "date": "2026-12-13",
+  "hash": "8d8c4a7895db8d7e3fd1dd08d1686e3ac7aa1693"
  },
  "/services/social-media-content": {
-  "date": "2026-12-12",
-  "hash": "17c9191eda50364ff38e543c616355c3b088a8c0"
+  "date": "2026-12-13",
+  "hash": "3b524aced69328d1443a9db14380c001b582a707"
  },
  "/services/website-content": {
-  "date": "2026-12-12",
-  "hash": "70c9ecc1a0316167d755696e2c112f04a40652bf"
+  "date": "2026-12-13",
+  "hash": "1c94ce7e52536f13553f6f764bda5d75b406cdc7"
  },
  "/work": {
-  "date": "2026-12-12",
-  "hash": "d35477db17e626db2a4dc85bc7f43a871646f13e"
+  "date": "2026-12-13",
+  "hash": "58b501198dcf15dc0fb79f061151d11ed37ae3b3"
  },
  "/work/lakhani-investment-rajula-paper": {
-  "date": "2026-12-12",
-  "hash": "f523476b6e9b9dcc4cf74efc2efdee1d54a34946"
+  "date": "2026-12-13",
+  "hash": "da73c457e5a7628e8f85ec8732ba603b97e97b88"
  },
  "/work/seleqt-investment-awareness-programme": {
-  "date": "2026-12-12",
-  "hash": "bc32de63169f5e15d004acef178f02b865613aa2"
+  "date": "2026-12-13",
+  "hash": "10c600a793a5ea5553bdd8209ed301f37ad289a2"
  }
 }
