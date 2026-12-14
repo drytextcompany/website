@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Sun, 13 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The appointment reminder for a clinic, a salon or a service visit, so people turn up</title>
+    <link>https://www.thedrytextco.in/longhand/appointment-reminder</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/appointment-reminder</guid>
+    <description>Dear Patient, a gentle reminder. Of what, and when? What to put in the line people actually see.</description>
+    <pubDate>Mon, 14 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>Saying no to a client or a job without burning the bridge</title>
     <link>https://www.thedrytextco.in/longhand/saying-no-to-a-client</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/visiting-card</guid>
     <description>A visiting card is read twice, once when handed over and once a week later. What to print for the second read.</description>
     <pubDate>Fri, 20 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The sale post: announcing a discount without "hurry, limited period"</title>
-    <link>https://www.thedrytextco.in/longhand/sale-post</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/sale-post</guid>
-    <description>Most sale posts say hurry and little else. How to announce a discount so customers can act on it.</description>
-    <pubDate>Thu, 19 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
