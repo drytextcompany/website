@@ -171,7 +171,7 @@ website costs; nine overused words.
 - [x] The appointment reminder for a clinic, a salon or a service visit, so people turn up (words) (14 December 2026)
 - [x] Writing a gift hamper or corporate gifting note that doesn't read like a catalogue (words) (15 December 2026)
 - [x] Telling existing customers you have renamed or rebranded, so they don't think you've been sold (words) (16 December 2026)
-- [ ] The notice that goes out when your website, app or phone line is down (words)
+- [x] The notice that goes out when your website, app or phone line is down (words) (17 December 2026)
 - [ ] The lines at the bottom of a bill or receipt, under the total (words)
 - [ ] The "Why choose us" section, written without trusted, quality and experience (website copy)
 - [ ] Alt text and image captions on a business website: what to write for a photo (website copy)
