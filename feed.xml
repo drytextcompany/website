@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Mon, 14 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>Writing a gift hamper or corporate gifting note that doesn't read like a catalogue</title>
+    <link>https://www.thedrytextco.in/longhand/corporate-gift-note</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/corporate-gift-note</guid>
+    <description>Dear Valued Client, this hamper contains dry fruits. What to write on the card instead.</description>
+    <pubDate>Tue, 15 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The appointment reminder for a clinic, a salon or a service visit, so people turn up</title>
     <link>https://www.thedrytextco.in/longhand/appointment-reminder</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/small-business-newsletter</guid>
     <description>Most newsletters die by issue three. How to write one that customers still open in month six.</description>
     <pubDate>Sat, 21 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The visiting card: what to print on the front, the back, and what to leave off</title>
-    <link>https://www.thedrytextco.in/longhand/visiting-card</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/visiting-card</guid>
-    <description>A visiting card is read twice, once when handed over and once a week later. What to print for the second read.</description>
-    <pubDate>Fri, 20 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
