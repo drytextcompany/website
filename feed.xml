@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Tue, 15 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>Telling existing customers you have renamed or rebranded, so they don't think you've been sold</title>
+    <link>https://www.thedrytextco.in/longhand/telling-customers-you-have-renamed</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/telling-customers-you-have-renamed</guid>
+    <description>New name, new logo, and a regular who thinks you've been sold. What to tell them so they stay.</description>
+    <pubDate>Wed, 16 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>Writing a gift hamper or corporate gifting note that doesn't read like a catalogue</title>
     <link>https://www.thedrytextco.in/longhand/corporate-gift-note</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/replying-to-price-in-dms</guid>
     <description>"Price?" is the message you get most. How to answer it so the person keeps talking instead of moving on.</description>
     <pubDate>Sun, 22 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Writing a newsletter for a small business that customers open past the third issue</title>
-    <link>https://www.thedrytextco.in/longhand/small-business-newsletter</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/small-business-newsletter</guid>
-    <description>Most newsletters die by issue three. How to write one that customers still open in month six.</description>
-    <pubDate>Sat, 21 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
