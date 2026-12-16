@@ -31,7 +31,7 @@ We work in English and Gujarati, for clients across Ahmedabad and India, and
 remotely for brands anywhere in the world. Every project starts with a brief and
 a written quote. Nothing is billed by the word.
 
-Founded and run by Granth Hirapara. Four people and one red pen, in Ahmedabad.
+Founded and run by Granth Hirapara. Five people and one red pen, in Ahmedabad.
 Say what you do, then prove it — that is the whole method.
 
 ## Services (name, then the one-line description)
