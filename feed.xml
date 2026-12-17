@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>The notice that goes out when your website, app or phone line is down</title>
+    <link>https://www.thedrytextco.in/longhand/website-or-app-down-message</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/website-or-app-down-message</guid>
+    <description>"Technical glitch, inconvenience regretted." And the order I paid for? What to write when something breaks.</description>
+    <pubDate>Thu, 17 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>Telling existing customers you have renamed or rebranded, so they don't think you've been sold</title>
     <link>https://www.thedrytextco.in/longhand/telling-customers-you-have-renamed</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/whatsapp-catalogue</guid>
     <description>Most WhatsApp catalogues are photos and no words. How to name each item and write the two lines under it.</description>
     <pubDate>Mon, 23 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Replying to "price?" in your Instagram and WhatsApp messages</title>
-    <link>https://www.thedrytextco.in/longhand/replying-to-price-in-dms</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/replying-to-price-in-dms</guid>
-    <description>"Price?" is the message you get most. How to answer it so the person keeps talking instead of moving on.</description>
-    <pubDate>Sun, 22 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
