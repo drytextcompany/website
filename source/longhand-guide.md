@@ -161,7 +161,7 @@ website costs; nine overused words.
 - [x] The scope section of a proposal, written so nobody argues about it later (working together) (5 December 2026)
 - [x] Care labels and instructions: the small print customers actually follow (words) (6 December 2026)
 - [x] The "How it works" section: three steps that make a service feel easy to buy (website copy) (7 December 2026)
-- [ ] A New Year message to clients that is not a greeting card (words) (timely: window 26 December to 2 January)
+- [x] A New Year message to clients that is not a greeting card (words) (30 December 2026)
 - [x] A returns and refund policy customers can understand before they buy (website copy) (8 December 2026)
 - [x] The welcome mail a new client gets after they say yes (working together) (9 December 2026)
 - [x] The thank-you message after a first order, a first visit or a first meeting (words) (10 December 2026)
