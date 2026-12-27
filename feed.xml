@@ -6,7 +6,21 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 17 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>Alt text and image captions on a business website: what to write for a photo</title>
+    <link>https://www.thedrytextco.in/longhand/alt-text-and-image-captions</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/alt-text-and-image-captions</guid>
+    <description>"IMG_4821." That is what your best photo says to anyone who can't see it. What to write instead.</description>
+    <pubDate>Sun, 20 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
+  <item>
+    <title>The lines at the bottom of a bill or receipt, under the total</title>
+    <link>https://www.thedrytextco.in/longhand/bottom-of-a-bill-or-receipt</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/bottom-of-a-bill-or-receipt</guid>
+    <description>"Goods once sold will not be taken back." The last line every customer reads, and it's a warning.</description>
+    <pubDate>Fri, 18 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>The notice that goes out when your website, app or phone line is down</title>
     <link>https://www.thedrytextco.in/longhand/website-or-app-down-message</link>
@@ -167,20 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/moved-new-timings-or-closed</guid>
     <description>A move or a holiday is simple news told badly, in one place, too late. What to say, where and when.</description>
     <pubDate>Wed, 25 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The two lines under your link on Google: writing a meta description</title>
-    <link>https://www.thedrytextco.in/longhand/meta-description</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/meta-description</guid>
-    <description>The two lines under your link on Google decide the click. Most sites leave them blank. How to write them.</description>
-    <pubDate>Tue, 24 Nov 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The WhatsApp catalogue: product names and the two lines under each</title>
-    <link>https://www.thedrytextco.in/longhand/whatsapp-catalogue</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/whatsapp-catalogue</guid>
-    <description>Most WhatsApp catalogues are photos and no words. How to name each item and write the two lines under it.</description>
-    <pubDate>Mon, 23 Nov 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
