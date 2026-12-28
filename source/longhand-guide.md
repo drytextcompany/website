@@ -175,7 +175,7 @@ website costs; nine overused words.
 - [x] The lines at the bottom of a bill or receipt, under the total (words) (18 December 2026)
 - [x] The "Why choose us" section, written without trusted, quality and experience (website copy) (19 December 2026)
 - [x] Alt text and image captions on a business website: what to write for a photo (website copy) (20 December 2026)
-- [ ] A customer feedback form with questions people will actually answer (words)
+- [x] A customer feedback form with questions people will actually answer (words) (31 December 2026)
 - [ ] The franchise or dealership enquiry page: what to tell someone who wants to open one (website copy)
 - [ ] The WhatsApp message to a customer you haven't heard from in a year (words)
 - [ ] The stall at an exhibition or trade fair: the banner, the standee and the handout (advertising)
