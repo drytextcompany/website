@@ -605,7 +605,7 @@ html.is-dry .clients-run .star{display:inline}
 .c-napkeen i{-webkit-mask:none;mask:none;background:url(/images/clients/napkeen.svg) center/contain no-repeat}
 .c-legacy{--a:2.68;--s:1.08}
 .c-legacy i{-webkit-mask:none;mask:none;background:url(/images/clients/legacy.svg) center/contain no-repeat}
-.c-tilted{--a:2.93;--s:1.28}
+.c-tilted{--a:1.9;--s:1.4}
 .c-tilted i{-webkit-mask:none;mask:none;background:url(/images/clients/tilted.png) center/contain no-repeat}
 .client-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:22px 0 0}
 @media (max-width:1000px){.client-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
