@@ -438,13 +438,6 @@ mark.hl{color:inherit;background:linear-gradient(100deg,rgba(255,226,122,0) .1em
 .book-pages img:nth-child(1){rotate:-.8deg}.book-pages img:nth-child(4){rotate:.8deg}
 .art-img{max-width:560px;margin-top:24px}
 .bags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.fan{position:relative;height:0;padding-bottom:56%;margin-top:28px}
-.fan img{position:absolute;top:0;width:30%;height:auto;border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.05),0 14px 30px rgba(32,28,20,.18);transition:translate .35s cubic-bezier(.2,.7,.2,1)}
-.fan img:nth-child(1){left:0;top:18px;rotate:-7deg}
-.fan img:nth-child(2){left:23%;top:4px;rotate:-2deg}
-.fan img:nth-child(3){left:46%;top:10px;rotate:3deg}
-.fan img:nth-child(4){left:68%;top:24px;rotate:7deg}
-.fan img:hover{translate:0 -10px;z-index:2}
 .wordmark{max-width:560px;margin-top:28px;padding:clamp(28px,4vw,48px);background:#fff;border:1px solid var(--rule);box-shadow:0 12px 28px rgba(32,28,20,.08)}
 .wordmark img{display:block;width:100%;height:auto}
 .clip-news{position:relative;max-width:520px;margin:18px 0 0;padding:26px 30px 24px;background:#F4F0E6;border-top:3px double var(--ink);rotate:-1.2deg;box-shadow:0 1px 1px rgba(0,0,0,.05),0 14px 30px rgba(32,28,20,.14);clip-path:polygon(0 0,100% 0,100% 96%,96% 100%,90% 97%,84% 100%,77% 97%,70% 100%,63% 97%,56% 100%,49% 97%,42% 100%,35% 97%,28% 100%,21% 97%,14% 100%,7% 97%,0 100%)}
@@ -463,9 +456,7 @@ mark.hl{color:inherit;background:linear-gradient(100deg,rgba(255,226,122,0) .1em
 .ix td small{display:block;margin-top:2px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--grey)}
 .ix-foot{margin:12px 0 0;font-family:var(--mono);font-size:12px;color:var(--grey)}
 @media (max-width:620px){
-  .fan{height:auto;padding-bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .fan img{position:static;width:100%;rotate:0deg!important}
-  .bags{gap:8px}
+      .bags{gap:8px}
   .ix th,.ix td{padding:12px 4px}
   .ix tbody th{font-size:15px;white-space:normal}
   .ix thead th{font-size:9.5px;letter-spacing:.06em}
@@ -598,7 +589,7 @@ html.cur :is(input,textarea){cursor:text!important}
 .prose .pull{font-size:clamp(21px,2.4vw,27px);line-height:1.35;letter-spacing:-.015em;margin:30px 0;padding-left:20px;border-left:3px solid var(--red)}
 @media (max-width:640px){.nt-list a{grid-template-columns:minmax(0,1fr)}.nt-b{grid-column:1}}
 /* work: the chapters of the page */
-.chap-toc{display:flex;flex-wrap:wrap;gap:9px 10px;margin-top:6px}
+.chap-toc{display:flex;flex-wrap:wrap;gap:9px 10px;margin:6px 0 clamp(28px,3.5vw,44px)}
 .chap-toc a{display:inline-flex;align-items:baseline;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--rule);border-radius:99px;padding:9px 15px;transition:border-color .2s ease}
 .chap-toc a:hover{border-color:var(--ink)}
 .chap-toc a span{font-size:10.5px;color:var(--grey)}
@@ -655,8 +646,12 @@ html.is-dry .clients-run .star{display:inline}
 .c-seleqt{--m:url(images/clients/seleqt.png);--tint:#D4B06D;--a:5.09;--s:.84}
 .c-lakhani{--a:2.67;--s:1.08}
 .c-lakhani i{-webkit-mask:none;mask:none;background:url(images/clients/lakhani.png) center/contain no-repeat}
-.c-napkeen{--a:4.03;--s:.8}
+.c-napkeen{--a:4.13;--s:.8}
 .c-napkeen i{-webkit-mask:none;mask:none;background:url(images/clients/napkeen.svg) center/contain no-repeat}
+.c-legacy{--a:2.68;--s:1.08}
+.c-legacy i{-webkit-mask:none;mask:none;background:url(images/clients/legacy.svg) center/contain no-repeat}
+.c-tilted{--a:3.53;--s:.92}
+.c-tilted i{-webkit-mask:none;mask:none;background:url(images/clients/tilted.png) center/contain no-repeat}
 .client-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:22px 0 0}
 @media (max-width:1000px){.client-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .client-facts dt{font-weight:500;font-size:17px}
@@ -905,14 +900,14 @@ html.is-dry .clients-run .star{display:inline}
       <p class="note">the work, minus the forty drafts it took.</p>
     </header>
     <section class="sec" id="clients" aria-labelledby="cl-title">
-      <div class="row sec-head"><div><p class="eyebrow">Worked with</p><h2 class="h2" id="cl-title">Brands that said yes.</h2></div><p class="note">five yeses. we stopped counting the maybes.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">Worked with</p><h2 class="h2" id="cl-title">Brands that said yes.</h2></div><p class="note">seven yeses. we stopped counting the maybes.</p></div>
       <div class="row"><div class="wide">
         <div class="clients"><div class="clients-track">
-          <div class="clients-run"><span class="client c-agvelio" role="img" aria-label="Agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar" role="img" aria-label="House of Thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt" role="img" aria-label="SELEQT"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani" role="img" aria-label="Lakhani Investment"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen" role="img" aria-label="Napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
-          <div class="clients-run" aria-hidden="true"><span class="client c-agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
+          <div class="clients-run"><span class="client c-legacy" role="img" aria-label="Seleqt Legacy"><i></i></span><span class="note">&larr; the family office. even the logo dresses for dinner.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-tilted" role="img" aria-label="Tilted"><i></i></span><span class="note">&larr; seven games a day. your thumb is not ready.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-agvelio" role="img" aria-label="Agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar" role="img" aria-label="House of Thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt" role="img" aria-label="SELEQT"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani" role="img" aria-label="Lakhani Investment"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen" role="img" aria-label="Napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
+          <div class="clients-run" aria-hidden="true"><span class="client c-legacy"><i></i></span><span class="note">&larr; the family office. even the logo dresses for dinner.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-tilted"><i></i></span><span class="note">&larr; seven games a day. your thumb is not ready.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-agvelio"><i></i></span><span class="note">&larr; dinner at a stranger&rsquo;s house. your mom finally approves.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-thekkedaar"><i></i></span><span class="note">&larr; they build the buildings. we built the sentences.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-seleqt"><i></i></span><span class="note">&larr; discreet people. the rest of this note is redacted.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-lakhani"><i></i></span><span class="note">&larr; their logo has a graph in it. we promise nothing about it.</span><span class="star" aria-hidden="true">&#10033;</span><span class="client c-napkeen"><i></i></span><span class="note">&larr; look closer. the e&rsquo;s are judging your napkins.</span><span class="star" aria-hidden="true">&#10033;</span></div>
         </div></div>
         <p class="svc-more" style="margin-top:22px">Two of them in full: <a href="/work/seleqt-investment-awareness-programme">SELEQT&rsquo;s programme for doctors</a> and <a href="/work/lakhani-investment-rajula-paper">Lakhani&rsquo;s paper for Rajula</a>.</p>
-        <dl class="client-facts"><div><dt>Agvelio</dt><dd>Home food experiences: dine-in evenings at local cooks&rsquo; homes.</dd></div><div><dt>House of Thekkedaar</dt><dd>A new-gen conglomerate, building new ideas from scratch.</dd></div><div><dt>SELEQT</dt><dd>Private wealth.</dd></div><div><dt>Lakhani Investment</dt><dd>An investment company.</dd></div><div><dt>Napkeen</dt><dd>Cloth table napkins, made in India in its own workshop.</dd></div></dl>
+        <dl class="client-facts"><div><dt>Agvelio</dt><dd>Home food experiences: dine-in evenings at local cooks&rsquo; homes.</dd></div><div><dt>House of Thekkedaar</dt><dd>A new-gen conglomerate, building new ideas from scratch.</dd></div><div><dt>SELEQT</dt><dd>Private wealth.</dd></div><div><dt>Lakhani Investment</dt><dd>An investment company.</dd></div><div><dt>Napkeen</dt><dd>Cloth table napkins, made in India in its own workshop.</dd></div><div><dt>Seleqt Legacy</dt><dd>A family office: investments, protection, tax and succession.</dd></div><div><dt>Tilted</dt><dd>Seven skill games a day, one try each, against all of India.</dd></div></dl>
       </div></div>
     </section>
     <div class="row"><nav class="chap-toc" aria-label="What's on this page">
@@ -921,6 +916,7 @@ html.is-dry .clients-run .star{display:inline}
       <a href="#seleqt">SELEQT<span>file 02</span></a>
       <a href="#legacy">Seleqt Legacy<span>file 03</span></a>
       <a href="#napkeen">Napkeen<span>file 04</span></a>
+      <a href="#tilted">Tilted<span>file 05</span></a>
       <a href="#small">Odds and ends<span>3</span></a>
       <a href="#cold-mails">Our cold mails<span>27</span></a>
     </nav></div>
@@ -933,6 +929,7 @@ html.is-dry .clients-run .star{display:inline}
           <tr><th scope="row"><a href="#seleqt">SELEQT</a></th><td class="y soon"><span class="sr">yes, </span><small>soon</small></td><td class="n"><span class="sr">no</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td></tr>
           <tr><th scope="row"><a href="#legacy">Seleqt Legacy</a></th><td class="y"><span class="sr">yes</span></td><td class="n"><span class="sr">no</span></td><td class="y"><span class="sr">yes</span></td><td class="n"><span class="sr">no</span></td><td class="n"><span class="sr">no</span></td></tr>
           <tr><th scope="row"><a href="#napkeen">Napkeen</a></th><td class="y soon"><span class="sr">yes, </span><small>soon</small></td><td class="y"><span class="sr">yes</span></td><td class="n"><span class="sr">no</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td></tr>
+          <tr><th scope="row"><a href="#tilted">Tilted</a></th><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="n"><span class="sr">no</span></td><td class="y"><span class="sr">yes</span></td><td class="n"><span class="sr">no</span></td></tr>
           <tr><th scope="row"><a href="#clients">Agvelio</a></th><td class="y soon"><span class="sr">yes, </span><small>soon</small></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td></tr>
           <tr><th scope="row"><a href="#clients">House of Thekkedaar</a></th><td class="y soon"><span class="sr">yes, </span><small>soon</small></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td><td class="y"><span class="sr">yes</span></td></tr>
         </tbody>
@@ -975,14 +972,8 @@ html.is-dry .clients-run .star{display:inline}
         <h3 class="art-h">How Lakhani Investment looks, sounds and behaves.</h3>
         <p class="art-p">Fifteen sections, from the logo to how a reminder is worded, with every file in a folder beside it. One book, so the website, the bags and the letters all look like the same family.</p>
         <div class="book-pages"><img src="/images/work/lakhani-book-cover.jpg" width="900" height="507" loading="lazy" decoding="async" alt="The cover of the Lakhani Investment brand guidelines: Brand Guidelines in white on a green to blue gradient"><img src="/images/work/lakhani-book-logo.jpg" width="900" height="507" loading="lazy" decoding="async" alt="A brand book page showing the Lakhani logo on light, dark and coloured grounds"><img src="/images/work/lakhani-book-graphic.jpg" width="900" height="507" loading="lazy" decoding="async" alt="The opening page of the brand book chapter on graphic elements"><img src="/images/work/lakhani-book-pages.jpg" width="900" height="507" loading="lazy" decoding="async" alt="A brand book page on how every page of the website opens"></div>
-      </div><p class="note">106 pages. the logo chapter alone could be a podcast.</p></div>
-      <div class="row art"><div>
-        <p class="shelf-stage">Occasion letters &middot; in Gujarati</p>
-        <h3 class="art-h">A letter for Diwali, a birthday, a wedding and a result.</h3>
-        <p class="art-p">Printed letters for the moments a family remembers, written in Gujarati, each with room for the client&rsquo;s name and the sender&rsquo;s.</p>
-        <div class="fan"><img src="/images/work/lakhani-letter-diwali.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A Lakhani Investment Diwali letter in Gujarati, with a printed border"><img src="/images/work/lakhani-letter-birthday.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A Lakhani Investment birthday letter in Gujarati"><img src="/images/work/lakhani-letter-wedding.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A Lakhani Investment wedding letter in Gujarati, under an arch"><img src="/images/work/lakhani-letter-congrats.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A Lakhani Investment letter congratulating a student on a result"></div>
         <p class="svc-more" style="margin-top:22px">The money paper we drew up for them is next. The whole story: <a href="/work/lakhani-investment-rajula-paper">Lakhani&rsquo;s paper for Rajula</a>.</p>
-      </div><p class="note">a letter on diwali beats a forwarded good morning. every time.</p></div>
+      </div><p class="note">106 pages. the logo chapter alone could be a podcast.</p></div>
     </section>
     <section class="sec file-more" style="--fc:#0E6B44" id="newspaper" aria-labelledby="np-title">
       <div class="row sec-head"><div><p class="eyebrow">Lakhani Investment &middot; Newspaper</p><h2 class="h2" id="np-title">A money paper for a town.</h2><p class="ob-count">1 concept &middot; Lakhani Investment &middot; Rajula and the towns around it &middot; in progress</p></div><p class="note">it will smell like newsprint. eventually.</p></div>
@@ -1059,15 +1050,9 @@ html.is-dry .clients-run .star{display:inline}
         <p class="art-p">A pair of cards for SELEQT and Seleqt Legacy that finish each other&rsquo;s sentence, with one roof split between them.</p>
         <img class="art-img" src="/images/work/seleqt-cards.jpg" width="1000" height="341" loading="lazy" decoding="async" alt="The fronts of the SELEQT and Seleqt Legacy business cards side by side: From building wealth, and to passing it on">
       </div><p class="note">letterpress. you can feel the words. literally.</p></div>
-      <div class="row art"><div>
-        <p class="shelf-stage">Occasion letters</p>
-        <h3 class="art-h">Light in every room.</h3>
-        <p class="art-p">Twelve letters for SELEQT&rsquo;s clients, one for each moment worth writing about, each with its own drawing and colour.</p>
-        <div class="fan"><img src="/images/work/seleqt-letter-diwali.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A SELEQT Diwali letter headed Light in every room, with a drawn diya"><img src="/images/work/seleqt-letter-birthday.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A SELEQT birthday letter headed Another year, well lived"><img src="/images/work/seleqt-letter-wedding.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A SELEQT wedding letter headed Two families, one home"><img src="/images/work/seleqt-letter-sympathy.jpg" width="460" height="650" loading="lazy" decoding="async" alt="A SELEQT condolence letter headed With deepest sympathy"></div>
-      </div><p class="note">the sympathy letter was the hardest. we wrote it slowest.</p></div>
     </section>
     <section class="sec file-more" style="--fc:#13213F" id="linkedin" aria-labelledby="li-title">
-      <div class="row sec-head"><div><p class="eyebrow">SELEQT &middot; LinkedIn</p><h2 class="h2" id="li-title">Posts that sound like the person.</h2><p class="ob-count">19 posts &middot; every post on SELEQT&rsquo;s page, Sept to Dec 2026</p></div><p class="note">ghostwritten. we&rsquo;re the ghost. boo.</p></div>
+      <div class="row sec-head"><div><p class="eyebrow">SELEQT &middot; LinkedIn</p><h2 class="h2" id="li-title">Posts that sound like the person.</h2><p class="ob-count">24 posts &middot; every post on SELEQT&rsquo;s page, Sept to Dec 2026</p></div><p class="note">ghostwritten. we&rsquo;re the ghost. boo.</p></div>
       <div class="row"><div class="wide"><div class="outbox"><div class="ob-list" id="liList" role="group" aria-label="LinkedIn posts"></div><div class="ob-read" id="liRead" aria-live="polite"></div></div></div></div>
     </section>
     <section class="sec file-more" style="--fc:#13213F" id="outreach" aria-labelledby="or-title">
@@ -1117,8 +1102,31 @@ html.is-dry .clients-run .star{display:inline}
         <p class="shelf-stage">Wordmark</p>
         <h3 class="art-h">Look closely: the two e&rsquo;s are a pair of eyes.</h3>
         <p class="art-p">Napkin plus keen. The eyes look down at the table, which is where the napkins go.</p>
-        <div class="wordmark"><img src="/images/clients/napkeen.svg" width="3705" height="920" loading="lazy" decoding="async" alt="The Napkeen wordmark in navy, with the two e&rsquo;s drawn as a pair of eyes in amber"></div>
+        <div class="wordmark"><img src="/images/clients/napkeen.svg" width="3801" height="920" loading="lazy" decoding="async" alt="The Napkeen wordmark in navy, with the two e&rsquo;s drawn as a pair of amber eyes with a white glint in each"></div>
       </div><p class="note">now you can&rsquo;t unsee it.</p></div>
+    </section>
+    <section class="sec file" id="tilted" aria-labelledby="f-tilted" style="--fc:#B0005C">
+      <div class="row sec-head"><div>
+        <span class="file-tab">Case file &middot; 05</span><span class="file-line" aria-hidden="true"></span>
+        <h2 class="h2" id="f-tilted">Tilted</h2>
+        <p class="file-made">Website &middot; Name &middot; Brand &middot; Seven games &middot; Every line in it</p>
+      </div><p class="note">seven games a day. all of india watching. no pressure.</p></div>
+      <div class="row art"><div>
+        <p class="shelf-stage">Website &middot; tilted.in</p>
+        <h3 class="art-h">One shot a day, against all of India.</h3>
+        <p class="art-p">Seven skill games open at midnight, the same seven for everyone, and you get one try at each: stop a dark clock at exactly seven seconds, draw a perfect circle, let go before the balloon pops. Named, branded, written and built by us, on a pixel railway platform that leans eight degrees.</p>
+        <a class="winframe" href="https://tilted.in/" target="_blank" rel="noopener"><span class="wf-stamp">Live</span>
+          <span class="wf-tabs" aria-hidden="true"><span class="wf-lights"><span></span><span></span><span></span></span><span class="wf-tab">Tilted</span></span>
+          <span class="wf-bar" aria-hidden="true"><span class="wf-url">tilted.in</span></span>
+          <span class="wf-shot"><video class="wf-video" muted playsinline loop preload="none" poster="/images/work/tilted-website.jpg" width="1200" height="678" aria-label="The Tilted home page: a pixel-art railway station at dusk, trains pulling in, and today's first game, Stop at 7.00"><source src="/images/work/tilted-intro.mp4" type="video/mp4"></video><span class="shot-cue">Take your shot &rarr;</span></span>
+        </a>
+      </div><p class="note">one try. no retakes. we tested it more than once.</p></div>
+      <div class="row art"><div>
+        <p class="shelf-stage">Brand &middot; Filmy</p>
+        <h3 class="art-h">Earn aura. Or lose it.</h3>
+        <p class="art-p">Bollywood-poster swagger in rani pink and marigold, a Hindi lockup beside the English one, and a voice that roasts the shot, never the person. Eighty per cent English, twenty per cent desi, and the desi gets the punchline.</p>
+        <img class="art-img" src="/images/work/tilted-brand.jpg" width="1600" height="1173" loading="lazy" decoding="async" alt="The Tilted brand: the wordmark in marigold on rani pink sunrays, with the Hindi name below it, and four tiles for the app icon, the wordmark on kohl, the Hindi lockup and a round sticker">
+      </div><p class="note">missed by 0.04s? that should hurt. it&rsquo;s in the copy bank.</p></div>
     </section>
     <section class="sec" id="small" aria-labelledby="sp-title">
       <div class="row sec-head"><div><p class="eyebrow">Odds and ends</p><h2 class="h2" id="sp-title">The short stuff.</h2><p class="ob-count">3 pieces &middot; SELEQT Wealth and Lakhani Investment</p></div><p class="note">short copy. long arguments about it.</p></div>
