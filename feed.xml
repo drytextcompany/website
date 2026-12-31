@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>A customer feedback form with questions people will actually answer</title>
+    <link>https://www.thedrytextco.in/longhand/customer-feedback-form</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/customer-feedback-form</guid>
+    <description>Eighteen questions, three replies, every answer a 10. How to write a form people finish.</description>
+    <pubDate>Thu, 31 Dec 2026 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>A New Year message to clients that is not a greeting card</title>
     <link>https://www.thedrytextco.in/longhand/new-year-message-to-clients</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/how-it-works-section</guid>
     <description>"Consult, design, execute" answers nothing. How to write steps a buyer can picture.</description>
     <pubDate>Mon, 07 Dec 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>Care labels and instructions: the small print customers actually follow</title>
-    <link>https://www.thedrytextco.in/longhand/care-labels-and-instructions</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/care-labels-and-instructions</guid>
-    <description>"Handle with care" tells nobody what to do. How to write instructions that get followed.</description>
-    <pubDate>Sun, 06 Dec 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
