@@ -186,7 +186,7 @@ website costs; nine overused words.
 - [x] Writing to a supplier who got it wrong, so that it gets fixed (words) (28 December 2026)
 - [x] The renewal message: telling a customer their plan is about to end (words) (29 December 2026)
 - [x] One hour on 1 January: read every word your business shows a customer (words) (1 January 2027)
-- [ ] The size guide: helping someone buy clothes, shoes or furniture they can't touch (website copy)
+- [x] The size guide: helping someone buy clothes, shoes or furniture they can't touch (website copy) (3 January 2027)
 - [ ] The mail after a meeting: what was decided, who does what, and by when (working together)
 - [ ] A notice to your own staff about a new rule, written so they follow it (words)
 - [ ] The voice note: what to say in one minute, and when to type it instead (words)
