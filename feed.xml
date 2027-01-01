@@ -6,7 +6,14 @@
   <atom:link href="https://www.thedrytextco.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Writing about writing, from a content agency in Ahmedabad. A new piece most mornings.</description>
   <language>en-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 09:04:00 +0530</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:04:00 +0530</lastBuildDate>
+  <item>
+    <title>One hour on 1 January: read every word your business shows a customer</title>
+    <link>https://www.thedrytextco.in/longhand/read-your-own-words</link>
+    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/read-your-own-words</guid>
+    <description>The office is shut and the phone is quiet. Spend an hour reading what your customers read.</description>
+    <pubDate>Fri, 01 Jan 2027 09:04:00 +0530</pubDate>
+  </item>
   <item>
     <title>A customer feedback form with questions people will actually answer</title>
     <link>https://www.thedrytextco.in/longhand/customer-feedback-form</link>
@@ -174,13 +181,6 @@
     <guid isPermaLink="true">https://www.thedrytextco.in/longhand/returns-and-refund-policy</guid>
     <description>Most returns policies are written for the thief. How to write one for the buyer.</description>
     <pubDate>Tue, 08 Dec 2026 09:04:00 +0530</pubDate>
-  </item>
-  <item>
-    <title>The "How it works" section: the steps that make a service easy to buy</title>
-    <link>https://www.thedrytextco.in/longhand/how-it-works-section</link>
-    <guid isPermaLink="true">https://www.thedrytextco.in/longhand/how-it-works-section</guid>
-    <description>"Consult, design, execute" answers nothing. How to write steps a buyer can picture.</description>
-    <pubDate>Mon, 07 Dec 2026 09:04:00 +0530</pubDate>
   </item>
 </channel>
 </rss>
